@@ -25,8 +25,18 @@ async function tg(env, method, payload) {
   return r.json().catch(() => ({}));
 }
 
-function send(env, chat_id, text) {
-  return tg(env, "sendMessage", { chat_id, text, disable_web_page_preview: true });
+const MENU = {
+  inline_keyboard: [
+    [{ text: "Stats", callback_data: "/stats" }, { text: "Ce que j'aurais joue", callback_data: "/avis" }],
+    [{ text: "Matchs reels", callback_data: "/matchs" }, { text: "Bilan 7 jours", callback_data: "/bilan" }],
+    [{ text: "Aide", callback_data: "/aide" }]
+  ]
+};
+
+function send(env, chat_id, text, markup) {
+  const payload = { chat_id, text, disable_web_page_preview: true };
+  if (markup) payload.reply_markup = markup;
+  return tg(env, "sendMessage", payload);
 }
 
 function parseScore(t) {
@@ -128,7 +138,7 @@ async function handle(env, msg) {
   const low = text.toLowerCase();
 
   if (low.startsWith("/start") || low.startsWith("/aide") || low.startsWith("/help")) {
-    return send(env, chat_id, HELP);
+    return send(env, chat_id, HELP, MENU);
   }
 
   if (low.startsWith("/matchs")) {
@@ -228,6 +238,14 @@ export default {
       const j = await r.json().catch(() => ({}));
       return new Response("setWebhook " + (j.ok ? "ok" : "echec") + " -> " + target + " " + JSON.stringify(j.description || ""), { headers: { "content-type": "text/plain" } });
     }
+    if (u.pathname === "/dbcheck") {
+      try {
+        const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM results").first();
+        return new Response("db ok, lignes=" + (r ? r.n : "?"), { headers: { "content-type": "text/plain" } });
+      } catch (e) {
+        return new Response("db erreur: " + String(e && e.message || e), { headers: { "content-type": "text/plain" } });
+      }
+    }
     if (u.pathname === "/status") {
       const r = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/getWebhookInfo");
       return new Response(await r.text(), { headers: { "content-type": "application/json" } });
@@ -241,10 +259,19 @@ export default {
     let update;
     try { update = await request.json(); } catch (e) { return new Response("bad json", { status: 400 }); }
 
+    if (update.callback_query) {
+      const cq = update.callback_query;
+      try { await tg(env, "answerCallbackQuery", { callback_query_id: cq.id }); } catch (e) {}
+      if (cq.message && cq.message.chat) {
+        try { await handle(env, { chat: { id: cq.message.chat.id }, text: cq.data || "/start" }); } catch (e) {}
+      }
+      return new Response("ok", { status: 200 });
+    }
+
     const msg = update.message || update.edited_message;
     if (msg) {
       try { await handle(env, msg); } catch (e) {
-        console.log("erreur", e && e.message);
+        try { await send(env, msg.chat.id, "Souci technique : " + String((e && e.message) || e)); } catch (x) {}
       }
     }
     return new Response("ok", { status: 200 });
