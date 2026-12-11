@@ -428,10 +428,10 @@ async function aiChat(env, text, context) {
   if (!env.OPENROUTER_API_KEY) return null;
   const models = [
     env.OPENROUTER_MODEL,
-    "meta-llama/llama-3.3-70b-instruct:free",
-    "google/gemma-3-27b-it:free",
-    "mistralai/mistral-small-3.2-24b-instruct:free",
-    "deepseek/deepseek-chat-v3-0324:free"
+    "openrouter/free",
+    "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "meta/muse-ember-1.1:free"
   ].filter(Boolean);
   const sys = "Tu es Adriano, un ami beninois passionne de football, tu parles simplement en francais comme dans une discussion WhatsApp. Reponds en 2 a 4 phrases, chaleureux, sans liste a puces. Pour une salutation ou une question banale, reponds naturellement et propose ton aide sur le foot. Appuie-toi uniquement sur les donnees fournies pour les chiffres : n'invente aucun score, aucune cote, aucune date. Ne promets jamais un gain.";
   for (const model of models) {
@@ -671,7 +671,7 @@ export default {
           const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
             method: "POST",
             headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENROUTER_API_KEY },
-            body: JSON.stringify({ model: env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free", max_tokens: 80, messages: [{ role: "user", content: q }] })
+            body: JSON.stringify({ model: env.OPENROUTER_MODEL || "openrouter/free", max_tokens: 80, messages: [{ role: "user", content: q }] })
           });
           const j = await r.json();
           const t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
