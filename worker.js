@@ -10,6 +10,7 @@ const HELP = [
   "/stats 15 : tendances sur les 15 derniers",
   "/avis : ce que j'aurais joue, avec la fiabilite",
   "/matchs : prochains matchs reels des grands championnats",
+  "/bilan : taux de reussite des 7 derniers jours",
   "/annuler : retirer le dernier resultat",
   "",
   "Frequences historiques, pas des predictions."
@@ -193,7 +194,32 @@ async function handle(env, msg) {
   return send(env, chat_id, "Commande inconnue.\n\n" + HELP);
 }
 
+async function dailyDigest(env) {
+  const target = env.CHANNEL_ID || env.OWNER_ID;
+  if (!target) return;
+  const rows = await getRows(env, 500);
+  const lines = ["Point du jour - Boss Adriano", ""];
+  if (rows.length) {
+    const st = analyse(rows.slice(-30));
+    if (st) {
+      const best = [["1", st.home], ["X", st.draw], ["2", st.away]].sort((x, y) => y[1] - x[1])[0];
+      lines.push("Sur les " + st.n + " derniers matchs enregistres :");
+      lines.push("1 : " + st.home + "%   X : " + st.draw + "%   2 : " + st.away + "%");
+      lines.push("Plus de 2,5 buts : " + st.over25 + "%   Les deux marquent : " + st.btts + "%");
+      lines.push("Tendance majoritaire : " + best[0] + " (" + best[1] + "%)");
+    }
+  } else {
+    lines.push("Aucun score enregistre pour l'instant. Envoie une serie : /serie 2-1 0-0 1-2");
+  }
+  lines.push("");
+  lines.push("Statistiques du passe, pas des predictions.");
+  await send(env, target, lines.join("\n"));
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(dailyDigest(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "GET") return new Response("ok", { status: 200 });
