@@ -109,6 +109,33 @@ async function addResults(env, scores) {
   await env.DB.batch(scores.map(([a, b]) => stmt.bind(a, b, now)));
 }
 
+async function aiComment(env, st, best, goals) {
+  if (!env.OPENROUTER_API_KEY) return null;
+  const model = env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
+  const prompt = "Donnees: " + st.n + " derniers matchs virtuels FIFA. Domicile " + st.home + "%, nul " + st.draw + "%, exterieur " + st.away + "%. Plus de 2,5 buts " + st.over25 + "%, les deux marquent " + st.btts + "%, moyenne " + st.avg + " buts. Tendance: " + best[0] + " a " + best[1] + "%, buts: " + goals[0] + ". Serie en cours: 1 -> " + st.s1 + ", X -> " + st.sx + ", 2 -> " + st.s2 + ".";
+  const body = {
+    model,
+    max_tokens: 160,
+    temperature: 0.6,
+    messages: [
+      { role: "system", content: "Tu es Boss Adriano, assistant francais de statistiques football. Reponds en 3 phrases maximum, ton direct et sobre, sans emoji. Rappelle que les tirages virtuels sont independants et qu'aucune issue n'est certaine. N'invente aucun chiffre." },
+      { role: "user", content: prompt }
+    ]
+  };
+  try {
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENROUTER_API_KEY },
+      body: JSON.stringify(body)
+    });
+    const d = await r.json();
+    const t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+    return t ? String(t).trim() : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function fixtures(env) {
   const leagues = [
     [4328, "Premier League"],
@@ -188,6 +215,8 @@ async function handle(env, msg) {
     if (st.top.length) lines.push("Score le plus frequent : " + st.top[0][0]);
     lines.push("Series en cours : 1 -> " + st.s1 + ", X -> " + st.sx + ", 2 -> " + st.s2 + ", +2,5 -> " + st.sO + ", -2,5 -> " + st.sU);
     lines.push("");
+    const avis = await aiComment(env, st, best, goals);
+    if (avis) { lines.push(""); lines.push(avis); }
     lines.push("Fiabilite : " + best[1] + "% de cas favorables sur les " + st.n + " derniers matchs.");
     lines.push("Ce n'est pas sur : chaque match virtuel reste un tirage independant.");
     return send(env, chat_id, lines.join("\n"));
