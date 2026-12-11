@@ -1,15 +1,25 @@
-// Boss Adriano - Cloudflare Worker
-// Telegram webhook + analyse statistique + D1
+// Boss Adriano - Worker Cloudflare, matchs reels uniquement
+const LEAGUES = [
+  [4328, "Premier League"],
+  [4335, "Liga"],
+  [4332, "Serie A"],
+  [4331, "Bundesliga"],
+  [4334, "Ligue 1"]
+];
 
 const HELP = [
   "Salut, c'est Adriano.",
   "",
-  "Je suis là pour t'aider à y voir clair sur le foot : les matchs du jour, les tendances des derniers resultats, et mon avis sur ce que j'aurais joue.",
+  "Je suis la pour le foot reel : les matchs a venir, la forme des equipes, et mon avis sur ce que j'aurais joue.",
   "",
-  "Dis-moi simplement ce que tu veux, en francais normal : \"les matchs de ce soir\", \"je viens d'avoir 2-1, 0-0, 1-2\", ou \"ton avis sur le Real\".",
+  "Demande-moi par exemple : les matchs de demain, ou la forme du Real Madrid.",
   "",
-  "Et une chose que je repete toujours : je lis des statistiques du passe, je ne devine pas l'avenir. Sur les virtuels, chaque match reste un tirage independant."
+  "Je lis des statistiques et des resultats, je ne devine pas l'avenir : aucun pari n'est sur."
 ].join("\n");
+
+const MENU = { inline_keyboard: [
+  [{ text: "Matchs a venir", callback_data: "/matchs" }, { text: "Aide", callback_data: "/aide" }]
+] };
 
 async function tg(env, method, payload) {
   const r = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/" + method, {
@@ -20,161 +30,108 @@ async function tg(env, method, payload) {
   return r.json().catch(() => ({}));
 }
 
-const MENU = {
-  inline_keyboard: [
-    [{ text: "Stats", callback_data: "/stats" }, { text: "Ce que j'aurais joue", callback_data: "/avis" }],
-    [{ text: "Matchs reels", callback_data: "/matchs" }, { text: "Bilan 7 jours", callback_data: "/bilan" }],
-    [{ text: "Aide", callback_data: "/aide" }]
-  ]
-};
-
 function send(env, chat_id, text, markup) {
-  const payload = { chat_id, text, disable_web_page_preview: true };
-  if (markup) payload.reply_markup = markup;
-  return tg(env, "sendMessage", payload);
+  const p = { chat_id, text, disable_web_page_preview: true };
+  if (markup) p.reply_markup = markup;
+  return tg(env, "sendMessage", p);
 }
 
-function parseScore(t) {
-  const raw = String(t).replace(":", "-").replace(/\s+/g, "-");
-  const parts = raw.split("-").filter(Boolean);
-  if (parts.length !== 2) return null;
-  const a = Number(parts[0]), b = Number(parts[1]);
-  if (!Number.isInteger(a) || !Number.isInteger(b)) return null;
-  if (a < 0 || b < 0 || a > 20 || b > 20) return null;
-  return [a, b];
+async function ensureSchema(env) {
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS fixtures (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, ts TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS played (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, hs INTEGER, as_ INTEGER, ts TEXT)")
+  ]);
 }
 
-const pct = (n, t) => (t <= 0 ? 0 : Math.round((100 * n) / t));
-
-function analyse(rows) {
-  const n = rows.length;
-  if (!n) return null;
-  let h = 0, d = 0, a = 0, goals = 0, o15 = 0, o25 = 0, btts = 0;
-  const scores = {};
-  for (const r of rows) {
-    if (r.home > r.away) h++; else if (r.home === r.away) d++; else a++;
-    goals += r.home + r.away;
-    if (r.home + r.away > 1) o15++;
-    if (r.home + r.away > 2) o25++;
-    if (r.home > 0 && r.away > 0) btts++;
-    const k = r.home + "-" + r.away;
-    scores[k] = (scores[k] || 0) + 1;
-  }
-  const top = Object.entries(scores).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1)).slice(0, 3);
-  const streak = (pred) => {
-    let c = 0;
-    for (let i = rows.length - 1; i >= 0; i--) { if (pred(rows[i])) c++; else break; }
-    return c;
-  };
-  return {
-    n,
-    home: pct(h, n), draw: pct(d, n), away: pct(a, n),
-    avg: Math.round((10 * goals) / n) / 10,
-    over15: pct(o15, n), over25: pct(o25, n), btts: pct(btts, n),
-    top,
-    s1: streak((r) => r.home > r.away),
-    sx: streak((r) => r.home === r.away),
-    s2: streak((r) => r.home < r.away),
-    sO: streak((r) => r.home + r.away > 2),
-    sU: streak((r) => r.home + r.away <= 2)
-  };
-}
-
-function block(st, label) {
-  return [
-    label + " sur les " + st.n + " derniers matchs",
-    "1 (domicile) : " + st.home + "%   X (nul) : " + st.draw + "%   2 (exterieur) : " + st.away + "%",
-    "Buts par match : " + st.avg,
-    "Plus de 1,5 but : " + st.over15 + "%   Plus de 2,5 but : " + st.over25 + "%",
-    "Les deux marquent : " + st.btts + "%",
-    st.top.length ? "Scores les plus frequents : " + st.top.map((x) => x[0] + " (" + x[1] + " fois)").join(", ") : ""
-  ].filter(Boolean).join("\n");
-}
-
-async function getRows(env, limit) {
-  const { results } = await env.DB.prepare(
-    "SELECT home, away FROM results ORDER BY id DESC LIMIT ?"
-  ).bind(limit).all();
-  return (results || []).reverse();
-}
-
-async function addResults(env, scores) {
-  const stmt = env.DB.prepare("INSERT INTO results (home, away, created_at) VALUES (?, ?, ?)");
-  const now = Math.floor(Date.now() / 1000);
-  await env.DB.batch(scores.map(([a, b]) => stmt.bind(a, b, now)));
-}
-
-async function aiChat(env, text) {
-  if (!env.OPENROUTER_API_KEY) return null;
-  const model = env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
-  const body = {
-    model,
-    max_tokens: 220,
-    temperature: 0.8,
-    messages: [
-      { role: "system", content: "Tu es Adriano, un ami beninois qui connait bien le football et qui parle simplement, en francais, comme dans une discussion WhatsApp. Reponds en 2 a 4 phrases, chaleureux mais sans exagerer, jamais de listes a puces ni de titres. Tu peux parler des matchs reels, des equipes, des tendances. Tu ne pretends jamais connaitre le resultat d'un match virtuel ni promettre un gain : si on te demande de predire un virtuel, tu rappelles calmement que c'est un tirage aleatoire et tu proposes plutot de regarder les statistiques des derniers resultats. N'invente aucun chiffre, aucune cote et aucun resultat : si tu ne sais pas, dis-le." },
-      { role: "user", content: text }
-    ]
-  };
-  try {
-    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENROUTER_API_KEY },
-      body: JSON.stringify(body)
-    });
-    const d = await r.json();
-    const t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-    return t ? String(t).trim() : null;
-  } catch (e) { return null; }
-}
-
-async function aiComment(env, st, best, goals) {
-  if (!env.OPENROUTER_API_KEY) return null;
-  const model = env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
-  const prompt = "Donnees: " + st.n + " derniers matchs virtuels FIFA. Domicile " + st.home + "%, nul " + st.draw + "%, exterieur " + st.away + "%. Plus de 2,5 buts " + st.over25 + "%, les deux marquent " + st.btts + "%, moyenne " + st.avg + " buts. Tendance: " + best[0] + " a " + best[1] + "%, buts: " + goals[0] + ". Serie en cours: 1 -> " + st.s1 + ", X -> " + st.sx + ", 2 -> " + st.s2 + ".";
-  const body = {
-    model,
-    max_tokens: 160,
-    temperature: 0.6,
-    messages: [
-      { role: "system", content: "Tu es Boss Adriano, assistant francais de statistiques football. Reponds en 3 phrases maximum, ton direct et sobre, sans emoji. Rappelle que les tirages virtuels sont independants et qu'aucune issue n'est certaine. N'invente aucun chiffre." },
-      { role: "user", content: prompt }
-    ]
-  };
-  try {
-    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENROUTER_API_KEY },
-      body: JSON.stringify(body)
-    });
-    const d = await r.json();
-    const t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-    return t ? String(t).trim() : null;
-  } catch (e) {
-    return null;
-  }
-}
-
-async function fixtures(env) {
-  const leagues = [
-    [4328, "Premier League"],
-    [4335, "Liga"],
-    [4332, "Serie A"],
-    [4331, "Bundesliga"],
-    [4334, "Ligue 1"]
-  ];
-  const out = [];
-  for (const [id, name] of leagues) {
+async function refreshData(env) {
+  await ensureSchema(env);
+  for (const [id, name] of LEAGUES) {
     try {
-      const r = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=" + id);
-      const d = await r.json();
-      const evs = (d.events || []).slice(0, 3);
-      for (const e of evs) {
-        out.push("- " + name + " : " + e.strHomeTeam + " - " + e.strAwayTeam + " (" + (e.dateEvent || "") + " " + (e.strTime || "") + ")");
+      const ru = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=" + id);
+      const du = await ru.json();
+      const up = (du.events || []).slice(0, 8);
+      for (const e of up) {
+        await env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
+          .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")).run();
+      }
+      const rp = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=" + id);
+      const dp = await rp.json();
+      const last = (dp.events || []).slice(0, 30);
+      for (const e of last) {
+        if (e.intHomeScore === null || e.intAwayScore === null) continue;
+        await env.DB.prepare("INSERT OR REPLACE INTO played (id, league, home, away, hs, as_, ts) VALUES (?, ?, ?, ?, ?, ?, ?)")
+          .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", Number(e.intHomeScore), Number(e.intAwayScore), (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")).run();
       }
     } catch (e) {}
   }
-  return out.length ? out.join("\n") : "Aucun match trouve pour l'instant.";
+}
+
+async function upcoming(env, limit) {
+  const { results } = await env.DB.prepare("SELECT league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT ?").bind(limit).all();
+  return results || [];
+}
+
+function fmt(ts) {
+  const d = new Date(ts.endsWith("Z") ? ts : ts + "Z");
+  const day = d.toLocaleDateString("fr-FR", { weekday: "short", day: "2-digit", month: "short" });
+  const hh = String((d.getUTCHours() + 1) % 24).padStart(2, "0");
+  const mm = String(d.getUTCMinutes()).padStart(2, "0");
+  return day + " a " + hh + "h" + mm;
+}
+
+async function listMatches(env) {
+  let rows = await upcoming(env, 12);
+  if (!rows.length) { await refreshData(env); rows = await upcoming(env, 12); }
+  if (!rows.length) return "Je n'ai pas encore de matchs en base, redemande dans un instant.";
+  return rows.map((r) => "- " + r.home + " - " + r.away + " (" + r.league + ", " + fmt(r.ts) + ")").join("\n");
+}
+
+async function teamForm(env, name) {
+  const q = "%" + name + "%";
+  const { results } = await env.DB.prepare("SELECT home, away, hs, as_, ts FROM played WHERE home LIKE ? OR away LIKE ? ORDER BY ts DESC LIMIT 10").bind(q, q).all();
+  const rows = results || [];
+  if (!rows.length) {
+    await refreshData(env);
+    const again = await env.DB.prepare("SELECT home, away, hs, as_, ts FROM played WHERE home LIKE ? OR away LIKE ? ORDER BY ts DESC LIMIT 10").bind(q, q).all();
+    if (!(again.results || []).length) return null;
+    return summarize(name, again.results);
+  }
+  return summarize(name, rows);
+}
+
+function summarize(name, rows) {
+  let w = 0, d = 0, l = 0, gf = 0, ga = 0;
+  const seq = [];
+  for (const r of rows) {
+    const home = String(r.home).toLowerCase().includes(name.toLowerCase());
+    const mine = home ? r.hs : r.as_;
+    const theirs = home ? r.as_ : r.hs;
+    gf += mine; ga += theirs;
+    if (mine > theirs) { w++; seq.push("V"); } else if (mine === theirs) { d++; seq.push("N"); } else { l++; seq.push("D"); }
+  }
+  return { n: rows.length, w, d, l, gf, ga, seq: seq.reverse().join(" ") };
+}
+
+async function aiChat(env, text, context) {
+  if (!env.OPENROUTER_API_KEY) return null;
+  const model = env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
+  const body = {
+    model, max_tokens: 260, temperature: 0.7,
+    messages: [
+      { role: "system", content: "Tu es Adriano, un ami beninois passionne de football, tu parles simplement en francais comme dans une discussion WhatsApp. Reponds en 2 a 4 phrases, sans liste a puces. Appuie-toi uniquement sur les donnees fournies ; n'invente aucun score, aucune cote, aucune date. Si l'information manque, dis-le franchement et propose de regarder les matchs a venir. Ne promets jamais un gain et rappelle que le football reste incertain." },
+      { role: "user", content: "Donnees disponibles :\n" + context + "\n\nQuestion : " + text }
+    ]
+  };
+  try {
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENROUTER_API_KEY },
+      body: JSON.stringify(body)
+    });
+    const j = await r.json();
+    const t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    return t ? String(t).trim() : null;
+  } catch (e) { return null; }
 }
 
 async function handle(env, msg) {
@@ -188,135 +145,86 @@ async function handle(env, msg) {
   }
 
   if (low.startsWith("/matchs")) {
-    return send(env, chat_id, "Prochains matchs reels :\n" + (await fixtures(env)) + "\n\nPour les virtuels, envoie la serie de scores puis /avis.");
+    return send(env, chat_id, "Les prochains matchs :\n" + (await listMatches(env)), MENU);
   }
 
-  if (low.startsWith("/resultat")) {
-    const sc = parseScore(text.slice(9).trim());
-    if (!sc) return send(env, chat_id, "Envoie le score ainsi : /resultat 2-1");
-    await addResults(env, [sc]);
-    const rows = await getRows(env, 500);
-    return send(env, chat_id, "Enregistre : " + sc[0] + "-" + sc[1] + ". Total : " + rows.length + " matchs.");
+  if (low.startsWith("/forme")) {
+    const name = text.replace("/forme", "").trim();
+    if (!name) return send(env, chat_id, "Dis-moi l'equipe, par exemple : /forme Real Madrid");
+    const st = await teamForm(env, name);
+    if (!st) return send(env, chat_id, "Je n'ai pas encore de resultats pour cette equipe. Essaie le nom complet, ou demande les matchs a venir.");
+    return send(env, chat_id, name + " sur ses " + st.n + " derniers matchs : " + st.w + " victoires, " + st.d + " nuls, " + st.l + " defaites. " + st.gf + " buts marques, " + st.ga + " encaisses. Serie : " + st.seq + ".", MENU);
   }
 
-  if (low.startsWith("/serie")) {
-    const tokens = text.slice(6).replace(/,/g, " ").split(/\s+/).filter(Boolean);
-    const scores = tokens.map(parseScore).filter(Boolean);
-    if (!scores.length) return send(env, chat_id, "Aucun score valide. Exemple : /serie 2-1 0-0 1-2");
-    await addResults(env, scores);
-    const rows = await getRows(env, 500);
-    return send(env, chat_id, scores.length + " scores enregistres. Total : " + rows.length + " matchs.");
+  const ctxParts = [];
+  ctxParts.push("Matchs a venir :\n" + (await listMatches(env)));
+  const words = text.split(/\s+/).filter((w) => w.length > 3);
+  if (words.length) {
+    for (const w of words.slice(0, 2)) {
+      const st = await teamForm(env, w);
+      if (st) ctxParts.push(w + " : " + st.w + "V " + st.d + "N " + st.l + "D sur " + st.n + " matchs, " + st.gf + " buts marques, " + st.ga + " encaisses, serie " + st.seq + ".");
+    }
   }
-
-  if (low.startsWith("/annuler")) {
-    await env.DB.prepare("DELETE FROM results WHERE id = (SELECT MAX(id) FROM results)").run();
-    const rows = await getRows(env, 500);
-    return send(env, chat_id, "Dernier resultat retire. Total : " + rows.length + " matchs.");
-  }
-
-  if (low.startsWith("/stats") || low.startsWith("/avis") || low.startsWith("/prochain")) {
-    let window = 30;
-    const parts = text.split(/\s+/);
-    if (parts[1] && /^\d+$/.test(parts[1])) window = Math.min(200, Math.max(5, Number(parts[1])));
-    const rows = await getRows(env, 500);
-    if (!rows.length) return send(env, chat_id, "Aucun resultat pour l'instant. Enregistre un score : /resultat 2-1");
-    const st = analyse(rows.slice(-window));
-    if (!st) return send(env, chat_id, "Pas assez de resultats.");
-
-    if (low.startsWith("/stats")) return send(env, chat_id, block(st, "Tendances"));
-
-    const best = [["1", st.home], ["X", st.draw], ["2", st.away]].sort((x, y) => y[1] - x[1])[0];
-    const goals = [["Plus de 1,5 but", st.over15], ["Moins de 1,5 but", 100 - st.over15],
-                   ["Plus de 2,5 but", st.over25], ["Moins de 2,5 but", 100 - st.over25]].sort((x, y) => y[1] - x[1])[0];
-    const lines = [block(st, "Base statistique"), ""];
-    lines.push("Ce que j'aurais joue : " + best[0]);
-    lines.push("Tendance buts : " + goals[0]);
-    if (st.top.length) lines.push("Score le plus frequent : " + st.top[0][0]);
-    lines.push("Series en cours : 1 -> " + st.s1 + ", X -> " + st.sx + ", 2 -> " + st.s2 + ", +2,5 -> " + st.sO + ", -2,5 -> " + st.sU);
-    lines.push("");
-    const avis = await aiComment(env, st, best, goals);
-    if (avis) { lines.push(""); lines.push(avis); }
-    lines.push("Fiabilite : " + best[1] + "% de cas favorables sur les " + st.n + " derniers matchs.");
-    lines.push("Ce n'est pas sur : chaque match virtuel reste un tirage independant.");
-    return send(env, chat_id, lines.join("\n"));
-  }
-
-  const tokens = text.replace(/,/g, " ").split(/\s+/).filter(Boolean);
-  const allScores = tokens.length >= 2 ? tokens.map(parseScore) : null;
-  if (allScores && allScores.every(Boolean)) {
-    await addResults(env, allScores);
-    const rows = await getRows(env, 500);
-    return send(env, chat_id, allScores.length + " scores enregistres. Total : " + rows.length + " matchs.");
-  }
-
-  const reply = await aiChat(env, text);
+  const reply = await aiChat(env, text, ctxParts.join("\n"));
   if (reply) return send(env, chat_id, reply, MENU);
-  return send(env, chat_id, "Je n'ai pas compris. Dis-moi par exemple : les matchs de ce soir, ou colle-moi une serie de scores comme 2-1 0-0 1-2.", MENU);
+  return send(env, chat_id, "Je n'ai pas de matchs en tete pour l'instant. Demande-moi les matchs a venir, ou la forme d'une equipe.", MENU);
 }
 
-async function dailyDigest(env) {
+async function digest(env) {
   const target = env.CHANNEL_ID || env.OWNER_ID;
   if (!target) return;
-  const rows = await getRows(env, 500);
-  const lines = ["Point du jour - Boss Adriano", ""];
-  if (rows.length) {
-    const st = analyse(rows.slice(-30));
-    if (st) {
-      const best = [["1", st.home], ["X", st.draw], ["2", st.away]].sort((x, y) => y[1] - x[1])[0];
-      lines.push("Sur les " + st.n + " derniers matchs enregistres :");
-      lines.push("1 : " + st.home + "%   X : " + st.draw + "%   2 : " + st.away + "%");
-      lines.push("Plus de 2,5 buts : " + st.over25 + "%   Les deux marquent : " + st.btts + "%");
-      lines.push("Tendance majoritaire : " + best[0] + " (" + best[1] + "%)");
-    }
-  } else {
-    lines.push("Aucun score enregistre pour l'instant. Envoie une serie : /serie 2-1 0-0 1-2");
-  }
+  await refreshData(env);
+  const rows = await upcoming(env, 6);
+  const lines = ["Les matchs du jour, cote Adriano", ""];
+  if (rows.length) lines.push(rows.map((r) => "- " + r.home + " - " + r.away + " (" + fmt(r.ts) + ")").join("\n"));
+  else lines.push("Pas de match en base pour l'instant.");
   lines.push("");
-  lines.push("Statistiques du passe, pas des predictions.");
+  lines.push("Du foot, des stats, aucune certitude.");
   await send(env, target, lines.join("\n"));
 }
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(dailyDigest(env));
+    ctx.waitUntil(digest(env));
   },
   async fetch(request, env) {
     const u = new URL(request.url);
+
     if (u.pathname === "/setup") {
       const target = u.origin + "/";
       const r = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/setWebhook?url=" + encodeURIComponent(target));
       const j = await r.json().catch(() => ({}));
       const cmds = [
-        { command: "start", description: "Demarrer et voir le menu" },
-        { command: "matchs", description: "Les matchs reels a venir" },
-        { command: "stats", description: "Tendances des derniers resultats" },
-        { command: "avis", description: "Ce que j'aurais joue" },
-        { command: "bilan", description: "Bilan des 7 derniers jours" },
-        { command: "serie", description: "Enregistrer plusieurs scores" },
-        { command: "resultat", description: "Enregistrer le dernier score" },
-        { command: "annuler", description: "Retirer le dernier score" }
+        { command: "start", description: "Demarrer" },
+        { command: "matchs", description: "Les matchs a venir" },
+        { command: "forme", description: "La forme d'une equipe" }
       ];
       try { await tg(env, "setMyCommands", { commands: cmds }); } catch (e) {}
       try { await tg(env, "setChatMenuButton", { menu_button: { type: "commands" } }); } catch (e) {}
-      return new Response("setWebhook " + (j.ok ? "ok" : "echec") + " -> " + target + " " + JSON.stringify(j.description || ""), { headers: { "content-type": "text/plain" } });
+      return new Response("setWebhook " + (j.ok ? "ok" : "echec") + " " + JSON.stringify(j.description || ""));
     }
+
+    if (u.pathname === "/refresh") {
+      try { await refreshData(env); return new Response("refresh ok"); }
+      catch (e) { return new Response("refresh erreur: " + String(e && e.message || e)); }
+    }
+
     if (u.pathname === "/dbcheck") {
       try {
-        const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM results").first();
-        return new Response("db ok, lignes=" + (r ? r.n : "?"), { headers: { "content-type": "text/plain" } });
+        const f = await env.DB.prepare("SELECT COUNT(*) AS n FROM fixtures").first();
+        const p = await env.DB.prepare("SELECT COUNT(*) AS n FROM played").first();
+        return new Response("fixtures=" + (f ? f.n : "?") + " played=" + (p ? p.n : "?"));
       } catch (e) {
-        return new Response("db erreur: " + String(e && e.message || e), { headers: { "content-type": "text/plain" } });
+        return new Response("db erreur: " + String(e && e.message || e));
       }
     }
+
     if (u.pathname === "/status") {
       const r = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/getWebhookInfo");
       return new Response(await r.text(), { headers: { "content-type": "application/json" } });
     }
 
-    const url = new URL(request.url);
-    if (request.method === "GET") return new Response("ok", { status: 200 });
-
-    if (request.method !== "POST") return new Response("method", { status: 405 });
+    if (request.method !== "POST") return new Response("ok");
 
     let update;
     try { update = await request.json(); } catch (e) { return new Response("bad json", { status: 400 }); }
@@ -327,7 +235,7 @@ export default {
       if (cq.message && cq.message.chat) {
         try { await handle(env, { chat: { id: cq.message.chat.id }, text: cq.data || "/start" }); } catch (e) {}
       }
-      return new Response("ok", { status: 200 });
+      return new Response("ok");
     }
 
     const msg = update.message || update.edited_message;
@@ -336,6 +244,6 @@ export default {
         try { await send(env, msg.chat.id, "Souci technique : " + String((e && e.message) || e)); } catch (x) {}
       }
     }
-    return new Response("ok", { status: 200 });
+    return new Response("ok");
   }
 };
