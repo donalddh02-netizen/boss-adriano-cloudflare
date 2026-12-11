@@ -188,52 +188,80 @@ async function analyzePair(env, home, away) {
   return predictFromForm(h, a);
 }
 
-async function matchesMenu(env, onlyToday) {
-  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 240").all().then((r) => r.results || []);
-  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 240").all().then((r) => r.results || []); }
-  if (!rows.length) return { text: "Je n'ai pas encore de matchs en base. Redemande dans un instant.", keyboard: null };
-
-  if (onlyToday) {
-    const key = new Date().toISOString().slice(0, 10);
-    const today = rows.filter((r) => String(r.ts).slice(0, 10) === key);
-    if (today.length) rows = today;
-  }
-
+async function allFixtures(env) {
+  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 400").all().then((r) => r.results || []);
+  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 400").all().then((r) => r.results || []); }
   const seen = new Set();
-  rows = rows.filter((r) => { const k = r.home + "|" + r.away; if (seen.has(k)) return false; seen.add(k); return true; });
+  return rows.filter((r) => { const k = r.home + "|" + r.away; if (seen.has(k)) return false; seen.add(k); return true; });
+}
 
-  const groups = {};
-  for (const r of rows) {
-    const lg = r.league || "Football";
-    groups[lg] = groups[lg] || {};
-    const ts = String(r.ts || "");
-    const hour = ts.includes("T00:00") ? "heure a confirmer" : ts.slice(11, 16);
-    groups[lg][hour] = groups[lg][hour] || [];
-    groups[lg][hour].push(r);
-  }
+function leagueList(rows) {
+  const map = {};
+  for (const r of rows) { const lg = r.league || "Football"; map[lg] = (map[lg] || 0) + 1; }
+  return Object.keys(map).sort().map((k) => ({ name: k, n: map[k] }));
+}
 
-  const out = ["\u26BD\uFE0F <b>MATCHS ET PRONOSTICS</b>", "\uD83D\uDDD3\uFE0F " + new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long" }), ""];
-  const buttons = [];
-  let cut = false;
-  let total = 0;
-  for (const lg of Object.keys(groups).sort()) {
-    const block = ["\uD83C\uDFC6 <b>" + esc(lg.toUpperCase()) + "</b>"];
-    for (const hour of Object.keys(groups[lg]).sort()) {
-      block.push("\uD83D\uDD52 <b>" + esc(hour) + "</b>");
-      for (const r of groups[lg][hour]) {
-        block.push("   \u25AB\uFE0F " + esc(r.home) + " \uD83C\uDD1A " + esc(r.away));
-        if (buttons.length < 90) buttons.push([{ text: r.home + " - " + r.away, callback_data: "p:" + r.id }]);
-        total++;
-      }
-    }
-    block.push("");
-    const cand = block.join("\n");
-    if (!cut && out.join("\n").length + cand.length < 3000) out.push(cand);
-    else cut = true;
+function hourKey(ts) {
+  const t = String(ts || "");
+  return t.includes("T00:00") ? "00:00" : t.slice(11, 16);
+}
+
+async function leaguesMenu(env) {
+  const rows = await allFixtures(env);
+  if (!rows.length) return { text: "Je n'ai pas encore de matchs en base. Redemande dans un instant.", keyboard: null };
+  const lg = leagueList(rows);
+  const lines = ["\u26BD\uFE0F <b>" + rows.length + " matchs en base</b>", "\uD83C\uDFC6 Choisis une ligue :", ""];
+  const kb = [];
+  let i = 0;
+  for (const it of lg.slice(0, 60)) {
+    lines.push("\u2022 <b>" + esc(it.name) + "</b> : " + it.n + (it.n > 1 ? " matchs" : " match"));
+    kb.push([{ text: it.name + " (" + it.n + ")", callback_data: "L:" + i }]);
+    i++;
   }
-  if (cut) out.push("\u2795 D'autres matchs suivent : choisis dans les boutons ci-dessous.");
-  out.push("\uD83D\uDC47 Appuie sur un match pour voir le pronostic.");
-  return { text: out.join("\n"), keyboard: { inline_keyboard: buttons } };
+  return { text: lines.join("\n"), keyboard: { inline_keyboard: kb } };
+}
+
+async function hoursMenu(env, li) {
+  const rows = await allFixtures(env);
+  const lg = leagueList(rows);
+  const item = lg[li];
+  if (!item) return leaguesMenu(env);
+  const mine = rows.filter((r) => (r.league || "Football") === item.name);
+  const hours = {};
+  for (const r of mine) { const h = hourKey(r.ts); hours[h] = (hours[h] || 0) + 1; }
+  const keys = Object.keys(hours).sort();
+  const lines = ["\uD83C\uDFC6 <b>" + esc(item.name) + "</b> \u00B7 " + mine.length + " matchs", "", "\uD83D\uDD52 Choisis l'intervalle horaire :"];
+  const kb = [];
+  keys.forEach((h, hi) => {
+    const next = keys[hi + 1];
+    const label = next && next !== "00:00" ? h + " - " + next : h;
+    lines.push("\u2022 <b>" + label + "</b> : " + hours[h] + (hours[h] > 1 ? " matchs" : " match"));
+    kb.push([{ text: label + " (" + hours[h] + ")", callback_data: "H:" + li + ":" + hi }]);
+  });
+  kb.push([{ text: "\u25C0 Ligues", callback_data: "LG" }]);
+  return { text: lines.join("\n"), keyboard: { inline_keyboard: kb.slice(0, 90) } };
+}
+
+async function matchesOfHour(env, li, hi) {
+  const rows = await allFixtures(env);
+  const lg = leagueList(rows);
+  const item = lg[li];
+  if (!item) return leaguesMenu(env);
+  const mine = rows.filter((r) => (r.league || "Football") === item.name);
+  const hours = {};
+  for (const r of mine) { const h = hourKey(r.ts); hours[h] = hours[h] || []; hours[h].push(r); }
+  const keys = Object.keys(hours).sort();
+  const h = keys[hi];
+  if (!h) return hoursMenu(env, li);
+  const list = hours[h];
+  const lines = ["\uD83C\uDFC6 <b>" + esc(item.name) + "</b>", "\uD83D\uDD52 <b>" + esc(h) + "</b> \u00B7 " + list.length + (list.length > 1 ? " matchs" : " match"), "", "\uD83D\uDC47 Choisis ton match :"];
+  const kb = list.slice(0, 60).map((r) => [{ text: r.home + " - " + r.away, callback_data: "p:" + r.id }]);
+  kb.push([{ text: "\u25C0 Heures", callback_data: "H2:" + li }]);
+  return { text: lines.join("\n"), keyboard: { inline_keyboard: kb } };
+}
+
+async function matchesMenu(env, onlyToday) {
+  return leaguesMenu(env);
 }
 
 async function teamForm(env, name) {
@@ -500,6 +528,23 @@ export default {
       if (cq.message && cq.message.chat) {
         const chat = cq.message.chat.id;
         const data = cq.data || "";
+        if (data === "LG" || data === "ml") {
+          try { const m = await leaguesMenu(env); await send(env, chat, m.text, m.keyboard || MENU); } catch (e) {}
+          return new Response("ok");
+        }
+        if (data.indexOf("L:") === 0) {
+          try { const m = await hoursMenu(env, parseInt(data.slice(2), 10)); await send(env, chat, m.text, m.keyboard || MENU); } catch (e) {}
+          return new Response("ok");
+        }
+        if (data.indexOf("H:") === 0) {
+          const pr = data.slice(2).split(":");
+          try { const m = await matchesOfHour(env, parseInt(pr[0], 10), parseInt(pr[1], 10)); await send(env, chat, m.text, m.keyboard || MENU); } catch (e) {}
+          return new Response("ok");
+        }
+        if (data.indexOf("H2:") === 0) {
+          try { const m = await hoursMenu(env, parseInt(data.slice(3), 10)); await send(env, chat, m.text, m.keyboard || MENU); } catch (e) {}
+          return new Response("ok");
+        }
         if (data === "ml") {
           try {
             const m = await matchesMenu(env, false);
