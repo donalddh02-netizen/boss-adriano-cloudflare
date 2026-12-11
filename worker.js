@@ -43,12 +43,14 @@ async function ensureSchema(env) {
   ]);
 }
 
-async function refreshData(env) {
-  await ensureSchema(env);
+async function refreshData(env, log) {
+  const trace = log || null;
+  try { await ensureSchema(env); } catch (e) { if (trace) trace.push("schema: " + String(e && e.message || e)); }
   for (const [id, name] of LEAGUES) {
     try {
       const ru = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=" + id);
       const du = await ru.json();
+      if (trace) trace.push(name + " up " + ru.status + " n=" + ((du.events || []).length));
       const up = (du.events || []).slice(0, 8);
       for (const e of up) {
         await env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
@@ -56,14 +58,16 @@ async function refreshData(env) {
       }
       const rp = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=" + id);
       const dp = await rp.json();
+      if (trace) trace.push(name + " past " + rp.status + " n=" + ((dp.events || []).length));
       const last = (dp.events || []).slice(0, 30);
       for (const e of last) {
         if (e.intHomeScore === null || e.intAwayScore === null) continue;
         await env.DB.prepare("INSERT OR REPLACE INTO played (id, league, home, away, hs, as_, ts) VALUES (?, ?, ?, ?, ?, ?, ?)")
           .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", Number(e.intHomeScore), Number(e.intAwayScore), (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")).run();
       }
-    } catch (e) {}
+    } catch (e) { if (trace) trace.push(name + " erreur: " + String(e && e.message || e)); }
   }
+  return trace;
 }
 
 async function upcoming(env, limit) {
@@ -261,8 +265,9 @@ export default {
     }
 
     if (u.pathname === "/refresh") {
-      try { await refreshData(env); return new Response("refresh ok"); }
-      catch (e) { return new Response("refresh erreur: " + String(e && e.message || e)); }
+      const trace = [];
+      try { await refreshData(env, trace); } catch (e) { trace.push("fatal: " + String(e && e.message || e)); }
+      return new Response(trace.join("\n") || "refresh sans journal");
     }
 
     if (u.pathname === "/dbcheck") {
