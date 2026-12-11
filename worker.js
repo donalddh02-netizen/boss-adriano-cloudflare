@@ -458,6 +458,30 @@ async function handle(env, msg) {
   if (!chat_id || !text) return;
   const low = text.toLowerCase();
 
+  const k = norm(text);
+
+  // commandes du clavier persistant : tolerance emojis, accents, casse
+  if (k === "ligues" || k === "ligue") {
+    const m = await leaguesMenu(env);
+    return send(env, chat_id, m.text, m.keyboard || KB_MAIN);
+  }
+  if (k === "matchsdujour") {
+    const m = await leaguesMenu(env);
+    return send(env, chat_id, m.text, m.keyboard || KB_MAIN);
+  }
+  if (k === "menu") {
+    return send(env, chat_id, HELP, KB_MAIN);
+  }
+  if (k.indexOf("forme") === 0) {
+    return send(env, chat_id, "Donne-moi le nom de l'equipe, par exemple : /forme Real Madrid", KB_MAIN);
+  }
+  if (k === "pronosticsdujour" || k === "pronostics") {
+    const rows = await env.DB.prepare("SELECT home, away, league, pick, prob, tip FROM tips ORDER BY ts ASC LIMIT 12").all().then((r) => r.results || []);
+    if (!rows.length) return send(env, chat_id, "Je prepare mes pronostics, redemande dans quelques minutes.", KB_MAIN);
+    const lines = rows.map((r) => "\u25AB\uFE0F <b>" + esc(r.home) + "</b> \uD83C\uDD9A <b>" + esc(r.away) + "</b>\n     \uD83C\uDFC6 " + esc(r.league) + "\n     \u2705 " + esc(r.tip || r.pick || ""));
+    return send(env, chat_id, "\uD83C\uDFAF <b>PRONOSTICS DU JOUR</b>\n\n" + lines.join("\n\n") + "\n\n\u26A0\uFE0F <i>Des probabilites, pas des certitudes.</i>", KB_MAIN);
+  }
+
   if (low.startsWith("/start") || low.startsWith("/aide") || low.startsWith("/help")) {
     return send(env, chat_id, HELP, KB_MAIN);
   }
