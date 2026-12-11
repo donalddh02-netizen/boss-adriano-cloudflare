@@ -40,7 +40,8 @@ function send(env, chat_id, text, markup) {
 async function ensureSchema(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS fixtures (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, ts TEXT)"),
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS played (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, hs INTEGER, as_ INTEGER, ts TEXT)")
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS played (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, hs INTEGER, as_ INTEGER, ts TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS tips (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, ts TEXT, pick TEXT, prob INTEGER, over INTEGER, lh REAL, la REAL, created TEXT)")
   ]);
 }
 
@@ -217,6 +218,20 @@ function predictFromForm(h, a) {
   return { p1: pctv(p1), px: pctv(px), p2: pctv(p2), over: pctv(over), lh: Math.round(lh * 10) / 10, la: Math.round(la * 10) / 10 };
 }
 
+async function buildTips(env) {
+  const rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 10").all().then((r) => r.results || []);
+  const stmts = [];
+  for (const r of rows) {
+    const pr = await analyzePair(env, r.home, r.away);
+    if (!pr) continue;
+    const best = [["1", pr.p1], ["X", pr.px], ["2", pr.p2]].sort((x, y) => y[1] - x[1])[0];
+    stmts.push(env.DB.prepare("INSERT OR REPLACE INTO tips (id, league, home, away, ts, pick, prob, over, lh, la, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(r.id, r.league, r.home, r.away, r.ts, best[0], best[1], pr.over, pr.lh, pr.la, new Date().toISOString()));
+  }
+  for (let i = 0; i < stmts.length; i += 40) await env.DB.batch(stmts.slice(i, i + 40));
+  return stmts.length;
+}
+
 async function aiChat(env, text, context) {
   if (!env.OPENROUTER_API_KEY) return null;
   const models = [
@@ -269,6 +284,14 @@ async function handle(env, msg) {
 
   if (low.startsWith("/matchs_old")) {
     return send(env, chat_id, "Les prochains matchs :\n" + (await listMatches(env)), MENU);
+  }
+
+  if (low.startsWith("/pronostics")) {
+    const rows = await env.DB.prepare("SELECT home, away, league, pick, prob, over FROM tips ORDER BY ts ASC LIMIT 10").all().then((r) => r.results || []);
+    if (!rows.length) return send(env, chat_id, "Je prepare mes pronostics du jour, redemande dans quelques minutes.", MENU);
+    const label = { "1": "victoire a domicile", X: "match nul", "2": "victoire a l'exterieur" };
+    const lines = rows.map((r) => "- " + r.home + " - " + r.away + " (" + r.league + ") : " + (label[r.pick] || r.pick) + ", " + r.prob + "% ; plus de 2,5 buts " + r.over + "%");
+    return send(env, chat_id, "Mes pronostics du jour :\n" + lines.join("\n") + "\n\nCe sont des probabilites, pas des certitudes.", MENU);
   }
 
   if (low.startsWith("/pronostic")) {
@@ -334,6 +357,7 @@ export default {
       const now = new Date((event && event.scheduledTime) || Date.now());
       const h = (now.getUTCHours() + 1) % 24;
       try { await refreshData(env, null, h === 1); } catch (e) {}
+      try { await buildTips(env); } catch (e) {}
       if (h === 8) { try { await digest(env); } catch (e) {} }
     })());
   },
@@ -359,6 +383,13 @@ export default {
       const trace = [];
       try { await refreshData(env, trace); } catch (e) { trace.push("fatal: " + String(e && e.message || e)); }
       return new Response(trace.join("\n") || "refresh sans journal");
+    }
+
+    if (u.pathname === "/tips") {
+      let n = 0, err = "";
+      try { n = await buildTips(env); } catch (e) { err = String(e && e.message || e); }
+      const c = await env.DB.prepare("SELECT COUNT(*) AS n FROM tips").first();
+      return new Response("pronostics generes=" + n + " total=" + c.n + (err ? " erreur=" + err : ""));
     }
 
     if (u.pathname === "/cleanup") {
