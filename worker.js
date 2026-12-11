@@ -78,16 +78,21 @@ async function refreshData(env, log, withResults) {
     const rt = await fetch("https://tejtips.com/upcoming-matches", { headers: { "user-agent": "Mozilla/5.0" } });
     const html = await rt.text();
     const months = { jan: 1, fev: 2, "fév": 2, mar: 3, abr: 4, mai: 5, jun: 6, jul: 7, ago: 8, set: 9, out: 10, nov: 11, dez: 12 };
-    const re = new RegExp("\\[([^\\]]+?) vs ([^\\]]+?) \u2014 ver mais dicas na app\\]\\(https:\\/\\/tejtips\\.com\\/app-football\\/\\?match=(\\d+)\\)([^0-9]{0,40}?)(\\d{1,2}) ([A-Za-zÀ-ÿ]{3,4})", "g");
+    const blocks = html.split('<article class="tt-match');
     const stmts = [];
-    let m;
-    while ((m = re.exec(html)) !== null) {
-      const league = (m[4] || "").trim() || "Football";
-      const day = String(m[5]).padStart(2, "0");
-      const mon = months[(m[6] || "").toLowerCase()] || 1;
+    for (const bl of blocks.slice(1)) {
+      const id = (bl.match(/match=(\d+)/) || [])[1];
+      let label = (bl.match(/aria-label="([^"]+)"/) || [])[1] || "";
+      label = label.split(/\s+[\u2014\u2013-]\s+/)[0].trim();
+      if (!id || label.indexOf(" vs ") < 0) continue;
+      const pair = label.split(" vs ");
+      const comp = (bl.match(/tt-match__comp">([^<]+)</) || [])[1] || "Football";
+      const dm = bl.match(/tt-match__date">(\d{1,2})\s*([A-Za-zÀ-ÿ]{3,4})</) || [];
+      const day = String(dm[1] || "01").padStart(2, "0");
+      const mon = months[(dm[2] || "jan").toLowerCase()] || 1;
       const ts = "2026-" + String(mon).padStart(2, "0") + "-" + day + "T00:00";
       stmts.push(env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
-        .bind("T|" + m[3], league, m[1].trim(), m[2].trim(), ts));
+        .bind("T|" + id, comp.trim(), pair[0].trim(), pair[1].trim(), ts));
     }
     for (let i = 0; i < stmts.length; i += 60) await env.DB.batch(stmts.slice(i, i + 60));
     trace.push("matchs du jour " + rt.status + " n=" + stmts.length);
