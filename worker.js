@@ -239,16 +239,22 @@ async function marketList(env, kind) {
   return { text: out.join("\n"), keyboard: KB_TIPS };
 }
 
-async function allFixtures(env) {
-  // uniquement les matchs qui ont un pronostic (tejtips en priorite, forebet pour les autres)
-  const q = "SELECT id, league, home, away, ts, tip FROM tips WHERE ts IS NOT NULL AND ts >= strftime('%Y-%m-%dT%H:%M','now','-3 hours') ORDER BY ts ASC LIMIT 400";
+function dateStr(day) {
+  const d = new Date(Date.now() + 3600 * 1000);
+  if (day) d.setUTCDate(d.getUTCDate() + day);
+  return d.toISOString().slice(0, 10);
+}
+
+async function allFixtures(env, day) {
+  day = day || 0;
+  const ds = dateStr(day);
+  let q = "SELECT id, league, home, away, ts, tip FROM tips WHERE ts LIKE '" + ds + "%'";
+  if (!day) q += " AND ts >= strftime('%Y-%m-%dT%H:%M','now','-3 hours')";
+  q += " ORDER BY ts ASC LIMIT 400";
   let rows = await env.DB.prepare(q).all().then((r) => r.results || []);
-  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare(q).all().then((r) => r.results || []); }
+  if (!rows.length) { try { await refreshData(env); } catch (e) {} rows = await env.DB.prepare(q).all().then((r) => r.results || []); }
   const seen = new Set();
-  return rows.filter((r) => {
-    const k = r.home + "|" + r.away + "|" + r.ts;
-    if (seen.has(k)) return false; seen.add(k); return true;
-  });
+  return rows.filter((r) => { const k = r.home + "|" + r.away + "|" + r.ts; if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
 function leagueList(rows) {
@@ -262,73 +268,31 @@ function hourKey(ts) {
   return t.includes("T00:00") ? "00:00" : t.slice(11, 16);
 }
 
-async function leaguesMenu(env) {
-  const rows = await allFixtures(env);
-  if (!rows.length) return { text: "Je n'ai pas encore de matchs en base. Redemande dans un instant.", keyboard: null };
+async function leaguesMenu(env, day) {
+  day = day || 0;
+  const rows = await allFixtures(env, day);
+  const ds = dateStr(day);
+  const label = day === 0 ? "Aujourd'hui" : day === 1 ? "Demain" : "Apres-demain";
+  if (!rows.length) return { text: "\uD83D\uDCC5 <b>" + label + "</b> (" + ds + ")\n\nAucun match avec pronostic pour cette date.", keyboard: kbReply([[{ text: "\uD83D\uDCC5 Aujourd'hui" }, { text: "\uD83D\uDCC5 Demain" }], [{ text: "\uD83C\uDFE0 Menu" }]]) };
   const lg = leagueList(rows);
   const sorted = lg.slice().sort((a, b) => {
     const ca = countryOf(a.name), cb = countryOf(b.name);
     return ca === cb ? a.name.localeCompare(b.name) : ca.localeCompare(cb);
   });
-  const rowsTxt = [];
-  const flat = [];
+  const rowsTxt = [], flat = [];
+  const suf = day === 0 ? " J" : day === 1 ? " D" : " A";
   for (const it of sorted.slice(0, 40)) {
-    const label = countryOf(it.name) + " \u00B7 " + it.name;
-    const nm = label.length > 23 ? label.slice(0, 22) + "." : label;
+    const full = countryOf(it.name) + " \u00B7 " + it.name;
+    const nm = full.length > 23 ? full.slice(0, 22) + "." : full;
     rowsTxt.push(nm.padEnd(24, " ") + String(it.n).padStart(4, " "));
-    flat.push(it.name + " (" + it.n + ")");
+    flat.push(it.name + " (" + it.n + ")" + suf);
   }
   const table = "<pre>" + " PAYS \u00B7 LIGUE            NB" + "\n" + "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500" + "\n" + rowsTxt.join("\n") + "</pre>";
-  const lines = [table];
-  const kb = [];
+  const lines = ["\uD83D\uDCC5 <b>" + label + "</b> (" + ds + ") \u00B7 " + rows.length + " matchs", "", table];
+  const kb = [[{ text: day === 0 ? "\uD83D\uDCC5 Aujourd'hui \u2713" : "\uD83D\uDCC5 Aujourd'hui" }, { text: day === 1 ? "\uD83D\uDCC5 Demain \u2713" : "\uD83D\uDCC5 Demain" }]];
   for (let i = 0; i < flat.length; i += 2) kb.push(flat.slice(i, i + 2).map((t) => ({ text: t.slice(0, 60) })));
   kb.push([{ text: "\uD83C\uDFE0 Menu" }]);
   return { text: lines.join("\n"), keyboard: kbReply(kb) };
-}
-
-function norm(t) {
-  return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-}
-
-async function verdictFor(env, row, tip) {
-  if (!tip) return null;
-  try {
-    const list = await env.DB.prepare("SELECT home, away, hs, as_ FROM played WHERE league = ? ORDER BY ts DESC LIMIT 400").bind(row.league || "").all().then((r) => r.results || []);
-    const nh = norm(row.home).slice(0, 6), na = norm(row.away).slice(0, 6);
-    const hit = list.find((x) => norm(x.home).indexOf(nh) === 0 && norm(x.away).indexOf(na) === 0);
-    if (!hit) return null;
-    const score = hit.hs + "-" + hit.as_;
-    const total = hit.hs + hit.as_;
-    let ok = null;
-    if (/Plus de 1[.,]5/i.test(tip)) ok = total > 1;
-    else if (/Plus de 2[.,]5/i.test(tip)) ok = total > 2;
-    else if (/Plus de 3[.,]5/i.test(tip)) ok = total > 3;
-    else if (/Moins de 3[.,]5/i.test(tip)) ok = total < 3;
-    else if (/Moins de 2[.,]5/i.test(tip)) ok = total < 2;
-    else if (/1X/i.test(tip)) ok = hit.hs >= hit.as_;
-    else if (/X2/i.test(tip)) ok = hit.as_ >= hit.hs;
-    else if (/Victoire a domicile|Resultat 1\b/i.test(tip)) ok = hit.hs > hit.as_;
-    else if (/Victoire a l exterieur|Resultat 2\b/i.test(tip)) ok = hit.as_ > hit.hs;
-    else if (/Match nul|Resultat X\b/i.test(tip)) ok = hit.hs === hit.as_;
-    return { score, ok };
-  } catch (e) { return null; }
-}
-
-function countryOf(name) {
-  const n = String(name || "");
-  const map = {
-    "Premier League": "Angleterre", "Championship": "Angleterre",
-    "Liga": "Espagne", "Liga 2": "Espagne",
-    "Serie A": "Italie", "Serie B": "Italie",
-    "Bundesliga": "Allemagne", "Bundesliga 2": "Allemagne",
-    "Ligue 1": "France", "Ligue 2": "France",
-    "Eredivisie": "Pays-Bas", "Primeira Liga": "Portugal"
-  };
-  if (map[n]) return map[n];
-  const first = n.split(" ")[0];
-  const known = ["Allemagne", "Angleterre", "Espagne", "Italie", "France", "Portugal", "Pays-Bas", "Belgique", "Turquie", "Maroc", "Autriche", "Roumanie", "Arabie", "Afrique", "Ecosse", "Grece", "Suisse", "Danemark", "Suede", "Pologne", "Bresil", "Argentine", "Mexique", "Etats-Unis", "Japon", "Chine", "Egypte", "Algerie", "Tunisie", "Cameroun", "Ghana", "Nigeria", "Inde", "Australie", "Russie", "Ukraine", "Croatie", "Serbie", "Bulgarie", "Hongrie", "Slovaquie", "Slovenie", "Israel", "Chypre", "Finlande", "Islande", "Irlande", "Coree", "Thailande", "Indonesie", "Malaisie", "Vietnam", "Qatar", "Emirats", "feminin"];
-  if (known.indexOf(first) >= 0) return first;
-  return "Autres";
 }
 
 function hoursOf(rows, leagueName) {
@@ -338,20 +302,22 @@ function hoursOf(rows, leagueName) {
   return { mine, hours };
 }
 
-async function hoursMenu(env, leagueName) {
-  const rows = await allFixtures(env);
+async function hoursMenu(env, leagueName, day) {
+  day = day || 0;
+  const rows = await allFixtures(env, day);
   const lg = leagueList(rows);
   const item = lg.find((x) => x.name === leagueName) || lg.find((x) => leagueName && x.name.indexOf(leagueName) === 0);
-  if (!item) return leaguesMenu(env);
+  if (!item) return leaguesMenu(env, day);
   const { mine, hours } = hoursOf(rows, item.name);
   const keys = Object.keys(hours).sort();
+  const suf = day === 0 ? " J" : day === 1 ? " D" : " A";
   const lines = ["\uD83C\uDFC6 <b>" + esc(item.name) + "</b> \u00B7 " + mine.length + " matchs", "", "\uD83D\uDD52 Appuie sur une tranche horaire :"];
   const flat = [];
   keys.forEach((h, i) => {
     const next = keys[i + 1];
     const label = next && next !== "00:00" ? h + " - " + next : h;
     lines.push("\u2022 <b>" + label + "</b> : " + hours[h].length + (hours[h].length > 1 ? " matchs" : " match"));
-    flat.push(item.name.slice(0, 16) + " \u00B7 " + label + " (" + hours[h].length + ")");
+    flat.push(item.name.slice(0, 16) + " \u00B7 " + label + " (" + hours[h].length + ")" + suf);
   });
   const kb = [];
   for (let i = 0; i < flat.length; i += 2) kb.push(flat.slice(i, i + 2).map((t) => ({ text: t.slice(0, 60) })));
@@ -359,18 +325,18 @@ async function hoursMenu(env, leagueName) {
   return { text: lines.join("\n"), keyboard: kbReply(kb.slice(0, 40)) };
 }
 
-async function matchesOfHour(env, leagueName, hourLabel) {
-  const rows = await allFixtures(env);
+async function matchesOfHour(env, leagueName, hourLabel, day, suffix) {
+  day = day || 0;
+  const rows = await allFixtures(env, day);
   const lg = leagueList(rows);
   const item = lg.find((x) => x.name === leagueName) || lg.find((x) => leagueName && x.name.indexOf(leagueName) === 0);
-  if (!item) return leaguesMenu(env);
+  if (!item) return leaguesMenu(env, day);
   const { mine, hours } = hoursOf(rows, item.name);
   const keys = Object.keys(hours).sort();
   let target = hourLabel.slice(0, 5);
-  if (!hours[target]) {
-    target = keys.find((h) => hourLabel.indexOf(h) === 0) || keys[0];
-  }
+  if (!hours[target]) target = keys.find((h) => hourLabel.indexOf(h) === 0) || keys[0];
   const list = hours[target] || mine;
+  const suf = day === 0 ? " J" : day === 1 ? " D" : " A";
   const lines = ["\uD83C\uDFC6 <b>" + esc(item.name) + "</b>", "\uD83D\uDD52 <b>" + esc(target) + "</b> \u00B7 " + list.length + (list.length > 1 ? " matchs" : " match"), "", "\uD83D\uDC47 Appuie sur ton match :"];
   const kb = list.slice(0, 30).map((r) => [{ text: (r.home + " - " + r.away).slice(0, 60) }]);
   kb.push([{ text: "\u25C0 Ligues" }, { text: "\uD83C\uDFE0 Menu" }]);
@@ -506,6 +472,10 @@ async function handle(env, msg) {
 
   const k = norm(text);
 
+  if (k === "aujourdhui") { const m = await leaguesMenu(env, 0); return send(env, chat_id, m.text, m.keyboard || KB_MAIN); }
+  if (k === "demain") { const m = await leaguesMenu(env, 1); return send(env, chat_id, m.text, m.keyboard || KB_MAIN); }
+  if (k === "apresdemain") { const m = await leaguesMenu(env, 2); return send(env, chat_id, m.text, m.keyboard || KB_MAIN); }
+
   if (k === "1x2" || k === "pronostics1x2") {
     const m = await marketList(env, "1x2");
     return send(env, chat_id, m.text, m.keyboard || KB_TIPS);
@@ -529,12 +499,10 @@ async function handle(env, msg) {
 
   // commandes du clavier persistant : tolerance emojis, accents, casse
   if (k === "ligues" || k === "ligue") {
-    const m = await leaguesMenu(env);
-    return send(env, chat_id, m.text, m.keyboard || KB_MAIN);
+    return send(env, chat_id, "\uD83D\uDCC5 <b>Quelle date ?</b>\n\nChoisis le jour, puis la ligue.", kbReply([[{ text: "\uD83D\uDCC5 Aujourd'hui" }, { text: "\uD83D\uDCC5 Demain" }], [{ text: "\uD83D\uDCC5 Apres-demain" }], [{ text: "\uD83C\uDFE0 Menu" }]]));
   }
   if (k === "matchsdujour") {
-    const m = await leaguesMenu(env);
-    return send(env, chat_id, m.text, m.keyboard || KB_MAIN);
+    return send(env, chat_id, "\uD83D\uDCC5 <b>Quelle date ?</b>\n\nChoisis le jour, puis la ligue.", kbReply([[{ text: "\uD83D\uDCC5 Aujourd'hui" }, { text: "\uD83D\uDCC5 Demain" }], [{ text: "\uD83D\uDCC5 Apres-demain" }], [{ text: "\uD83C\uDFE0 Menu" }]]));
   }
   if (k === "menu") {
     return send(env, chat_id, HELP, KB_MAIN);
@@ -564,26 +532,29 @@ async function handle(env, msg) {
   }
 
   // CHOIX_LIGUE : bouton de ligue recu comme message
-  if (/^(.+?)\s*\(\d+\)$/.test(text) && !/^\d{2}:\d{2}/.test(text)) {
-    const nm = text.replace(/\s*\(\d+\)$/, "").trim();
+  const mLigue = text.match(/^(.+?)\s*\(\d+\)\s*([JDA])?$/);
+  if (mLigue && !/^\d{2}:\d{2}/.test(text)) {
+    const dLig = mLigue[2] === "D" ? 1 : mLigue[2] === "A" ? 2 : 0;
+    const nm = text.replace(/\s*\(\d+\)\s*[JDA]?$/, "").trim();
     if (!/\u00B7/.test(nm)) {
-      const rows = await allFixtures(env);
+      const rows = await allFixtures(env, dLig);
       const lg = leagueList(rows);
       const found = lg.find((x) => x.name === nm) || lg.find((x) => x.name.slice(0, 16) === nm);
       if (found) {
-        const m = await hoursMenu(env, found.name);
+        const m = await hoursMenu(env, found.name, dLig);
         return send(env, chat_id, m.text, m.keyboard || MENU);
       }
     }
   }
 
   // CHOIX_HEURE : "Ligue * 18:00 - 19:00 (3)"
-  if (/\u00B7\s*\d{2}:\d{2}/.test(text) && /\(\d+\)$/.test(text)) {
-    const clean = text.replace(/\s*\(\d+\)$/, "");
+  if (/\u00B7\s*\d{2}:\d{2}/.test(text) && /\(\d+\)\s*[JDA]?$/.test(text)) {
+    const dHeure = /\sD$/.test(text.trim()) ? 1 : /\sA$/.test(text.trim()) ? 2 : 0;
+    const clean = text.replace(/\s*\(\d+\)\s*[JDA]?$/, "");
     const parts = clean.split(/\u00B7/);
     const lgName = (parts[0] || "").trim();
     const hourLabel = (parts[1] || "").trim();
-    const m = await matchesOfHour(env, lgName, hourLabel);
+    const m = await matchesOfHour(env, lgName, hourLabel, dHeure);
     return send(env, chat_id, m.text, m.keyboard || MENU);
   }
 
