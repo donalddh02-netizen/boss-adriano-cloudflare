@@ -44,11 +44,11 @@ async function ensureSchema(env) {
   ]);
 }
 
-async function refreshData(env, log) {
+async function refreshData(env, log, withResults) {
   const trace = log || [];
   try { await ensureSchema(env); } catch (e) { trace.push("schema: " + String(e && e.message || e)); }
 
-  for (const [code, name] of CSV_LEAGUES) {
+  if (withResults) for (const [code, name] of CSV_LEAGUES) {
     try {
       const r = await fetch("https://www.football-data.co.uk/mmz4281/2627/" + code + ".csv");
       const t = await r.text();
@@ -331,10 +331,10 @@ async function digest(env) {
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil((async () => {
-      try { await refreshData(env); } catch (e) {}
-      if (!event || !event.cron || event.cron.indexOf("0 8") === 0) {
-        try { await digest(env); } catch (e) {}
-      }
+      const now = new Date((event && event.scheduledTime) || Date.now());
+      const h = (now.getUTCHours() + 1) % 24;
+      try { await refreshData(env, null, h === 1); } catch (e) {}
+      if (h === 8) { try { await digest(env); } catch (e) {} }
     })());
   },
   async fetch(request, env) {
