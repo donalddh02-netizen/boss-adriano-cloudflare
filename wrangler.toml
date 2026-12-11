@@ -1,0 +1,8 @@
+name = "boss-adriano"
+main = "worker.js"
+compatibility_date = "2026-12-11"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "boss_adriano"
+database_id = "REMPLACER_PAR_ID_D1"
