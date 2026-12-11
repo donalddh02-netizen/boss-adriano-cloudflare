@@ -102,21 +102,28 @@ async function refreshData(env, log) {
     } catch (e) { trace.push(name + " csv erreur: " + String(e && e.message || e)); }
   }
 
-  const fx = [];
-  for (const [id, name] of LEAGUES) {
-    try {
-      const du = await fetchJson("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=" + id);
-      const up = (du.events || []).slice(0, 20);
-      for (const e of up) {
-        fx.push(env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
-          .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")));
-      }
-      trace.push(name + " calendrier n=" + up.length);
-    } catch (e) { trace.push(name + " calendrier erreur: " + String(e && e.message || e)); }
-  }
-  for (let i = 0; i < fx.length; i += 60) {
-    try { await env.DB.batch(fx.slice(i, i + 60)); } catch (e) { trace.push("fixtures batch: " + String(e && e.message || e)); }
-  }
+  try {
+    const rf = await fetch("https://www.football-data.co.uk/fixtures.csv");
+    const tf = await rf.text();
+    const lf = tf.split("\n");
+    const stmts = [];
+    for (let i = 1; i < lf.length; i++) {
+      const c = lf[i].replace(/\r/g, "").split(",");
+      if (c.length < 5) continue;
+      const parts = (c[1] || "").split("/");
+      if (parts.length !== 3) continue;
+      const ts = parts[2] + "-" + parts[1].padStart(2, "0") + "-" + parts[0].padStart(2, "0") + "T" + (c[2] || "00:00");
+      const label = (CSV_LEAGUES.find((x) => x[0] === c[0]) || [c[0], c[0]])[1];
+      const id = "F|" + c[0] + "|" + ts + "|" + c[3] + "|" + c[4];
+      stmts.push(env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
+        .bind(id, label, c[3] || "", c[4] || "", ts));
+    }
+    for (let i = 0; i < stmts.length; i += 60) {
+      await env.DB.batch(stmts.slice(i, i + 60));
+    }
+    trace.push("calendrier csv " + rf.status + " matchs=" + stmts.length);
+  } catch (e) { trace.push("calendrier erreur: " + String(e && e.message || e)); }
+
   return trace;
 }
 
@@ -148,7 +155,7 @@ async function analyzePair(env, home, away) {
 }
 
 async function matchesMenu(env, onlyToday) {
-  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 40").all().then((r) => r.results || []);
+  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 200").all().then((r) => r.results || []);
   if (!rows.length) { await refreshData(env); rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 40").all().then((r) => r.results || []); }
   if (onlyToday) {
     const d = new Date();
