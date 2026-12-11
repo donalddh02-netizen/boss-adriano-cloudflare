@@ -362,7 +362,7 @@ export default {
     }
 
     if (u.pathname === "/cleanup") {
-      const del = await env.DB.prepare("DELETE FROM fixtures WHERE id NOT LIKE 'F|%'").run();
+      const del = await env.DB.prepare("DELETE FROM fixtures WHERE id NOT LIKE '%|%'").run();
       const rest = await env.DB.prepare("SELECT COUNT(*) AS n FROM fixtures").first();
       const pl = await env.DB.prepare("SELECT COUNT(*) AS n FROM played").first();
       return new Response("supprimes=" + ((del.meta && del.meta.changes) || 0) + " fixtures=" + rest.n + " played=" + pl.n);
