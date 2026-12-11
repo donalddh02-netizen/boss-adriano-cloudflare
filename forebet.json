@@ -1,0 +1,398 @@
+[
+ {
+  "away": "Nürnberg",
+  "home": "Magdeburg",
+  "id": "2490825",
+  "league": "Allemagne D2",
+  "prob": 43,
+  "tip": "Victoire a domicile (43/26/31 %) - score prevu 3 - 1",
+  "ts": "2026-12-11T12:30"
+ },
+ {
+  "away": "Kaiserslautern",
+  "home": "Arminia Bielefeld",
+  "id": "2490826",
+  "league": "Allemagne D2",
+  "prob": 31,
+  "tip": "Match nul (31/37/33 %) - score prevu 1 - 1",
+  "ts": "2026-12-11T12:30"
+ },
+ {
+  "away": "Rapid Wien II",
+  "home": "First Vienna",
+  "id": "2477024",
+  "league": "Autriche D2",
+  "prob": 63,
+  "tip": "Victoire a domicile (63/18/19 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T12:30"
+ },
+ {
+  "away": "Kapfenberg",
+  "home": "SKU Amstetten",
+  "id": "2477025",
+  "league": "Autriche D2",
+  "prob": 46,
+  "tip": "Victoire a domicile (46/30/24 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T12:30"
+ },
+ {
+  "away": "Floridsdorfer AC",
+  "home": "Admira",
+  "id": "2477026",
+  "league": "Autriche D2",
+  "prob": 38,
+  "tip": "Victoire a domicile (38/35/27 %) - score prevu 2 - 0",
+  "ts": "2026-12-11T12:30"
+ },
+ {
+  "away": "Al Ahli",
+  "home": "Ittihad Jeddah",
+  "id": "2494686",
+  "league": "Arabie saoudite",
+  "prob": 37,
+  "tip": "Victoire a domicile (37/27/36 %) - score prevu 3 - 1",
+  "ts": "2026-12-11T12:30"
+ },
+ {
+  "away": "Highbury",
+  "home": "Cape Town City",
+  "id": "2519778",
+  "league": "Afrique du Sud D2",
+  "prob": 32,
+  "tip": "Match nul (32/35/33 %) - score prevu 1 - 1",
+  "ts": "2026-12-11T12:30"
+ },
+ {
+  "away": "Nürnberg W",
+  "home": "Bayern Munich W",
+  "id": "2512964",
+  "league": "Allemagne feminin",
+  "prob": 78,
+  "tip": "Victoire a domicile (78/12/10 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T12:30"
+ },
+ {
+  "away": "Cluj",
+  "home": "Univ Cluj-Napoca",
+  "id": "2468364",
+  "league": "Roumanie",
+  "prob": 37,
+  "tip": "Match nul (37/39/25 %) - score prevu 1 - 1",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "Maghreb Tétouan",
+  "home": "Kawkab Marrakech",
+  "id": "2566161",
+  "league": "Maroc",
+  "prob": 57,
+  "tip": "Victoire a domicile (57/25/18 %) - score prevu 2 - 0",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "Fortuna Düsseldorf",
+  "home": "Viktoria Köln",
+  "id": "2491223",
+  "league": "Allemagne D3",
+  "prob": 42,
+  "tip": "Victoire a domicile (42/32/27 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "Monts d'Or Azergues",
+  "home": "FC Istres",
+  "id": "2554285",
+  "league": "France D4",
+  "prob": 31,
+  "tip": "Match nul (31/40/29 %) - score prevu 1 - 1",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "US Avranches",
+  "home": "US Saint-Malo",
+  "id": "2516976",
+  "league": "France D4",
+  "prob": 30,
+  "tip": "Victoire a l exterieur (30/24/46 %) - score prevu 0 - 1",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "Chauray FC",
+  "home": "Stade Briochin",
+  "id": "2516981",
+  "league": "France D4",
+  "prob": 38,
+  "tip": "Victoire a domicile (38/32/30 %) - score prevu 2 - 0",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "CA Bastia",
+  "home": "SAS Épinal",
+  "id": "2516735",
+  "league": "France D4",
+  "prob": 40,
+  "tip": "Victoire a domicile (40/25/35 %) - score prevu 1 - 0",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "FC Schalke II",
+  "home": "Sportfreunde Siegen",
+  "id": "2479527",
+  "league": "Allemagne D4",
+  "prob": 53,
+  "tip": "Victoire a domicile (53/25/22 %) - score prevu 3 - 2",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "Hertha BSC II",
+  "home": "Greifswalder",
+  "id": "2472437",
+  "league": "Allemagne D4",
+  "prob": 41,
+  "tip": "Match nul (41/45/14 %) - score prevu 2 - 2",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "BFC Preussen",
+  "home": "Lokomotive Leipzig",
+  "id": "2472439",
+  "league": "Allemagne D4",
+  "prob": 36,
+  "tip": "Victoire a domicile (36/30/34 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "Lusitano de Évora",
+  "home": "CD Mafra",
+  "id": "2566635",
+  "league": "Portugal D3",
+  "prob": 31,
+  "tip": "Match nul (31/40/29 %) - score prevu 2 - 2",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "Huesca",
+  "home": "Rayo Majadahonda",
+  "id": "2528418",
+  "league": "Espagne D3",
+  "prob": 31,
+  "tip": "Victoire a l exterieur (31/33/35 %) - score prevu 0 - 1",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "BTS Neustadt",
+  "home": "OSC Bremerhaven",
+  "id": "2510670",
+  "league": "Allemagne D5",
+  "prob": 50,
+  "tip": "Victoire a domicile (50/21/28 %) - score prevu 3 - 2",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "HERA W",
+  "home": "SBV Excelsior W",
+  "id": "2567254",
+  "league": "Pays-Bas feminin",
+  "prob": 29,
+  "tip": "Victoire a l exterieur (29/28/43 %) - score prevu 1 - 3",
+  "ts": "2026-12-11T13:00"
+ },
+ {
+  "away": "Hartberg",
+  "home": "Austria Lustenau",
+  "id": "2476862",
+  "league": "Autriche",
+  "prob": 32,
+  "tip": "Victoire a l exterieur (32/26/42 %) - score prevu 1 - 2",
+  "ts": "2026-12-11T13:30"
+ },
+ {
+  "away": "Hamburger SV II",
+  "home": "Drochtersen / Assel",
+  "id": "2479215",
+  "league": "Allemagne D4",
+  "prob": 44,
+  "tip": "Victoire a domicile (44/24/33 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T13:30"
+ },
+ {
+  "away": "Bergisch Gladbach",
+  "home": "Borussia Dortmund II",
+  "id": "2479524",
+  "league": "Allemagne D4",
+  "prob": 75,
+  "tip": "Victoire a domicile (75/11/14 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T13:30"
+ },
+ {
+  "away": "Bonner SC",
+  "home": "Sportfreunde Lotte",
+  "id": "2479528",
+  "league": "Allemagne D4",
+  "prob": 25,
+  "tip": "Victoire a l exterieur (25/20/55 %) - score prevu 1 - 2",
+  "ts": "2026-12-11T13:30"
+ },
+ {
+  "away": "Chemnitzer FC",
+  "home": "FSV Zwickau",
+  "id": "2472438",
+  "league": "Allemagne D4",
+  "prob": 20,
+  "tip": "Victoire a l exterieur (20/17/62 %) - score prevu 0 - 2",
+  "ts": "2026-12-11T13:30"
+ },
+ {
+  "away": "Eintracht Rheine",
+  "home": "Preußen Münster II",
+  "id": "2510384",
+  "league": "Allemagne D5",
+  "prob": 35,
+  "tip": "Match nul (35/36/29 %) - score prevu 2 - 2",
+  "ts": "2026-12-11T13:30"
+ },
+ {
+  "away": "Monheim",
+  "home": "Wuppertaler SV",
+  "id": "2510917",
+  "league": "Allemagne D5",
+  "prob": 31,
+  "tip": "Victoire a l exterieur (31/33/36 %) - score prevu 0 - 1",
+  "ts": "2026-12-11T13:30"
+ },
+ {
+  "away": "Schwarz-Weiß Essen",
+  "home": "Fortuna Dusseldorf II",
+  "id": "2510918",
+  "league": "Allemagne D5",
+  "prob": 40,
+  "tip": "Victoire a domicile (40/29/31 %) - score prevu 1 - 0",
+  "ts": "2026-12-11T13:30"
+ },
+ {
+  "away": "Helmond Sport",
+  "home": "Vitesse",
+  "id": "2492487",
+  "league": "Pays-Bas D2",
+  "prob": 38,
+  "tip": "Victoire a domicile (38/29/33 %) - score prevu 3 - 1",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "FC Eindhoven",
+  "home": "TOP Oss",
+  "id": "2492488",
+  "league": "Pays-Bas D2",
+  "prob": 40,
+  "tip": "Victoire a domicile (40/25/35 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "FC Den Bosch",
+  "home": "Roda Kerkrade",
+  "id": "2492489",
+  "league": "Pays-Bas D2",
+  "prob": 51,
+  "tip": "Victoire a domicile (51/28/20 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "Waalwijk",
+  "home": "Jong Utrecht",
+  "id": "2492490",
+  "league": "Pays-Bas D2",
+  "prob": 27,
+  "tip": "Victoire a l exterieur (27/24/49 %) - score prevu 2 - 3",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "NAC Breda",
+  "home": "Jong AZ Alkmaar",
+  "id": "2492491",
+  "league": "Pays-Bas D2",
+  "prob": 18,
+  "tip": "Victoire a l exterieur (18/20/61 %) - score prevu 1 - 3",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "MVV Maastricht",
+  "home": "Jong Ajax",
+  "id": "2492492",
+  "league": "Pays-Bas D2",
+  "prob": 34,
+  "tip": "Victoire a l exterieur (34/28/38 %) - score prevu 1 - 2",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "Volendam",
+  "home": "Heracles",
+  "id": "2492493",
+  "league": "Pays-Bas D2",
+  "prob": 53,
+  "tip": "Victoire a domicile (53/21/26 %) - score prevu 3 - 2",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "FC Dordrecht",
+  "home": "De Graafschap",
+  "id": "2492494",
+  "league": "Pays-Bas D2",
+  "prob": 45,
+  "tip": "Victoire a domicile (45/28/27 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "Jong PSV",
+  "home": "Emmen",
+  "id": "2492495",
+  "league": "Pays-Bas D2",
+  "prob": 43,
+  "tip": "Victoire a domicile (43/29/28 %) - score prevu 3 - 2",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "VVV Venlo",
+  "home": "Almere City",
+  "id": "2492496",
+  "league": "Pays-Bas D2",
+  "prob": 34,
+  "tip": "Victoire a l exterieur (34/28/39 %) - score prevu 2 - 3",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "Annecy",
+  "home": "Nantes",
+  "id": "2497633",
+  "league": "France D2",
+  "prob": 31,
+  "tip": "Victoire a l exterieur (31/33/36 %) - score prevu 0 - 1",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "Clermont",
+  "home": "AS Nancy",
+  "id": "2497634",
+  "league": "France D2",
+  "prob": 59,
+  "tip": "Victoire a domicile (59/23/18 %) - score prevu 2 - 1",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "FC Den Bosch",
+  "home": "Roda Kerkrade",
+  "id": "2492489",
+  "league": "Pays-Bas D2",
+  "prob": null,
+  "tip": "Victoire a domicile",
+  "ts": "2026-12-11T14:00"
+ },
+ {
+  "away": "Sparta Rotterdam",
+  "home": "Twente",
+  "id": "2492141",
+  "league": "Pays-Bas",
+  "prob": null,
+  "tip": "Victoire a domicile",
+  "ts": "2026-12-11T20:00"
+ }
+]
