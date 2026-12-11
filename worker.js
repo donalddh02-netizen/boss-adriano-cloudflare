@@ -199,8 +199,8 @@ async function analyzePair(env, home, away) {
 }
 
 async function allFixtures(env) {
-  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 400").all().then((r) => r.results || []);
-  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 400").all().then((r) => r.results || []); }
+  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures WHERE ts >= strftime('%Y-%m-%dT%H:%M','now','-3 hours') ORDER BY ts ASC LIMIT 400").all().then((r) => r.results || []);
+  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures WHERE ts >= strftime('%Y-%m-%dT%H:%M','now','-3 hours') ORDER BY ts ASC LIMIT 400").all().then((r) => r.results || []); }
   const seen = new Set();
   return rows.filter((r) => { const k = r.home + "|" + r.away; if (seen.has(k)) return false; seen.add(k); return true; });
 }
@@ -238,6 +238,34 @@ async function leaguesMenu(env) {
   for (let i = 0; i < flat.length; i += 2) kb.push(flat.slice(i, i + 2).map((t) => ({ text: t.slice(0, 60) })));
   kb.push([{ text: "\uD83C\uDFE0 Menu" }]);
   return { text: lines.join("\n"), keyboard: kbReply(kb) };
+}
+
+function norm(t) {
+  return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+}
+
+async function verdictFor(env, row, tip) {
+  if (!tip) return null;
+  try {
+    const list = await env.DB.prepare("SELECT home, away, hs, as_ FROM played WHERE league = ? ORDER BY ts DESC LIMIT 400").bind(row.league || "").all().then((r) => r.results || []);
+    const nh = norm(row.home).slice(0, 6), na = norm(row.away).slice(0, 6);
+    const hit = list.find((x) => norm(x.home).indexOf(nh) === 0 && norm(x.away).indexOf(na) === 0);
+    if (!hit) return null;
+    const score = hit.hs + "-" + hit.as_;
+    const total = hit.hs + hit.as_;
+    let ok = null;
+    if (/Plus de 1[.,]5/i.test(tip)) ok = total > 1;
+    else if (/Plus de 2[.,]5/i.test(tip)) ok = total > 2;
+    else if (/Plus de 3[.,]5/i.test(tip)) ok = total > 3;
+    else if (/Moins de 3[.,]5/i.test(tip)) ok = total < 3;
+    else if (/Moins de 2[.,]5/i.test(tip)) ok = total < 2;
+    else if (/1X/i.test(tip)) ok = hit.hs >= hit.as_;
+    else if (/X2/i.test(tip)) ok = hit.as_ >= hit.hs;
+    else if (/Victoire a domicile|Resultat 1\b/i.test(tip)) ok = hit.hs > hit.as_;
+    else if (/Victoire a l exterieur|Resultat 2\b/i.test(tip)) ok = hit.as_ > hit.hs;
+    else if (/Match nul|Resultat X\b/i.test(tip)) ok = hit.hs === hit.as_;
+    return { score, ok };
+  } catch (e) { return null; }
 }
 
 function countryOf(name) {
@@ -378,6 +406,7 @@ async function buildTips(env) {
 async function tipCard(env, chat, row) {
   const tipRow = await env.DB.prepare("SELECT tip FROM tips WHERE id = ? LIMIT 1").bind(row.id).first();
   if (tipRow && tipRow.tip) {
+    const v = await verdictFor(env, row, tipRow.tip);
     const card = [
       "\uD83C\uDFAF <b>PRONOSTIC</b>",
       "",
@@ -385,6 +414,7 @@ async function tipCard(env, chat, row) {
       "\uD83C\uDFC6 " + esc(row.league) + "   \uD83D\uDD52 " + esc(fmt(row.ts)),
       "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
       "\u2705 <b>" + esc(tipRow.tip) + "</b>",
+      v ? (v.ok ? "\uD83C\uDFC1 <b>GAGNE</b> " + esc(v.score) : "\u274C <b>PERDU</b> " + esc(v.score)) : "",
       "",
       "\u26A0\uFE0F <i>Estimation statistique, pas une certitude.</i>"
     ].join("\n");
