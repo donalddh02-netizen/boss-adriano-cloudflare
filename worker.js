@@ -199,10 +199,15 @@ async function analyzePair(env, home, away) {
 }
 
 async function allFixtures(env) {
-  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures WHERE ts >= strftime('%Y-%m-%dT%H:%M','now','-3 hours') ORDER BY ts ASC LIMIT 400").all().then((r) => r.results || []);
-  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures WHERE ts >= strftime('%Y-%m-%dT%H:%M','now','-3 hours') ORDER BY ts ASC LIMIT 400").all().then((r) => r.results || []); }
+  // uniquement les matchs qui ont un pronostic (tejtips en priorite, forebet pour les autres)
+  const q = "SELECT id, league, home, away, ts, tip FROM tips WHERE ts IS NOT NULL AND ts >= strftime('%Y-%m-%dT%H:%M','now','-3 hours') ORDER BY ts ASC LIMIT 400";
+  let rows = await env.DB.prepare(q).all().then((r) => r.results || []);
+  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare(q).all().then((r) => r.results || []); }
   const seen = new Set();
-  return rows.filter((r) => { const k = r.home + "|" + r.away; if (seen.has(k)) return false; seen.add(k); return true; });
+  return rows.filter((r) => {
+    const k = r.home + "|" + r.away + "|" + r.ts;
+    if (seen.has(k)) return false; seen.add(k); return true;
+  });
 }
 
 function leagueList(rows) {
