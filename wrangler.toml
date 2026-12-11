@@ -8,4 +8,4 @@ database_name = "boss_adriano"
 database_id = "fb6056bd-b74a-4306-a4d1-367bc687dbd5"
 
 [triggers]
-crons = ["0 8 * * *"]
+crons = ["0 * * * *"]
