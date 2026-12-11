@@ -551,11 +551,36 @@ async function handle(env, msg) {
   if (/\s-\s/.test(text) && !text.startsWith("/") && text.length < 80) {
     const pair = text.split(/\s-\s/);
     if (pair.length === 2) {
+      const h = pair[0].trim(), a = pair[1].trim();
       const row = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures WHERE home = ? AND away = ? LIMIT 1")
-        .bind(pair[0].trim(), pair[1].trim()).first();
+        .bind(h, a).first();
       if (row) {
         const done = await tipCard(env, chat_id, row);
         if (done) return;
+      }
+      // tolerance : noms legerement differents ou match recharge entre-temps
+      const h6 = norm(h).slice(0, 6), a6 = norm(a).slice(0, 6);
+      const cands = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures WHERE ts >= strftime('%Y-%m-%dT%H:%M','now','-1 day') LIMIT 600").all().then((r) => r.results || []);
+      const near = cands.find((r) => norm(r.home).indexOf(h6) === 0 && norm(r.away).indexOf(a6) === 0);
+      if (near) {
+        const done = await tipCard(env, chat_id, near);
+        if (done) return;
+      }
+      // dernier recours : fiche construite depuis les pronostics
+      const tc = await env.DB.prepare("SELECT id, league, home, away, ts, tip FROM tips LIMIT 1500").all().then((r) => r.results || []);
+      const t = tc.find((r) => norm(r.home).indexOf(h6) === 0 && norm(r.away).indexOf(a6) === 0);
+      if (t && t.tip) {
+        const card = [
+          "\uD83C\uDFAF <b>PRONOSTIC</b>",
+          "",
+          "\uD83C\uDFDF\uFE0F <b>" + esc(t.home) + "</b> \uD83C\uDD9A <b>" + esc(t.away) + "</b>",
+          "\uD83C\uDFC6 " + esc(t.league || "") + (t.ts ? "   \uD83D\uDD52 " + esc(fmt(t.ts)) : ""),
+          "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+          "\u2705 <b>" + esc(t.tip) + "</b>",
+          "",
+          "\u26A0\uFE0F <i>Estimation statistique, pas une certitude.</i>"
+        ].join("\n");
+        return send(env, chat_id, card, { keyboard: [[{ text: "\u25C0 Ligues" }, { text: "\uD83C\uDFE0 Menu" }]], resize_keyboard: true });
       }
     }
   }
