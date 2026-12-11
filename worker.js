@@ -662,6 +662,25 @@ export default {
       return new Response(trace.join("\n") || "refresh sans journal");
     }
 
+    if (u.pathname === "/ia") {
+      const q = u.searchParams.get("q") || "bonjour";
+      const has = !!env.OPENROUTER_API_KEY;
+      let out = "cle=" + (has ? "presente" : "absente");
+      if (has) {
+        try {
+          const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENROUTER_API_KEY },
+            body: JSON.stringify({ model: env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free", max_tokens: 80, messages: [{ role: "user", content: q }] })
+          });
+          const j = await r.json();
+          const t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+          out += " http=" + r.status + " reponse=" + (t ? String(t).slice(0, 160) : JSON.stringify(j).slice(0, 200));
+        } catch (e) { out += " erreur=" + String(e && e.message || e); }
+      }
+      return new Response(out);
+    }
+
     if (u.pathname === "/tips") {
       let n = 0, err = "";
       try { n = await buildTips(env); } catch (e) { err = String(e && e.message || e); }
