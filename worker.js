@@ -82,34 +82,40 @@ async function refreshData(env, log) {
       const r = await fetch("https://www.football-data.co.uk/mmz4281/2627/" + code + ".csv");
       const t = await r.text();
       const lines = t.split("\n");
-      let added = 0;
+      const stmts = [];
       for (let i = 1; i < lines.length; i++) {
         const c = lines[i].split(",");
         if (c.length < 7) continue;
-        const d = c[1] || "", hg = c[5], ag = c[6];
+        const hg = c[5], ag = c[6];
         if (!hg || !ag || isNaN(Number(hg)) || isNaN(Number(ag))) continue;
-        const parts = d.split("/");
+        const parts = (c[1] || "").split("/");
         if (parts.length !== 3) continue;
         const ts = parts[2] + "-" + parts[1].padStart(2, "0") + "-" + parts[0].padStart(2, "0") + "T" + (c[2] || "00:00");
         const id = name + "|" + ts + "|" + (c[3] || "") + "|" + (c[4] || "");
-        await env.DB.prepare("INSERT OR REPLACE INTO played (id, league, home, away, hs, as_, ts) VALUES (?, ?, ?, ?, ?, ?, ?)")
-          .bind(id, name, c[3] || "", c[4] || "", Number(hg), Number(ag), ts).run();
-        added++;
+        stmts.push(env.DB.prepare("INSERT OR REPLACE INTO played (id, league, home, away, hs, as_, ts) VALUES (?, ?, ?, ?, ?, ?, ?)")
+          .bind(id, name, c[3] || "", c[4] || "", Number(hg), Number(ag), ts));
       }
-      trace.push(name + " csv " + r.status + " lignes=" + added);
+      for (let i = 0; i < stmts.length; i += 60) {
+        await env.DB.batch(stmts.slice(i, i + 60));
+      }
+      trace.push(name + " csv " + r.status + " matchs=" + stmts.length);
     } catch (e) { trace.push(name + " csv erreur: " + String(e && e.message || e)); }
   }
 
+  const fx = [];
   for (const [id, name] of LEAGUES) {
     try {
       const du = await fetchJson("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=" + id);
       const up = (du.events || []).slice(0, 20);
       for (const e of up) {
-        await env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
-          .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")).run();
+        fx.push(env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
+          .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")));
       }
       trace.push(name + " calendrier n=" + up.length);
     } catch (e) { trace.push(name + " calendrier erreur: " + String(e && e.message || e)); }
+  }
+  for (let i = 0; i < fx.length; i += 60) {
+    try { await env.DB.batch(fx.slice(i, i + 60)); } catch (e) { trace.push("fixtures batch: " + String(e && e.message || e)); }
   }
   return trace;
 }
