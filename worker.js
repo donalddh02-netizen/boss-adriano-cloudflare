@@ -42,6 +42,12 @@ function kbReply(rows) {
   return { keyboard: rows, resize_keyboard: true, one_time_keyboard: false, is_persistent: true };
 }
 
+const KB_TIPS = kbReply([
+  [{ text: "\uD83C\uDFAF 1X2" }, { text: "\u26BD Plus/Moins 2,5" }],
+  [{ text: "\uD83D\uDEE1\uFE0F Double chance" }, { text: "\uD83E\uDD45 Les deux marquent" }],
+  [{ text: "\uD83D\uDD22 Score exact" }],
+  [{ text: "\uD83C\uDFE0 Menu" }]
+]);
 const KB_MAIN = kbReply([
   [{ text: "\u26BD Matchs du jour" }, { text: "\uD83C\uDFAF Pronostics du jour" }],
   [{ text: "\uD83C\uDFC6 Ligues" }, { text: "\uD83D\uDCCA Forme d'une equipe" }],
@@ -196,6 +202,41 @@ async function analyzePair(env, home, away) {
   const a = await teamForm(env, away);
   if (!h || !a) return null;
   return predictFromForm(h, a);
+}
+
+
+function marketRe(kind) {
+  if (kind === "1x2") return /Victoire|Resultat|Match nul|1X2|\b1\b.*\bX\b/i;
+  if (kind === "ou25") return /Plus de|Moins de|\+2[.,]5|-2[.,]5/i;
+  if (kind === "dc") return /1X|X2|12\b|Double chance/i;
+  if (kind === "btts") return /deux equipes|deux marquent|BTTS|Les deux/i;
+  if (kind === "score") return /score prevu|score exact/i;
+  return null;
+}
+
+async function marketList(env, kind) {
+  const rows = await env.DB.prepare("SELECT league, home, away, ts, tip FROM tips WHERE ts >= strftime('%Y-%m-%dT%H:%M','now','-3 hours') ORDER BY league ASC, ts ASC LIMIT 400").all().then((r) => r.results || []);
+  const re = marketRe(kind);
+  let list = rows.filter((r) => r.tip && re && re.test(r.tip));
+  if (kind === "score") {
+    list = list.map((r) => {
+      const m = String(r.tip).match(/score prevu\s*:?\s*(\d+)\s*-\s*(\d+)/i);
+      return m ? { ...r, sc: m[1] + " - " + m[2] } : null;
+    }).filter(Boolean);
+  }
+  const titles = { "1x2": "PRONOSTICS 1X2", "ou25": "PLUS / MOINS DE 2,5", dc: "DOUBLE CHANCE", btts: "LES DEUX MARQUENT", score: "SCORE EXACT" };
+  if (!list.length) return { text: "Rien sur ce marche pour l'instant. Redemande apres le prochain releve.", keyboard: KB_TIPS };
+  const out = ["\uD83C\uDFAF <b>" + titles[kind] + "</b>", ""];
+  let last = "";
+  for (const r of list.slice(0, 22)) {
+    const head = "\uD83C\uDFC6 " + r.league + "   \uD83D\uDD52 " + fmt(r.ts);
+    if (head !== last) { out.push(""); out.push("<b>" + esc(head) + "</b>"); last = head; }
+    const val = kind === "score" ? r.sc : r.tip;
+    out.push("\u25AB\uFE0F " + esc(r.home) + " \uD83C\uDD9A " + esc(r.away) + " \u2192 <b>" + esc(val) + "</b>");
+  }
+  out.push("");
+  out.push("\u26A0\uFE0F <i>Probabilites, pas des certitudes.</i>");
+  return { text: out.join("\n"), keyboard: KB_TIPS };
 }
 
 async function allFixtures(env) {
@@ -465,6 +506,27 @@ async function handle(env, msg) {
 
   const k = norm(text);
 
+  if (k === "1x2" || k === "pronostics1x2") {
+    const m = await marketList(env, "1x2");
+    return send(env, chat_id, m.text, m.keyboard || KB_TIPS);
+  }
+  if (k.indexOf("plusmoins") === 0 || k.indexOf("ou25") === 0) {
+    const m = await marketList(env, "ou25");
+    return send(env, chat_id, m.text, m.keyboard || KB_TIPS);
+  }
+  if (k.indexOf("doublechance") === 0) {
+    const m = await marketList(env, "dc");
+    return send(env, chat_id, m.text, m.keyboard || KB_TIPS);
+  }
+  if (k.indexOf("lesdeuxmarquent") === 0 || k.indexOf("btts") === 0) {
+    const m = await marketList(env, "btts");
+    return send(env, chat_id, m.text, m.keyboard || KB_TIPS);
+  }
+  if (k.indexOf("scoreexact") === 0 || k.indexOf("score") === 0 && k.length <= 12) {
+    const m = await marketList(env, "score");
+    return send(env, chat_id, m.text, m.keyboard || KB_TIPS);
+  }
+
   // commandes du clavier persistant : tolerance emojis, accents, casse
   if (k === "ligues" || k === "ligue") {
     const m = await leaguesMenu(env);
@@ -480,7 +542,10 @@ async function handle(env, msg) {
   if (k.indexOf("forme") === 0) {
     return send(env, chat_id, "Donne-moi le nom de l'equipe, par exemple : /forme Real Madrid", KB_MAIN);
   }
-  if (k === "pronosticsdujour" || k === "pronostics") {
+  if (k === "pronosticsdujour") {
+    return send(env, chat_id, "\uD83C\uDFAF <b>PRONOSTICS DU JOUR</b>\n\nChoisis le marche qui t'interesse :", KB_TIPS);
+  }
+  if (k === "pronostics") {
     const rows = await env.DB.prepare("SELECT home, away, league, pick, prob, tip FROM tips ORDER BY ts ASC LIMIT 12").all().then((r) => r.results || []);
     if (!rows.length) return send(env, chat_id, "Je prepare mes pronostics, redemande dans quelques minutes.", KB_MAIN);
     const lines = rows.map((r) => "\u25AB\uFE0F <b>" + esc(r.home) + "</b> \uD83C\uDD9A <b>" + esc(r.away) + "</b>\n     \uD83C\uDFC6 " + esc(r.league) + "\n     \u2705 " + esc(r.tip || r.pick || ""));
@@ -591,6 +656,7 @@ async function handle(env, msg) {
   }
 
   if (low.startsWith("/pronostics")) {
+    return send(env, chat_id, "\uD83C\uDFAF <b>PRONOSTICS DU JOUR</b>\n\nChoisis le marche qui t'interesse :", KB_TIPS);
     const rows = await env.DB.prepare("SELECT home, away, league, pick, prob, over FROM tips ORDER BY ts ASC LIMIT 10").all().then((r) => r.results || []);
     if (!rows.length) return send(env, chat_id, "Je prepare mes pronostics du jour, redemande dans quelques minutes.", MENU);
     const label = { "1": "Victoire a domicile", X: "Match nul", "2": "Victoire a l exterieur" };
