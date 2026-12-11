@@ -392,7 +392,7 @@ async function handle(env, msg) {
     const label = { "1": "Victoire a domicile", X: "Match nul", "2": "Victoire a l exterieur" };
     const lines = rows.map((r) => {
       const pick = r.pick ? (label[r.pick] || r.pick) : (r.tip || "");
-      return "\u25AB\uFE0F <b>" + esc(r.home) + "</b> \uD83C\uDD1A <b>" + esc(r.away) + "</b>\n     \uD83C\uDFC6 " + esc(r.league) + (r.prob ? " \u00B7 " + r.prob + " %" : "") + "\n     \u2705 " + esc(pick);
+      return "\u25AB\uFE0F <b>" + esc(r.home) + "</b> \uD83C\uDD9A <b>" + esc(r.away) + "</b>\n     \uD83C\uDFC6 " + esc(r.league) + (r.prob ? " \u00B7 " + r.prob + " %" : "") + "\n     \u2705 " + esc(pick);
     });
     return send(env, chat_id, "\uD83C\uDFAF <b>MES PRONOSTICS DU JOUR</b>\n\n" + lines.join("\n\n") + "\n\n\u26A0\uFE0F <i>Des probabilites, pas des certitudes.</i>", MENU);
   }
@@ -561,7 +561,7 @@ export default {
               const card = [
                 "\uD83C\uDFAF <b>PRONOSTIC</b>",
                 "",
-                "\uD83C\uDFDF\uFE0F <b>" + esc(row.home) + "</b> \uD83C\uDD1A <b>" + esc(row.away) + "</b>",
+                "\uD83C\uDFDF\uFE0F <b>" + esc(row.home) + "</b> \uD83C\uDD9A <b>" + esc(row.away) + "</b>",
                 "\uD83C\uDFC6 " + esc(row.league) + "   \uD83D\uDD52 " + esc(fmt(row.ts)),
                 "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
                 "\u2705 <b>" + esc(tipRow.tip) + "</b>",
@@ -580,7 +580,7 @@ export default {
             const txt = [
               "\uD83C\uDFAF <b>MON ANALYSE</b>",
               "",
-              "\uD83C\uDFDF\uFE0F <b>" + esc(row.home) + "</b> \uD83C\uDD1A <b>" + esc(row.away) + "</b>",
+              "\uD83C\uDFDF\uFE0F <b>" + esc(row.home) + "</b> \uD83C\uDD9A <b>" + esc(row.away) + "</b>",
               "\uD83C\uDFC6 " + esc(row.league) + "   \uD83D\uDD52 " + esc(fmt(row.ts)),
               "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
               "\u2705 <b>" + esc(best[0]) + "</b> \u00B7 " + best[1] + " %",
