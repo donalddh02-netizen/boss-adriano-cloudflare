@@ -38,6 +38,10 @@ function send(env, chat_id, text, markup, html) {
   return tg(env, "sendMessage", p);
 }
 
+function kbReply(rows) {
+  return { keyboard: rows, resize_keyboard: true, one_time_keyboard: false, is_persistent: true };
+}
+
 function esc(t) {
   return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -210,54 +214,62 @@ async function leaguesMenu(env) {
   const rows = await allFixtures(env);
   if (!rows.length) return { text: "Je n'ai pas encore de matchs en base. Redemande dans un instant.", keyboard: null };
   const lg = leagueList(rows);
-  const lines = ["\u26BD\uFE0F <b>" + rows.length + " matchs en base</b>", "\uD83C\uDFC6 Choisis une ligue :", ""];
-  const kb = [];
-  let i = 0;
-  for (const it of lg.slice(0, 60)) {
+  const lines = ["\u26BD\uFE0F <b>" + rows.length + " matchs en base</b>", "\uD83C\uDFC6 Appuie sur une ligue :", ""];
+  const flat = [];
+  for (const it of lg.slice(0, 40)) {
     lines.push("\u2022 <b>" + esc(it.name) + "</b> : " + it.n + (it.n > 1 ? " matchs" : " match"));
-    kb.push([{ text: it.name + " (" + it.n + ")", callback_data: "L:" + i }]);
-    i++;
+    flat.push(it.name + " (" + it.n + ")");
   }
-  return { text: lines.join("\n"), keyboard: { inline_keyboard: kb } };
-}
-
-async function hoursMenu(env, li) {
-  const rows = await allFixtures(env);
-  const lg = leagueList(rows);
-  const item = lg[li];
-  if (!item) return leaguesMenu(env);
-  const mine = rows.filter((r) => (r.league || "Football") === item.name);
-  const hours = {};
-  for (const r of mine) { const h = hourKey(r.ts); hours[h] = (hours[h] || 0) + 1; }
-  const keys = Object.keys(hours).sort();
-  const lines = ["\uD83C\uDFC6 <b>" + esc(item.name) + "</b> \u00B7 " + mine.length + " matchs", "", "\uD83D\uDD52 Choisis l'intervalle horaire :"];
   const kb = [];
-  keys.forEach((h, hi) => {
-    const next = keys[hi + 1];
-    const label = next && next !== "00:00" ? h + " - " + next : h;
-    lines.push("\u2022 <b>" + label + "</b> : " + hours[h] + (hours[h] > 1 ? " matchs" : " match"));
-    kb.push([{ text: label + " (" + hours[h] + ")", callback_data: "H:" + li + ":" + hi }]);
-  });
-  kb.push([{ text: "\u25C0 Ligues", callback_data: "LG" }]);
-  return { text: lines.join("\n"), keyboard: { inline_keyboard: kb.slice(0, 90) } };
+  for (let i = 0; i < flat.length; i += 2) kb.push(flat.slice(i, i + 2).map((t) => ({ text: t.slice(0, 60) })));
+  kb.push([{ text: "\uD83C\uDFE0 Menu" }]);
+  return { text: lines.join("\n"), keyboard: kbReply(kb) };
 }
 
-async function matchesOfHour(env, li, hi) {
+function hoursOf(rows, leagueName) {
+  const mine = rows.filter((r) => (r.league || "Football") === leagueName);
+  const hours = {};
+  for (const r of mine) { const h = hourKey(r.ts); (hours[h] = hours[h] || []).push(r); }
+  return { mine, hours };
+}
+
+async function hoursMenu(env, leagueName) {
   const rows = await allFixtures(env);
   const lg = leagueList(rows);
-  const item = lg[li];
+  const item = lg.find((x) => x.name === leagueName) || lg.find((x) => leagueName && x.name.indexOf(leagueName) === 0);
   if (!item) return leaguesMenu(env);
-  const mine = rows.filter((r) => (r.league || "Football") === item.name);
-  const hours = {};
-  for (const r of mine) { const h = hourKey(r.ts); hours[h] = hours[h] || []; hours[h].push(r); }
+  const { mine, hours } = hoursOf(rows, item.name);
   const keys = Object.keys(hours).sort();
-  const h = keys[hi];
-  if (!h) return hoursMenu(env, li);
-  const list = hours[h];
-  const lines = ["\uD83C\uDFC6 <b>" + esc(item.name) + "</b>", "\uD83D\uDD52 <b>" + esc(h) + "</b> \u00B7 " + list.length + (list.length > 1 ? " matchs" : " match"), "", "\uD83D\uDC47 Choisis ton match :"];
-  const kb = list.slice(0, 60).map((r) => [{ text: r.home + " - " + r.away, callback_data: "p:" + r.id }]);
-  kb.push([{ text: "\u25C0 Heures", callback_data: "H2:" + li }]);
-  return { text: lines.join("\n"), keyboard: { inline_keyboard: kb } };
+  const lines = ["\uD83C\uDFC6 <b>" + esc(item.name) + "</b> \u00B7 " + mine.length + " matchs", "", "\uD83D\uDD52 Appuie sur une tranche horaire :"];
+  const flat = [];
+  keys.forEach((h, i) => {
+    const next = keys[i + 1];
+    const label = next && next !== "00:00" ? h + " - " + next : h;
+    lines.push("\u2022 <b>" + label + "</b> : " + hours[h].length + (hours[h].length > 1 ? " matchs" : " match"));
+    flat.push(item.name.slice(0, 16) + " \u00B7 " + label + " (" + hours[h].length + ")");
+  });
+  const kb = [];
+  for (let i = 0; i < flat.length; i += 2) kb.push(flat.slice(i, i + 2).map((t) => ({ text: t.slice(0, 60) })));
+  kb.push([{ text: "\u25C0 Ligues" }, { text: "\uD83C\uDFE0 Menu" }]);
+  return { text: lines.join("\n"), keyboard: kbReply(kb.slice(0, 40)) };
+}
+
+async function matchesOfHour(env, leagueName, hourLabel) {
+  const rows = await allFixtures(env);
+  const lg = leagueList(rows);
+  const item = lg.find((x) => x.name === leagueName) || lg.find((x) => leagueName && x.name.indexOf(leagueName) === 0);
+  if (!item) return leaguesMenu(env);
+  const { mine, hours } = hoursOf(rows, item.name);
+  const keys = Object.keys(hours).sort();
+  let target = hourLabel.slice(0, 5);
+  if (!hours[target]) {
+    target = keys.find((h) => hourLabel.indexOf(h) === 0) || keys[0];
+  }
+  const list = hours[target] || mine;
+  const lines = ["\uD83C\uDFC6 <b>" + esc(item.name) + "</b>", "\uD83D\uDD52 <b>" + esc(target) + "</b> \u00B7 " + list.length + (list.length > 1 ? " matchs" : " match"), "", "\uD83D\uDC47 Appuie sur ton match :"];
+  const kb = list.slice(0, 30).map((r) => [{ text: (r.home + " - " + r.away).slice(0, 60) }]);
+  kb.push([{ text: "\u25C0 Ligues" }, { text: "\uD83C\uDFE0 Menu" }]);
+  return { text: lines.join("\n"), keyboard: kbReply(kb.slice(0, 40)) };
 }
 
 async function matchesMenu(env, onlyToday) {
@@ -332,6 +344,25 @@ async function buildTips(env) {
   return stmts.length;
 }
 
+async function tipCard(env, chat, row) {
+  const tipRow = await env.DB.prepare("SELECT tip FROM tips WHERE id = ? LIMIT 1").bind(row.id).first();
+  if (tipRow && tipRow.tip) {
+    const card = [
+      "\uD83C\uDFAF <b>PRONOSTIC</b>",
+      "",
+      "\uD83C\uDFDF\uFE0F <b>" + esc(row.home) + "</b> \uD83C\uDD9A <b>" + esc(row.away) + "</b>",
+      "\uD83C\uDFC6 " + esc(row.league) + "   \uD83D\uDD52 " + esc(fmt(row.ts)),
+      "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+      "\u2705 <b>" + esc(tipRow.tip) + "</b>",
+      "",
+      "\u26A0\uFE0F <i>Estimation statistique, pas une certitude.</i>"
+    ].join("\n");
+    await send(env, chat, card, { keyboard: [[{ text: "\u25C0 Ligues" }, { text: "\uD83C\uDFE0 Menu" }]], resize_keyboard: true });
+    return true;
+  }
+  return false;
+}
+
 async function aiChat(env, text, context) {
   if (!env.OPENROUTER_API_KEY) return null;
   const models = [
@@ -377,6 +408,38 @@ async function handle(env, msg) {
     return send(env, chat_id, txt, { inline_keyboard: [[{ text: "Les matchs d'aujourd'hui", callback_data: "ml" }]] });
   }
 
+  // CHOIX_LIGUE : bouton de ligue recu comme message
+  if (/^(.+?)\s*\(\d+\)$/.test(text) && !/^\d{2}:\d{2}/.test(text)) {
+    const nm = text.replace(/\s*\(\d+\)$/, "").trim();
+    if (!/\u00B7/.test(nm)) {
+      const rows = await allFixtures(env);
+      const lg = leagueList(rows);
+      const found = lg.find((x) => x.name === nm) || lg.find((x) => x.name.slice(0, 16) === nm);
+      if (found) {
+        const m = await hoursMenu(env, found.name);
+        return send(env, chat_id, m.text, m.keyboard || MENU);
+      }
+    }
+  }
+
+  // CHOIX_HEURE : "Ligue * 18:00 - 19:00 (3)"
+  if (/\u00B7\s*\d{2}:\d{2}/.test(text) && /\(\d+\)$/.test(text)) {
+    const clean = text.replace(/\s*\(\d+\)$/, "");
+    const parts = clean.split(/\u00B7/);
+    const lgName = (parts[0] || "").trim();
+    const hourLabel = (parts[1] || "").trim();
+    const m = await matchesOfHour(env, lgName, hourLabel);
+    return send(env, chat_id, m.text, m.keyboard || MENU);
+  }
+
+  if (/^(\uD83C\uDFE0 Menu|Menu)$/.test(text.trim())) {
+    return send(env, chat_id, HELP, MENU);
+  }
+  if (/^(\u25C0 Ligues|Ligues)$/.test(text.trim())) {
+    const m = await leaguesMenu(env);
+    return send(env, chat_id, m.text, m.keyboard || MENU);
+  }
+
   if (low.startsWith("/matchs") || (/match/.test(low) && /(aujourd|demain|soir|cherche|trouve)/.test(low))) {
     const m = await matchesMenu(env, /aujourd|soir/.test(low));
     return send(env, chat_id, m.text, m.keyboard || MENU);
@@ -384,6 +447,19 @@ async function handle(env, msg) {
 
   if (low.startsWith("/matchs_old")) {
     return send(env, chat_id, "Les prochains matchs :\n" + (await listMatches(env)), MENU);
+  }
+
+  // CHOIX_MATCH : "Equipe A - Equipe B"
+  if (/\s-\s/.test(text) && !text.startsWith("/") && text.length < 80) {
+    const pair = text.split(/\s-\s/);
+    if (pair.length === 2) {
+      const row = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures WHERE home = ? AND away = ? LIMIT 1")
+        .bind(pair[0].trim(), pair[1].trim()).first();
+      if (row) {
+        const done = await tipCard(env, chat_id, row);
+        if (done) return;
+      }
+    }
   }
 
   if (low.startsWith("/pronostics")) {
