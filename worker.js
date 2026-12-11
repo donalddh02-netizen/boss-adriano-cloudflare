@@ -8,14 +8,6 @@ const CSV_LEAGUES = [
   ["N1", "Eredivisie"], ["P1", "Primeira Liga"]
 ];
 
-const LEAGUES = [
-  [4328, "Premier League"],
-  [4335, "Liga"],
-  [4332, "Serie A"],
-  [4331, "Bundesliga"],
-  [4334, "Ligue 1"]
-];
-
 const HELP = [
   "Salut, c'est Adriano.",
   "",
@@ -50,27 +42,6 @@ async function ensureSchema(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS fixtures (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, ts TEXT)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS played (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, hs INTEGER, as_ INTEGER, ts TEXT)")
   ]);
-}
-
-async function fetchJson(url) {
-  try {
-    const r = await fetch(url, { headers: { "accept": "application/json" } });
-    const t = await r.text();
-    if (r.status === 200 && t.trim().startsWith("{")) {
-      const j = JSON.parse(t);
-      if (j && j.events) return j;
-    }
-  } catch (e) {}
-  try {
-    const r2 = await fetch("https://r.jina.ai/" + url);
-    const t2 = await r2.text();
-    const start = t2.indexOf("{");
-    if (start >= 0) {
-      const j2 = JSON.parse(t2.slice(start));
-      if (j2 && j2.events) return j2;
-    }
-  } catch (e) {}
-  return { events: [] };
 }
 
 async function refreshData(env, log) {
@@ -264,6 +235,13 @@ async function handle(env, msg) {
     return send(env, chat_id, HELP, MENU);
   }
 
+  if (/^(bonjour|bonsoir|salut|hello|coucou|yo|ca va|ça va|bjr|slt)\b/.test(low)) {
+    let n = 0;
+    try { n = (await env.DB.prepare("SELECT COUNT(*) AS n FROM fixtures").first()).n || 0; } catch (e) {}
+    const txt = "Salut Donald,\n\nJe suis pret : j'ai " + n + " matchs a venir en base et les resultats des cinq grands championnats.\nDis-moi simplement « les matchs d'aujourd'hui » et je te sors la liste. Tu cliques sur un match et je t'explique ce que j'aurais joue.\n\nRien n'est garanti : je te donne des probabilites, pas des certitudes.";
+    return send(env, chat_id, txt, { inline_keyboard: [[{ text: "Les matchs d'aujourd'hui", callback_data: "ml" }]] });
+  }
+
   if (low.startsWith("/matchs") || (/match/.test(low) && /(aujourd|demain|soir|cherche|trouve)/.test(low))) {
     const m = await matchesMenu(env, /aujourd|soir/.test(low));
     return send(env, chat_id, m.text, m.keyboard || MENU);
@@ -363,18 +341,11 @@ export default {
       return new Response(trace.join("\n") || "refresh sans journal");
     }
 
-    if (u.pathname === "/selftest") {
-      const out = [];
-      try {
-        const a = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328");
-        const ta = await a.text();
-        out.push("direct " + a.status + " len=" + ta.length + " debut=" + ta.slice(0, 60).replace(/\n/g, " "));
-      } catch (e) { out.push("direct erreur " + String(e && e.message || e)); }
-      try {
-        const j = await fetchJson("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328");
-        out.push("fetchJson events=" + ((j.events || []).length));
-      } catch (e) { out.push("fetchJson erreur " + String(e && e.message || e)); }
-      return new Response(out.join("\n"));
+    if (u.pathname === "/cleanup") {
+      const del = await env.DB.prepare("DELETE FROM fixtures WHERE id NOT LIKE 'F|%'").run();
+      const rest = await env.DB.prepare("SELECT COUNT(*) AS n FROM fixtures").first();
+      const pl = await env.DB.prepare("SELECT COUNT(*) AS n FROM played").first();
+      return new Response("supprimes=" + ((del.meta && del.meta.changes) || 0) + " fixtures=" + rest.n + " played=" + pl.n);
     }
 
     if (u.pathname === "/dbcheck") {
@@ -403,6 +374,13 @@ export default {
       if (cq.message && cq.message.chat) {
         const chat = cq.message.chat.id;
         const data = cq.data || "";
+        if (data === "ml") {
+          try {
+            const m = await matchesMenu(env, false);
+            await send(env, chat, m.text, m.keyboard || MENU);
+          } catch (e) {}
+          return new Response("ok");
+        }
         if (data.indexOf("p:") === 0) {
           try {
             const row = await env.DB.prepare("SELECT home, away, league, ts FROM fixtures WHERE id = ?").bind(data.slice(2)).first();
