@@ -43,21 +43,40 @@ async function ensureSchema(env) {
   ]);
 }
 
+async function fetchJson(url) {
+  try {
+    const r = await fetch(url, { headers: { "accept": "application/json" } });
+    const t = await r.text();
+    if (r.status === 200 && t.trim().startsWith("{")) {
+      const j = JSON.parse(t);
+      if (j && j.events) return j;
+    }
+  } catch (e) {}
+  try {
+    const r2 = await fetch("https://r.jina.ai/" + url);
+    const t2 = await r2.text();
+    const start = t2.indexOf("{");
+    if (start >= 0) {
+      const j2 = JSON.parse(t2.slice(start));
+      if (j2 && j2.events) return j2;
+    }
+  } catch (e) {}
+  return { events: [] };
+}
+
 async function refreshData(env, log) {
   const trace = log || null;
   try { await ensureSchema(env); } catch (e) { if (trace) trace.push("schema: " + String(e && e.message || e)); }
   for (const [id, name] of LEAGUES) {
     try {
-      const ru = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=" + id);
-      const du = await ru.json();
+      const du = await fetchJson("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=" + id);
       if (trace) trace.push(name + " up " + ru.status + " n=" + ((du.events || []).length));
       const up = (du.events || []).slice(0, 8);
       for (const e of up) {
         await env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
           .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")).run();
       }
-      const rp = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=" + id);
-      const dp = await rp.json();
+      const dp = await fetchJson("https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=" + id);
       if (trace) trace.push(name + " past " + rp.status + " n=" + ((dp.events || []).length));
       const last = (dp.events || []).slice(0, 30);
       for (const e of last) {
@@ -268,6 +287,20 @@ export default {
       const trace = [];
       try { await refreshData(env, trace); } catch (e) { trace.push("fatal: " + String(e && e.message || e)); }
       return new Response(trace.join("\n") || "refresh sans journal");
+    }
+
+    if (u.pathname === "/selftest") {
+      const out = [];
+      try {
+        const a = await fetch("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328");
+        const ta = await a.text();
+        out.push("direct " + a.status + " len=" + ta.length + " debut=" + ta.slice(0, 60).replace(/\n/g, " "));
+      } catch (e) { out.push("direct erreur " + String(e && e.message || e)); }
+      try {
+        const j = await fetchJson("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328");
+        out.push("fetchJson events=" + ((j.events || []).length));
+      } catch (e) { out.push("fetchJson erreur " + String(e && e.message || e)); }
+      return new Response(out.join("\n"));
     }
 
     if (u.pathname === "/dbcheck") {
