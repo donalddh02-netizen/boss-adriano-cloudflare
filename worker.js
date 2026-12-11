@@ -472,6 +472,10 @@ async function handle(env, msg) {
 
   const k = norm(text);
 
+  if (k.indexOf("pronostic") === 0 || k.indexOf("pari") === 0 || k.indexOf("tip") === 0 || k.indexOf("pronos") === 0) {
+    return send(env, chat_id, "\uD83C\uDFAF <b>PRONOSTICS DU JOUR</b>\n\nChoisis le marche qui t'interesse :", KB_TIPS);
+  }
+
   if (k === "aujourdhui") { const m = await leaguesMenu(env, 0); return send(env, chat_id, m.text, m.keyboard || KB_MAIN); }
   if (k === "demain") { const m = await leaguesMenu(env, 1); return send(env, chat_id, m.text, m.keyboard || KB_MAIN); }
   if (k === "apresdemain") { const m = await leaguesMenu(env, 2); return send(env, chat_id, m.text, m.keyboard || KB_MAIN); }
@@ -727,6 +731,27 @@ export default {
       const trace = [];
       try { await refreshData(env, trace); } catch (e) { trace.push("fatal: " + String(e && e.message || e)); }
       return new Response(trace.join("\n") || "refresh sans journal");
+    }
+
+    if (u.pathname === "/ia2") {
+      const q = u.searchParams.get("q") || "bonjour";
+      const models = ["openrouter/free", "google/gemma-4-31b-it:free", "nvidia/nemotron-3.5-lightning:free", "meta/muse-ember-1.1:free"];
+      const out = [];
+      for (const m of models) {
+        try {
+          const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENROUTER_API_KEY },
+            body: JSON.stringify({ model: m, max_tokens: 120, messages: [{ role: "user", content: q }] })
+          });
+          const j = await r.json().catch(() => ({}));
+          const t = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+          out.push(m + " => " + r.status + " " + (t ? String(t).slice(0, 120) : JSON.stringify(j).slice(0, 120)));
+        } catch (e) { out.push(m + " => erreur " + String(e && e.message || e)); }
+      }
+      const viaChat = await aiChat(env, q, "");
+      out.push("aiChat=" + (viaChat ? String(viaChat).slice(0, 120) : "null"));
+      return new Response(out.join("\n"));
     }
 
     if (u.pathname === "/ia") {
