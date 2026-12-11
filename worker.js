@@ -286,6 +286,18 @@ export default {
       const target = u.origin + "/";
       const r = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/setWebhook?url=" + encodeURIComponent(target));
       const j = await r.json().catch(() => ({}));
+      const cmds = [
+        { command: "start", description: "Demarrer et voir le menu" },
+        { command: "matchs", description: "Les matchs reels a venir" },
+        { command: "stats", description: "Tendances des derniers resultats" },
+        { command: "avis", description: "Ce que j'aurais joue" },
+        { command: "bilan", description: "Bilan des 7 derniers jours" },
+        { command: "serie", description: "Enregistrer plusieurs scores" },
+        { command: "resultat", description: "Enregistrer le dernier score" },
+        { command: "annuler", description: "Retirer le dernier score" }
+      ];
+      try { await tg(env, "setMyCommands", { commands: cmds }); } catch (e) {}
+      try { await tg(env, "setChatMenuButton", { menu_button: { type: "commands" } }); } catch (e) {}
       return new Response("setWebhook " + (j.ok ? "ok" : "echec") + " -> " + target + " " + JSON.stringify(j.description || ""), { headers: { "content-type": "text/plain" } });
     }
     if (u.pathname === "/dbcheck") {
