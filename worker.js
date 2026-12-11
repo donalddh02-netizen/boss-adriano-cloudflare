@@ -2,18 +2,13 @@
 // Telegram webhook + analyse statistique + D1
 
 const HELP = [
-  "Boss Adriano, statistiques des virtuels FIFA.",
+  "Salut, c'est Adriano.",
   "",
-  "/resultat 2-1 : enregistrer le dernier match termine",
-  "/serie 2-1 0-0 1-2 : plusieurs resultats d'un coup",
-  "/stats : tendances sur les 30 derniers",
-  "/stats 15 : tendances sur les 15 derniers",
-  "/avis : ce que j'aurais joue, avec la fiabilite",
-  "/matchs : prochains matchs reels des grands championnats",
-  "/bilan : taux de reussite des 7 derniers jours",
-  "/annuler : retirer le dernier resultat",
+  "Je suis là pour t'aider à y voir clair sur le foot : les matchs du jour, les tendances des derniers resultats, et mon avis sur ce que j'aurais joue.",
   "",
-  "Frequences historiques, pas des predictions."
+  "Dis-moi simplement ce que tu veux, en francais normal : \"les matchs de ce soir\", \"je viens d'avoir 2-1, 0-0, 1-2\", ou \"ton avis sur le Real\".",
+  "",
+  "Et une chose que je repete toujours : je lis des statistiques du passe, je ne devine pas l'avenir. Sur les virtuels, chaque match reste un tirage independant."
 ].join("\n");
 
 async function tg(env, method, payload) {
@@ -107,6 +102,30 @@ async function addResults(env, scores) {
   const stmt = env.DB.prepare("INSERT INTO results (home, away, created_at) VALUES (?, ?, ?)");
   const now = Math.floor(Date.now() / 1000);
   await env.DB.batch(scores.map(([a, b]) => stmt.bind(a, b, now)));
+}
+
+async function aiChat(env, text) {
+  if (!env.OPENROUTER_API_KEY) return null;
+  const model = env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
+  const body = {
+    model,
+    max_tokens: 220,
+    temperature: 0.8,
+    messages: [
+      { role: "system", content: "Tu es Adriano, un ami beninois qui connait bien le football et qui parle simplement, en francais, comme dans une discussion WhatsApp. Reponds en 2 a 4 phrases, chaleureux mais sans exagerer, jamais de listes a puces ni de titres. Tu peux parler des matchs reels, des equipes, des tendances. Tu ne pretends jamais connaitre le resultat d'un match virtuel ni promettre un gain : si on te demande de predire un virtuel, tu rappelles calmement que c'est un tirage aleatoire et tu proposes plutot de regarder les statistiques des derniers resultats. N'invente aucun chiffre, aucune cote et aucun resultat : si tu ne sais pas, dis-le." },
+      { role: "user", content: text }
+    ]
+  };
+  try {
+    const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENROUTER_API_KEY },
+      body: JSON.stringify(body)
+    });
+    const d = await r.json();
+    const t = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+    return t ? String(t).trim() : null;
+  } catch (e) { return null; }
 }
 
 async function aiComment(env, st, best, goals) {
@@ -230,7 +249,9 @@ async function handle(env, msg) {
     return send(env, chat_id, allScores.length + " scores enregistres. Total : " + rows.length + " matchs.");
   }
 
-  return send(env, chat_id, "Commande inconnue.\n\n" + HELP);
+  const reply = await aiChat(env, text);
+  if (reply) return send(env, chat_id, reply, MENU);
+  return send(env, chat_id, "Je n'ai pas compris. Dis-moi par exemple : les matchs de ce soir, ou colle-moi une serie de scores comme 2-1 0-0 1-2.", MENU);
 }
 
 async function dailyDigest(env) {
