@@ -31,10 +31,20 @@ async function tg(env, method, payload) {
   return r.json().catch(() => ({}));
 }
 
-function send(env, chat_id, text, markup) {
+function send(env, chat_id, text, markup, html) {
   const p = { chat_id, text, disable_web_page_preview: true };
   if (markup) p.reply_markup = markup;
+  if (html !== false) p.parse_mode = "HTML";
   return tg(env, "sendMessage", p);
+}
+
+function esc(t) {
+  return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function bar(pct) {
+  const n = Math.max(0, Math.min(10, Math.round((Number(pct) || 0) / 10)));
+  return "\u25B0".repeat(n) + "\u25B1".repeat(10 - n);
 }
 
 async function ensureSchema(env) {
@@ -202,21 +212,28 @@ async function matchesMenu(env, onlyToday) {
     groups[lg][hour].push(r);
   }
 
-  const lines = [];
+  const out = ["\u26BD\uFE0F <b>MATCHS ET PRONOSTICS</b>", "\uD83D\uDDD3\uFE0F " + new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long" }), ""];
   const buttons = [];
+  let cut = false;
+  let total = 0;
   for (const lg of Object.keys(groups).sort()) {
-    lines.push("");
-    lines.push(lg.toUpperCase());
+    const block = ["\uD83C\uDFC6 <b>" + esc(lg.toUpperCase()) + "</b>"];
     for (const hour of Object.keys(groups[lg]).sort()) {
-      lines.push(hour);
+      block.push("\uD83D\uDD52 <b>" + esc(hour) + "</b>");
       for (const r of groups[lg][hour]) {
-        lines.push("- " + r.home + " - " + r.away);
+        block.push("   \u25AB\uFE0F " + esc(r.home) + " \uD83C\uDD1A " + esc(r.away));
         if (buttons.length < 90) buttons.push([{ text: r.home + " - " + r.away, callback_data: "p:" + r.id }]);
+        total++;
       }
     }
+    block.push("");
+    const cand = block.join("\n");
+    if (!cut && out.join("\n").length + cand.length < 3000) out.push(cand);
+    else cut = true;
   }
-  const head = "Voici les matchs, ligue par ligue puis par heure. Choisis-en un et je te donne le pronostic.";
-  return { text: head + "\n" + lines.join("\n"), keyboard: { inline_keyboard: buttons } };
+  if (cut) out.push("\u2795 D'autres matchs suivent : choisis dans les boutons ci-dessous.");
+  out.push("\uD83D\uDC47 Appuie sur un match pour voir le pronostic.");
+  return { text: out.join("\n"), keyboard: { inline_keyboard: buttons } };
 }
 
 async function teamForm(env, name) {
@@ -493,8 +510,17 @@ export default {
             if (!row) { await send(env, chat, "Je n'ai plus ce match en base, redemande la liste."); return new Response("ok"); }
             const tipRow = await env.DB.prepare("SELECT tip, src FROM tips WHERE id = ? LIMIT 1").bind(data.slice(2)).first();
             if (tipRow && tipRow.tip) {
-              const label = row.home + " - " + row.away + " (" + row.league + ", " + fmt(row.ts) + ")\n\nMon pronostic : " + tipRow.tip + "\n\nStatistique, pas une certitude.";
-              await send(env, chat, label, MENU);
+              const card = [
+                "\uD83C\uDFAF <b>PRONOSTIC</b>",
+                "",
+                "\uD83C\uDFDF\uFE0F <b>" + esc(row.home) + "</b> \uD83C\uDD1A <b>" + esc(row.away) + "</b>",
+                "\uD83C\uDFC6 " + esc(row.league) + "   \uD83D\uDD52 " + esc(fmt(row.ts)),
+                "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+                "\u2705 <b>" + esc(tipRow.tip) + "</b>",
+                "",
+                "\u26A0\uFE0F <i>Estimation statistique, pas une certitude.</i>"
+              ].join("\n");
+              await send(env, chat, card, MENU);
               return new Response("ok");
             }
             const pr = await analyzePair(env, row.home, row.away);
@@ -503,7 +529,23 @@ export default {
               return new Response("ok");
             }
             const best = [["1 (" + row.home + ")", pr.p1], ["X (nul)", pr.px], ["2 (" + row.away + ")", pr.p2]].sort((x, y) => y[1] - x[1])[0];
-            const txt = row.home + " - " + row.away + " (" + row.league + ", " + fmt(row.ts) + ")\n\nMon analyse : " + best[0] + ", environ " + best[1] + "% selon la forme.\n1 : " + pr.p1 + "%   X : " + pr.px + "%   2 : " + pr.p2 + "%\nPlus de 2,5 buts : " + pr.over + "%\nButs attendus : " + pr.lh + " - " + pr.la + "\n\nEstimation statistique, pas une certitude.";
+            const txt = [
+              "\uD83C\uDFAF <b>MON ANALYSE</b>",
+              "",
+              "\uD83C\uDFDF\uFE0F <b>" + esc(row.home) + "</b> \uD83C\uDD1A <b>" + esc(row.away) + "</b>",
+              "\uD83C\uDFC6 " + esc(row.league) + "   \uD83D\uDD52 " + esc(fmt(row.ts)),
+              "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501",
+              "\u2705 <b>" + esc(best[0]) + "</b> \u00B7 " + best[1] + " %",
+              "",
+              "1 " + bar(pr.p1) + " " + pr.p1 + " %",
+              "X " + bar(pr.px) + " " + pr.px + " %",
+              "2 " + bar(pr.p2) + " " + pr.p2 + " %",
+              "",
+              "\u26BD Plus de 2,5 buts : <b>" + pr.over + " %</b>",
+              "\uD83D\uDCCA Buts attendus : " + pr.lh + " - " + pr.la,
+              "",
+              "\u26A0\uFE0F <i>Estimation statistique, pas une certitude.</i>"
+            ].join("\n");
             await send(env, chat, txt, MENU);
           } catch (e) {}
           return new Response("ok");
