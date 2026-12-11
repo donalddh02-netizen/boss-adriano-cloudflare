@@ -221,6 +221,18 @@ export default {
     ctx.waitUntil(dailyDigest(env));
   },
   async fetch(request, env) {
+    const u = new URL(request.url);
+    if (u.pathname === "/setup") {
+      const target = u.origin + "/";
+      const r = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/setWebhook?url=" + encodeURIComponent(target));
+      const j = await r.json().catch(() => ({}));
+      return new Response("setWebhook " + (j.ok ? "ok" : "echec") + " -> " + target + " " + JSON.stringify(j.description || ""), { headers: { "content-type": "text/plain" } });
+    }
+    if (u.pathname === "/status") {
+      const r = await fetch("https://api.telegram.org/bot" + env.BOT_TOKEN + "/getWebhookInfo");
+      return new Response(await r.text(), { headers: { "content-type": "application/json" } });
+    }
+
     const url = new URL(request.url);
     if (request.method === "GET") return new Response("ok", { status: 200 });
 
