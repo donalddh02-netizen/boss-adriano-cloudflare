@@ -205,6 +205,51 @@ async function analyzePair(env, home, away) {
 }
 
 
+async function verdictFor(env, row, tip) {
+  if (!tip) return null;
+  try {
+    const list = await env.DB.prepare("SELECT home, away, hs, as_ FROM played WHERE league = ? ORDER BY ts DESC LIMIT 400").bind(row.league || "").all().then((r) => r.results || []);
+    const nh = norm(row.home).slice(0, 6), na = norm(row.away).slice(0, 6);
+    const hit = list.find((x) => norm(x.home).indexOf(nh) === 0 && norm(x.away).indexOf(na) === 0);
+    if (!hit) return null;
+    const score = hit.hs + "-" + hit.as_;
+    const total = hit.hs + hit.as_;
+    let ok = null;
+    if (/Plus de 1[.,]5/i.test(tip)) ok = total > 1;
+    else if (/Plus de 2[.,]5/i.test(tip)) ok = total > 2;
+    else if (/Plus de 3[.,]5/i.test(tip)) ok = total > 3;
+    else if (/Moins de 3[.,]5/i.test(tip)) ok = total < 3;
+    else if (/Moins de 2[.,]5/i.test(tip)) ok = total < 2;
+    else if (/1X/i.test(tip)) ok = hit.hs >= hit.as_;
+    else if (/X2/i.test(tip)) ok = hit.as_ >= hit.hs;
+    else if (/Victoire a domicile|Resultat 1\b/i.test(tip)) ok = hit.hs > hit.as_;
+    else if (/Victoire a l exterieur|Resultat 2\b/i.test(tip)) ok = hit.as_ > hit.hs;
+    else if (/Match nul|Resultat X\b/i.test(tip)) ok = hit.hs === hit.as_;
+    return { score, ok };
+  } catch (e) { return null; }
+}
+
+function norm(t) {
+  return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+}
+
+function countryOf(name) {
+  const n = String(name || "");
+  const map = {
+    "Premier League": "Angleterre", "Championship": "Angleterre",
+    "Liga": "Espagne", "Liga 2": "Espagne",
+    "Serie A": "Italie", "Serie B": "Italie",
+    "Bundesliga": "Allemagne", "Bundesliga 2": "Allemagne",
+    "Ligue 1": "France", "Ligue 2": "France",
+    "Eredivisie": "Pays-Bas", "Primeira Liga": "Portugal"
+  };
+  if (map[n]) return map[n];
+  const first = n.split(" ")[0];
+  const known = ["Allemagne", "Angleterre", "Espagne", "Italie", "France", "Portugal", "Pays-Bas", "Belgique", "Turquie", "Maroc", "Autriche", "Roumanie", "Arabie", "Afrique", "Ecosse", "Grece", "Suisse", "Danemark", "Suede", "Pologne", "Bresil", "Argentine", "Mexique", "Etats-Unis", "Japon", "Chine", "Egypte", "Algerie", "Tunisie", "Cameroun", "Ghana", "Nigeria", "Inde", "Australie", "Russie", "Ukraine", "Croatie", "Serbie", "Bulgarie", "Hongrie", "Slovaquie", "Slovenie", "Israel", "Chypre", "Finlande", "Islande", "Irlande", "Coree", "Thailande", "Indonesie", "Malaisie", "Vietnam", "Qatar", "Emirats", "feminin"];
+  if (known.indexOf(first) >= 0) return first;
+  return "Autres";
+}
+
 function marketRe(kind) {
   if (kind === "1x2") return /Victoire|Resultat|Match nul|1X2|\b1\b.*\bX\b/i;
   if (kind === "ou25") return /Plus de|Moins de|\+2[.,]5|-2[.,]5/i;
