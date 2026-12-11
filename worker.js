@@ -1,4 +1,13 @@
 // Boss Adriano - Worker Cloudflare, matchs reels uniquement
+const CSV_LEAGUES = [
+  ["E0", "Premier League"], ["E1", "Championship"],
+  ["SP1", "Liga"], ["SP2", "Liga 2"],
+  ["I1", "Serie A"], ["I2", "Serie B"],
+  ["D1", "Bundesliga"], ["D2", "Bundesliga 2"],
+  ["F1", "Ligue 1"], ["F2", "Ligue 2"],
+  ["N1", "Eredivisie"], ["P1", "Primeira Liga"]
+];
+
 const LEAGUES = [
   [4328, "Premier League"],
   [4335, "Liga"],
@@ -65,26 +74,42 @@ async function fetchJson(url) {
 }
 
 async function refreshData(env, log) {
-  const trace = log || null;
-  try { await ensureSchema(env); } catch (e) { if (trace) trace.push("schema: " + String(e && e.message || e)); }
+  const trace = log || [];
+  try { await ensureSchema(env); } catch (e) { trace.push("schema: " + String(e && e.message || e)); }
+
+  for (const [code, name] of CSV_LEAGUES) {
+    try {
+      const r = await fetch("https://www.football-data.co.uk/mmz4281/2627/" + code + ".csv");
+      const t = await r.text();
+      const lines = t.split("\n");
+      let added = 0;
+      for (let i = 1; i < lines.length; i++) {
+        const c = lines[i].split(",");
+        if (c.length < 7) continue;
+        const d = c[1] || "", hg = c[5], ag = c[6];
+        if (!hg || !ag || isNaN(Number(hg)) || isNaN(Number(ag))) continue;
+        const parts = d.split("/");
+        if (parts.length !== 3) continue;
+        const ts = parts[2] + "-" + parts[1].padStart(2, "0") + "-" + parts[0].padStart(2, "0") + "T" + (c[2] || "00:00");
+        const id = name + "|" + ts + "|" + (c[3] || "") + "|" + (c[4] || "");
+        await env.DB.prepare("INSERT OR REPLACE INTO played (id, league, home, away, hs, as_, ts) VALUES (?, ?, ?, ?, ?, ?, ?)")
+          .bind(id, name, c[3] || "", c[4] || "", Number(hg), Number(ag), ts).run();
+        added++;
+      }
+      trace.push(name + " csv " + r.status + " lignes=" + added);
+    } catch (e) { trace.push(name + " csv erreur: " + String(e && e.message || e)); }
+  }
+
   for (const [id, name] of LEAGUES) {
     try {
       const du = await fetchJson("https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=" + id);
-      if (trace) trace.push(name + " up " + ru.status + " n=" + ((du.events || []).length));
-      const up = (du.events || []).slice(0, 8);
+      const up = (du.events || []).slice(0, 20);
       for (const e of up) {
         await env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
           .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")).run();
       }
-      const dp = await fetchJson("https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=" + id);
-      if (trace) trace.push(name + " past " + rp.status + " n=" + ((dp.events || []).length));
-      const last = (dp.events || []).slice(0, 30);
-      for (const e of last) {
-        if (e.intHomeScore === null || e.intAwayScore === null) continue;
-        await env.DB.prepare("INSERT OR REPLACE INTO played (id, league, home, away, hs, as_, ts) VALUES (?, ?, ?, ?, ?, ?, ?)")
-          .bind(String(e.idEvent), name, e.strHomeTeam || "", e.strAwayTeam || "", Number(e.intHomeScore), Number(e.intAwayScore), (e.dateEvent || "") + "T" + (e.strTime || "00:00:00")).run();
-      }
-    } catch (e) { if (trace) trace.push(name + " erreur: " + String(e && e.message || e)); }
+      trace.push(name + " calendrier n=" + up.length);
+    } catch (e) { trace.push(name + " calendrier erreur: " + String(e && e.message || e)); }
   }
   return trace;
 }
