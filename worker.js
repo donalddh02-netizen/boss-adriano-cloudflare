@@ -41,8 +41,10 @@ async function ensureSchema(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS fixtures (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, ts TEXT)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS played (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, hs INTEGER, as_ INTEGER, ts TEXT)"),
-    env.DB.prepare("CREATE TABLE IF NOT EXISTS tips (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, ts TEXT, pick TEXT, prob INTEGER, over INTEGER, lh REAL, la REAL, created TEXT)")
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS tips (id TEXT PRIMARY KEY, league TEXT, home TEXT, away TEXT, ts TEXT, pick TEXT, prob INTEGER, over INTEGER, lh REAL, la REAL, created TEXT, src TEXT, tip TEXT)")
   ]);
+  try { await env.DB.prepare("ALTER TABLE tips ADD COLUMN src TEXT").run(); } catch (e) {}
+  try { await env.DB.prepare("ALTER TABLE tips ADD COLUMN tip TEXT").run(); } catch (e) {}
 }
 
 async function refreshData(env, log, withResults) {
@@ -87,16 +89,41 @@ async function refreshData(env, log, withResults) {
       if (!id || label.indexOf(" vs ") < 0) continue;
       const pair = label.split(" vs ");
       const comp = (bl.match(/tt-match__comp">([^<]+)</) || [])[1] || "Football";
+      const tm = bl.match(/tt-match__tip">\s*<span>([^<]*)<b>([^<]+)<\/b>/);
+      const tip = tm ? (tm[1].replace("Mais de:", "Plus de").replace("Abaixo de:", "Moins de").replace("Resultado Final:", "Resultat").trim() + " " + tm[2].trim()) : "";
       const dm = bl.match(/tt-match__date">(\d{1,2})\s*([A-Za-zÀ-ÿ]{3,4})</) || [];
       const day = String(dm[1] || "01").padStart(2, "0");
       const mon = months[(dm[2] || "jan").toLowerCase()] || 1;
       const ts = "2026-" + String(mon).padStart(2, "0") + "-" + day + "T00:00";
       stmts.push(env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
         .bind("T|" + id, comp.trim(), pair[0].trim(), pair[1].trim(), ts));
+      if (tip) stmts.push(env.DB.prepare("INSERT OR REPLACE INTO tips (id, league, home, away, ts, pick, prob, over, lh, la, created, src, tip) VALUES (?, ?, ?, ?, ?, NULL, NULL, NULL, NULL, NULL, ?, 'tejtips', ?)")
+        .bind("T|" + id, comp.trim(), pair[0].trim(), pair[1].trim(), ts, new Date().toISOString(), tip));
     }
     for (let i = 0; i < stmts.length; i += 60) await env.DB.batch(stmts.slice(i, i + 60));
     trace.push("matchs du jour " + rt.status + " n=" + stmts.length);
   } catch (e) { trace.push("matchs erreur: " + String(e && e.message || e)); }
+
+  try {
+    const fbx = await fetch("https://cdn.jsdelivr.net/gh/donalddh02-netizen/boss-adriano-cloudflare@main/forebet.json", { headers: { "cache-control": "no-cache" } });
+    if (fbx.status === 200) {
+      const list = await fbx.json();
+      const st = [];
+      for (const it of (list || [])) {
+        if (!it || !it.home || !it.away) continue;
+        const id = "B|" + it.id;
+        const ts = it.ts || "2026-01-01T00:00";
+        st.push(env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
+          .bind(id, it.league || "Football", it.home, it.away, ts));
+        if (it.tip) st.push(env.DB.prepare("INSERT OR REPLACE INTO tips (id, league, home, away, ts, pick, prob, over, lh, la, created, src, tip) VALUES (?, ?, ?, ?, ?, NULL, ?, NULL, NULL, NULL, ?, 'forebet', ?)")
+          .bind(id, it.league || "Football", it.home, it.away, ts, it.prob || null, new Date().toISOString(), it.tip));
+      }
+      for (let i = 0; i < st.length; i += 50) await env.DB.batch(st.slice(i, i + 50));
+      trace.push("pronostics externes n=" + (list || []).length);
+    } else {
+      trace.push("pronostics externes statut=" + fbx.status);
+    }
+  } catch (e) { trace.push("pronostics externes erreur: " + String(e && e.message || e)); }
 
   try {
     const cur = await env.DB.prepare("SELECT COUNT(*) AS n FROM fixtures").first();
@@ -152,21 +179,44 @@ async function analyzePair(env, home, away) {
 }
 
 async function matchesMenu(env, onlyToday) {
-  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 200").all().then((r) => r.results || []);
-  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 40").all().then((r) => r.results || []); }
+  let rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 240").all().then((r) => r.results || []);
+  if (!rows.length) { await refreshData(env); rows = await env.DB.prepare("SELECT id, league, home, away, ts FROM fixtures ORDER BY ts ASC LIMIT 240").all().then((r) => r.results || []); }
+  if (!rows.length) return { text: "Je n'ai pas encore de matchs en base. Redemande dans un instant.", keyboard: null };
+
   if (onlyToday) {
-    const d = new Date();
-    const key = d.toISOString().slice(0, 10);
+    const key = new Date().toISOString().slice(0, 10);
     const today = rows.filter((r) => String(r.ts).slice(0, 10) === key);
     if (today.length) rows = today;
   }
-  if (!rows.length) return { text: "Je n'ai pas encore de matchs en base. Redemande dans un instant.", keyboard: null };
-  const lines = rows.slice(0, 8).map((r) => "- " + r.home + " - " + r.away + " (" + r.league + ", " + fmt(r.ts) + ")");
-  const buttons = rows.slice(0, 8).map((r) => [{ text: r.home + " - " + r.away, callback_data: "p:" + r.id }]);
-  return {
-    text: "Voici les matchs que j'ai :\n" + lines.join("\n") + "\n\nChoisis-en un et je te donne mon analyse.",
-    keyboard: { inline_keyboard: buttons }
-  };
+
+  const seen = new Set();
+  rows = rows.filter((r) => { const k = r.home + "|" + r.away; if (seen.has(k)) return false; seen.add(k); return true; });
+
+  const groups = {};
+  for (const r of rows) {
+    const lg = r.league || "Football";
+    groups[lg] = groups[lg] || {};
+    const ts = String(r.ts || "");
+    const hour = ts.includes("T00:00") ? "heure a confirmer" : ts.slice(11, 16);
+    groups[lg][hour] = groups[lg][hour] || [];
+    groups[lg][hour].push(r);
+  }
+
+  const lines = [];
+  const buttons = [];
+  for (const lg of Object.keys(groups).sort()) {
+    lines.push("");
+    lines.push(lg.toUpperCase());
+    for (const hour of Object.keys(groups[lg]).sort()) {
+      lines.push(hour);
+      for (const r of groups[lg][hour]) {
+        lines.push("- " + r.home + " - " + r.away);
+        if (buttons.length < 90) buttons.push([{ text: r.home + " - " + r.away, callback_data: "p:" + r.id }]);
+      }
+    }
+  }
+  const head = "Voici les matchs, ligue par ligue puis par heure. Choisis-en un et je te donne le pronostic.";
+  return { text: head + "\n" + lines.join("\n"), keyboard: { inline_keyboard: buttons } };
 }
 
 async function teamForm(env, name) {
@@ -441,6 +491,12 @@ export default {
           try {
             const row = await env.DB.prepare("SELECT home, away, league, ts FROM fixtures WHERE id = ?").bind(data.slice(2)).first();
             if (!row) { await send(env, chat, "Je n'ai plus ce match en base, redemande la liste."); return new Response("ok"); }
+            const tipRow = await env.DB.prepare("SELECT tip, src FROM tips WHERE id = ? LIMIT 1").bind(data.slice(2)).first();
+            if (tipRow && tipRow.tip) {
+              const label = row.home + " - " + row.away + " (" + row.league + ", " + fmt(row.ts) + ")\n\nMon pronostic : " + tipRow.tip + "\n\nStatistique, pas une certitude.";
+              await send(env, chat, label, MENU);
+              return new Response("ok");
+            }
             const pr = await analyzePair(env, row.home, row.away);
             if (!pr) {
               await send(env, chat, "Je n'ai pas encore assez de resultats pour ces deux equipes, donc je ne veux pas inventer.");
