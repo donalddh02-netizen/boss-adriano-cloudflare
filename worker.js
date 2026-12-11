@@ -220,16 +220,41 @@ async function leaguesMenu(env) {
   const rows = await allFixtures(env);
   if (!rows.length) return { text: "Je n'ai pas encore de matchs en base. Redemande dans un instant.", keyboard: null };
   const lg = leagueList(rows);
-  const lines = ["\u26BD\uFE0F <b>" + rows.length + " matchs en base</b>", "\uD83C\uDFC6 Appuie sur une ligue :", ""];
+  const sorted = lg.slice().sort((a, b) => {
+    const ca = countryOf(a.name), cb = countryOf(b.name);
+    return ca === cb ? a.name.localeCompare(b.name) : ca.localeCompare(cb);
+  });
+  const rowsTxt = [];
   const flat = [];
-  for (const it of lg.slice(0, 40)) {
-    lines.push("\u2022 <b>" + esc(it.name) + "</b> : " + it.n + (it.n > 1 ? " matchs" : " match"));
+  for (const it of sorted.slice(0, 40)) {
+    const label = countryOf(it.name) + " \u00B7 " + it.name;
+    const nm = label.length > 23 ? label.slice(0, 22) + "." : label;
+    rowsTxt.push(nm.padEnd(24, " ") + String(it.n).padStart(4, " "));
     flat.push(it.name + " (" + it.n + ")");
   }
+  const table = "<pre>" + " PAYS \u00B7 LIGUE            NB" + "\n" + "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500" + "\n" + rowsTxt.join("\n") + "</pre>";
+  const lines = [table];
   const kb = [];
   for (let i = 0; i < flat.length; i += 2) kb.push(flat.slice(i, i + 2).map((t) => ({ text: t.slice(0, 60) })));
   kb.push([{ text: "\uD83C\uDFE0 Menu" }]);
   return { text: lines.join("\n"), keyboard: kbReply(kb) };
+}
+
+function countryOf(name) {
+  const n = String(name || "");
+  const map = {
+    "Premier League": "Angleterre", "Championship": "Angleterre",
+    "Liga": "Espagne", "Liga 2": "Espagne",
+    "Serie A": "Italie", "Serie B": "Italie",
+    "Bundesliga": "Allemagne", "Bundesliga 2": "Allemagne",
+    "Ligue 1": "France", "Ligue 2": "France",
+    "Eredivisie": "Pays-Bas", "Primeira Liga": "Portugal"
+  };
+  if (map[n]) return map[n];
+  const first = n.split(" ")[0];
+  const known = ["Allemagne", "Angleterre", "Espagne", "Italie", "France", "Portugal", "Pays-Bas", "Belgique", "Turquie", "Maroc", "Autriche", "Roumanie", "Arabie", "Afrique", "Ecosse", "Grece", "Suisse", "Danemark", "Suede", "Pologne", "Bresil", "Argentine", "Mexique", "Etats-Unis", "Japon", "Chine", "Egypte", "Algerie", "Tunisie", "Cameroun", "Ghana", "Nigeria", "Inde", "Australie", "Russie", "Ukraine", "Croatie", "Serbie", "Bulgarie", "Hongrie", "Slovaquie", "Slovenie", "Israel", "Chypre", "Finlande", "Islande", "Irlande", "Coree", "Thailande", "Indonesie", "Malaisie", "Vietnam", "Qatar", "Emirats", "feminin"];
+  if (known.indexOf(first) >= 0) return first;
+  return "Autres";
 }
 
 function hoursOf(rows, leagueName) {
