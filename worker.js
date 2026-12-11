@@ -361,9 +361,12 @@ async function handle(env, msg) {
   if (low.startsWith("/pronostics")) {
     const rows = await env.DB.prepare("SELECT home, away, league, pick, prob, over FROM tips ORDER BY ts ASC LIMIT 10").all().then((r) => r.results || []);
     if (!rows.length) return send(env, chat_id, "Je prepare mes pronostics du jour, redemande dans quelques minutes.", MENU);
-    const label = { "1": "victoire a domicile", X: "match nul", "2": "victoire a l'exterieur" };
-    const lines = rows.map((r) => "- " + r.home + " - " + r.away + " (" + r.league + ") : " + (label[r.pick] || r.pick) + ", " + r.prob + "% ; plus de 2,5 buts " + r.over + "%");
-    return send(env, chat_id, "Mes pronostics du jour :\n" + lines.join("\n") + "\n\nCe sont des probabilites, pas des certitudes.", MENU);
+    const label = { "1": "Victoire a domicile", X: "Match nul", "2": "Victoire a l exterieur" };
+    const lines = rows.map((r) => {
+      const pick = r.pick ? (label[r.pick] || r.pick) : (r.tip || "");
+      return "\u25AB\uFE0F <b>" + esc(r.home) + "</b> \uD83C\uDD1A <b>" + esc(r.away) + "</b>\n     \uD83C\uDFC6 " + esc(r.league) + (r.prob ? " \u00B7 " + r.prob + " %" : "") + "\n     \u2705 " + esc(pick);
+    });
+    return send(env, chat_id, "\uD83C\uDFAF <b>MES PRONOSTICS DU JOUR</b>\n\n" + lines.join("\n\n") + "\n\n\u26A0\uFE0F <i>Des probabilites, pas des certitudes.</i>", MENU);
   }
 
   if (low.startsWith("/pronostic")) {
