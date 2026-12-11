@@ -42,6 +42,12 @@ function kbReply(rows) {
   return { keyboard: rows, resize_keyboard: true, one_time_keyboard: false, is_persistent: true };
 }
 
+const KB_MAIN = kbReply([
+  [{ text: "\u26BD Matchs du jour" }, { text: "\uD83C\uDFAF Pronostics du jour" }],
+  [{ text: "\uD83C\uDFC6 Ligues" }, { text: "\uD83D\uDCCA Forme d'une equipe" }],
+  [{ text: "\uD83C\uDFE0 Menu" }]
+]);
+
 function esc(t) {
   return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
@@ -398,7 +404,7 @@ async function handle(env, msg) {
   const low = text.toLowerCase();
 
   if (low.startsWith("/start") || low.startsWith("/aide") || low.startsWith("/help")) {
-    return send(env, chat_id, HELP, MENU);
+    return send(env, chat_id, HELP, KB_MAIN);
   }
 
   if (/^(bonjour|bonsoir|salut|hello|coucou|yo|ca va|ça va|bjr|slt)\b/.test(low)) {
@@ -432,8 +438,21 @@ async function handle(env, msg) {
     return send(env, chat_id, m.text, m.keyboard || MENU);
   }
 
+  if (/^(\u26BD Matchs du jour|Matchs du jour)$/.test(text.trim())) {
+    const m = await leaguesMenu(env);
+    return send(env, chat_id, m.text, m.keyboard || KB_MAIN);
+  }
+  if (/^(\uD83C\uDFAF Pronostics du jour|Pronostics du jour)$/.test(text.trim())) {
+    const rows = await env.DB.prepare("SELECT home, away, league, pick, prob, tip FROM tips ORDER BY ts ASC LIMIT 12").all().then((r) => r.results || []);
+    if (!rows.length) return send(env, chat_id, "Je prepare mes pronostics, redemande dans quelques minutes.", KB_MAIN);
+    const lines = rows.map((r) => "\u25AB\uFE0F <b>" + esc(r.home) + "</b> \uD83C\uDD9A <b>" + esc(r.away) + "</b>\n     \uD83C\uDFC6 " + esc(r.league) + "\n     \u2705 " + esc(r.tip || r.pick || ""));
+    return send(env, chat_id, "\uD83C\uDFAF <b>PRONOSTICS DU JOUR</b>\n\n" + lines.join("\n\n") + "\n\n\u26A0\uFE0F <i>Des probabilites, pas des certitudes.</i>", KB_MAIN);
+  }
+  if (/^(\uD83D\uDCCA Forme|Forme d'une equipe)$/.test(text.trim())) {
+    return send(env, chat_id, "Dis-moi le nom de l'equipe, par exemple : /forme Real Madrid", KB_MAIN);
+  }
   if (/^(\uD83C\uDFE0 Menu|Menu)$/.test(text.trim())) {
-    return send(env, chat_id, HELP, MENU);
+    return send(env, chat_id, HELP, KB_MAIN);
   }
   if (/^(\u25C0 Ligues|Ligues)$/.test(text.trim())) {
     const m = await leaguesMenu(env);
