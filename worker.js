@@ -112,6 +112,34 @@ function summarize(name, rows) {
   return { n: rows.length, w, d, l, gf, ga, seq: seq.reverse().join(" ") };
 }
 
+function poisson(k, l) {
+  let f = 1;
+  for (let i = 2; i <= k; i++) f *= i;
+  return Math.exp(-l) * Math.pow(l, k) / f;
+}
+
+function predictFromForm(h, a) {
+  const LG = 1.35;
+  const hAtt = Math.max(0.4, h.gf / Math.max(1, h.n));
+  const hDef = Math.max(0.4, h.ga / Math.max(1, h.n));
+  const aAtt = Math.max(0.4, a.gf / Math.max(1, a.n));
+  const aDef = Math.max(0.4, a.ga / Math.max(1, a.n));
+  let lh = (hAtt * aDef / LG) * 1.12;
+  let la = (aAtt * hDef / LG) * 0.94;
+  lh = Math.min(3.6, Math.max(0.3, lh));
+  la = Math.min(3.6, Math.max(0.3, la));
+  let p1 = 0, px = 0, p2 = 0, over = 0;
+  for (let i = 0; i <= 8; i++) {
+    for (let j = 0; j <= 8; j++) {
+      const pr = poisson(i, lh) * poisson(j, la);
+      if (i > j) p1 += pr; else if (i === j) px += pr; else p2 += pr;
+      if (i + j > 2.5) over += pr;
+    }
+  }
+  const pctv = (x) => Math.round(100 * x);
+  return { p1: pctv(p1), px: pctv(px), p2: pctv(p2), over: pctv(over), lh: Math.round(lh * 10) / 10, la: Math.round(la * 10) / 10 };
+}
+
 async function aiChat(env, text, context) {
   if (!env.OPENROUTER_API_KEY) return null;
   const model = env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
@@ -146,6 +174,28 @@ async function handle(env, msg) {
 
   if (low.startsWith("/matchs")) {
     return send(env, chat_id, "Les prochains matchs :\n" + (await listMatches(env)), MENU);
+  }
+
+  if (low.startsWith("/pronostic")) {
+    const rest = text.replace("/pronostic", "").trim();
+    const parts = rest.split(/\s+(?:-|vs|contre)\s+/i);
+    if (parts.length < 2) return send(env, chat_id, "Donne-moi les deux equipes, par exemple : /pronostic Fulham - Brentford");
+    const h = await teamForm(env, parts[0]);
+    const a = await teamForm(env, parts[1]);
+    if (!h || !a) return send(env, chat_id, "Je n'ai pas encore assez de resultats pour ces deux equipes. Essaie les noms complets.");
+    const pr = predictFromForm(h, a);
+    const best = [["1 (victoire " + parts[0] + ")", pr.p1], ["X (nul)", pr.px], ["2 (victoire " + parts[1] + ")", pr.p2]].sort((x, y) => y[1] - x[1])[0];
+    const lines = [
+      parts[0] + " - " + parts[1],
+      "",
+      "Mon analyse : " + best[0] + ", environ " + best[1] + "% de chances selon la forme recente.",
+      "1 : " + pr.p1 + "%   X : " + pr.px + "%   2 : " + pr.p2 + "%",
+      "Plus de 2,5 buts : " + pr.over + "%",
+      "Buts attendus : " + pr.lh + " pour " + parts[0] + ", " + pr.la + " pour " + parts[1],
+      "",
+      "C'est une estimation statistique, pas une certitude. Le foot garde sa part d'imprevu."
+    ];
+    return send(env, chat_id, lines.join("\n"), MENU);
   }
 
   if (low.startsWith("/forme")) {
@@ -202,7 +252,8 @@ export default {
       const cmds = [
         { command: "start", description: "Demarrer" },
         { command: "matchs", description: "Les matchs a venir" },
-        { command: "forme", description: "La forme d'une equipe" }
+        { command: "forme", description: "La forme d'une equipe" },
+        { command: "pronostic", description: "Mon analyse d'un match" }
       ];
       try { await tg(env, "setMyCommands", { commands: cmds }); } catch (e) {}
       try { await tg(env, "setChatMenuButton", { menu_button: { type: "commands" } }); } catch (e) {}
