@@ -74,26 +74,44 @@ async function refreshData(env, log) {
   }
 
   try {
-    const rf = await fetch("https://www.football-data.co.uk/fixtures.csv");
-    const tf = await rf.text();
-    const lf = tf.split("\n");
+    const rt = await fetch("https://tejtips.com/upcoming-matches", { headers: { "user-agent": "Mozilla/5.0" } });
+    const html = await rt.text();
+    const months = { jan: 1, fev: 2, "fév": 2, mar: 3, abr: 4, mai: 5, jun: 6, jul: 7, ago: 8, set: 9, out: 10, nov: 11, dez: 12 };
+    const re = new RegExp("\\[([^\\]]+?) vs ([^\\]]+?) \u2014 ver mais dicas na app\\]\\(https:\\/\\/tejtips\\.com\\/app-football\\/\\?match=(\\d+)\\)([^0-9]{0,40}?)(\\d{1,2}) ([A-Za-zÀ-ÿ]{3,4})", "g");
     const stmts = [];
-    for (let i = 1; i < lf.length; i++) {
-      const c = lf[i].replace(/\r/g, "").split(",");
-      if (c.length < 5) continue;
-      const parts = (c[1] || "").split("/");
-      if (parts.length !== 3) continue;
-      const ts = parts[2] + "-" + parts[1].padStart(2, "0") + "-" + parts[0].padStart(2, "0") + "T" + (c[2] || "00:00");
-      const label = (CSV_LEAGUES.find((x) => x[0] === c[0]) || [c[0], c[0]])[1];
-      const id = "F|" + c[0] + "|" + ts + "|" + c[3] + "|" + c[4];
+    let m;
+    while ((m = re.exec(html)) !== null) {
+      const league = (m[4] || "").trim() || "Football";
+      const day = String(m[5]).padStart(2, "0");
+      const mon = months[(m[6] || "").toLowerCase()] || 1;
+      const ts = "2026-" + String(mon).padStart(2, "0") + "-" + day + "T00:00";
       stmts.push(env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
-        .bind(id, label, c[3] || "", c[4] || "", ts));
+        .bind("T|" + m[3], league, m[1].trim(), m[2].trim(), ts));
     }
-    for (let i = 0; i < stmts.length; i += 60) {
-      await env.DB.batch(stmts.slice(i, i + 60));
+    for (let i = 0; i < stmts.length; i += 60) await env.DB.batch(stmts.slice(i, i + 60));
+    trace.push("matchs du jour " + rt.status + " n=" + stmts.length);
+  } catch (e) { trace.push("matchs erreur: " + String(e && e.message || e)); }
+
+  try {
+    const cur = await env.DB.prepare("SELECT COUNT(*) AS n FROM fixtures").first();
+    if (!cur.n) {
+      const rf = await fetch("https://www.football-data.co.uk/fixtures.csv");
+      const tf = await rf.text();
+      const lf = tf.split("\n");
+      const stmts = [];
+      for (let i = 1; i < lf.length; i++) {
+        const c = lf[i].replace(/\r/g, "").split(",");
+        if (c.length < 5) continue;
+        const parts = (c[1] || "").split("/");
+        if (parts.length !== 3) continue;
+        const ts = parts[2] + "-" + parts[1].padStart(2, "0") + "-" + parts[0].padStart(2, "0") + "T" + (c[2] || "00:00");
+        stmts.push(env.DB.prepare("INSERT OR REPLACE INTO fixtures (id, league, home, away, ts) VALUES (?, ?, ?, ?, ?)")
+          .bind("F|" + c[0] + "|" + ts + "|" + c[3] + "|" + c[4], (CSV_LEAGUES.find((x) => x[0] === c[0]) || [c[0], c[0]])[1], c[3] || "", c[4] || "", ts));
+      }
+      for (let i = 0; i < stmts.length; i += 60) await env.DB.batch(stmts.slice(i, i + 60));
+      trace.push("repli calendrier n=" + stmts.length);
     }
-    trace.push("calendrier csv " + rf.status + " matchs=" + stmts.length);
-  } catch (e) { trace.push("calendrier erreur: " + String(e && e.message || e)); }
+  } catch (e) { trace.push("repli erreur: " + String(e && e.message || e)); }
 
   return trace;
 }
@@ -105,6 +123,8 @@ async function upcoming(env, limit) {
 
 function fmt(ts) {
   const d = new Date(ts.endsWith("Z") ? ts : ts + "Z");
+  const withTime = !String(ts).includes("T00:00");
+  if (!withTime) return d.toLocaleDateString("fr-FR", { weekday: "short", day: "2-digit", month: "short" });
   const day = d.toLocaleDateString("fr-FR", { weekday: "short", day: "2-digit", month: "short" });
   const hh = String((d.getUTCHours() + 1) % 24).padStart(2, "0");
   const mm = String(d.getUTCMinutes()).padStart(2, "0");
