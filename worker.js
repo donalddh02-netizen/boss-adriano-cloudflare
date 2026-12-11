@@ -185,7 +185,12 @@ async function digest(env) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(digest(env));
+    ctx.waitUntil((async () => {
+      try { await refreshData(env); } catch (e) {}
+      if (!event || !event.cron || event.cron.indexOf("0 8") === 0) {
+        try { await digest(env); } catch (e) {}
+      }
+    })());
   },
   async fetch(request, env) {
     const u = new URL(request.url);
