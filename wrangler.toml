@@ -6,3 +6,6 @@ compatibility_date = "2026-12-11"
 binding = "DB"
 database_name = "boss_adriano"
 database_id = "REMPLACER_PAR_ID_D1"
+
+[triggers]
+crons = ["0 8 * * *"]
