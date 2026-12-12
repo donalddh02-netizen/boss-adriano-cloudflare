@@ -99,15 +99,6 @@
   "ts": "2026-12-12T01:00"
  },
  {
-  "away": "Sagamihara",
-  "home": "FC Osaka",
-  "id": "2497078",
-  "league": "Japon D3",
-  "prob": 31,
-  "tip": "Victoire a l exterieur (31/28/42 %) - score prevu 0 - 2",
-  "ts": "2026-12-12T01:00"
- },
- {
   "away": "Nara Club",
   "home": "Ryukyu",
   "id": "2497082",
@@ -124,6 +115,15 @@
   "prob": 28,
   "tip": "Victoire a l exterieur (28/25/46 %) - score prevu 0 - 2",
   "ts": "2026-12-12T01:00"
+ },
+ {
+  "away": "Sagamihara",
+  "home": "FC Osaka",
+  "id": "2497078",
+  "league": "Japon D3",
+  "prob": 31,
+  "tip": "Victoire a l exterieur (31/28/42 %) - score prevu 0 - 2",
+  "ts": "2026-12-12T01:30"
  },
  {
   "away": "Tokyo Verdy",
@@ -313,5 +313,68 @@
   "prob": 29,
   "tip": "Victoire a l exterieur (29/27/44 %) - score prevu 0 - 1",
   "ts": "2026-12-12T04:00"
+ },
+ {
+  "away": "Gloria Bistrita",
+  "home": "CS Metaloglobus",
+  "id": "2485757",
+  "league": "Roumanie D2",
+  "prob": 38,
+  "tip": "Victoire a domicile (38/33/29 %) - score prevu 1 - 0",
+  "ts": "2026-12-12T04:00"
+ },
+ {
+  "away": "CSM Ramnicu Valcea",
+  "home": "Unirea Slobozia",
+  "id": "2485758",
+  "league": "Roumanie D2",
+  "prob": 33,
+  "tip": "Victoire a l exterieur (33/31/36 %) - score prevu 0 - 1",
+  "ts": "2026-12-12T04:00"
+ },
+ {
+  "away": "Melbourne City W",
+  "home": "Perth Glory W",
+  "id": "2559896",
+  "league": "Australie (F)",
+  "prob": 34,
+  "tip": "Victoire a l exterieur (34/22/44 %) - score prevu 1 - 2",
+  "ts": "2026-12-12T04:00"
+ },
+ {
+  "away": "Chinland FC",
+  "home": "Thitsar Arman",
+  "id": "2529070",
+  "league": "MN",
+  "prob": 38,
+  "tip": "Victoire a domicile (38/34/28 %) - score prevu 1 - 0",
+  "ts": "2026-12-12T04:30"
+ },
+ {
+  "away": "Belediye Derincespor",
+  "home": "Kastamonuspor",
+  "id": "2542890",
+  "league": "TR D3",
+  "prob": 33,
+  "tip": "Victoire a l exterieur (33/23/43 %) - score prevu 1 - 2",
+  "ts": "2026-12-12T05:00"
+ },
+ {
+  "away": "FC Santa Coloma",
+  "home": "CE Casa de Portugal",
+  "id": "2533416",
+  "league": "AD D1",
+  "prob": 6,
+  "tip": "Victoire a l exterieur (6/10/84 %) - score prevu 1 - 4",
+  "ts": "2026-12-12T05:00"
+ },
+ {
+  "away": "FCM Resita",
+  "home": "Metalul Buzau",
+  "id": "2485751",
+  "league": "Roumanie D2",
+  "prob": 25,
+  "tip": "Victoire a l exterieur (25/31/44 %) - score prevu 1 - 2",
+  "ts": "2026-12-12T05:00"
  }
 ]
