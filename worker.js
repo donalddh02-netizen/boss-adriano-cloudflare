@@ -105,7 +105,7 @@ async function refreshData(env, log, withResults) {
   try {
     const rt = await fetch("https://tejtips.com/upcoming-matches", { headers: { "user-agent": "Mozilla/5.0" } });
     const html = await rt.text();
-    const months = { jan: 1, fev: 2, "fév": 2, mar: 3, abr: 4, mai: 5, jun: 6, jul: 7, ago: 8, set: 9, out: 10, nov: 11, dez: 12 };
+    const months = { jan: 1, fev: 2, "fÃ©v": 2, mar: 3, abr: 4, mai: 5, jun: 6, jul: 7, ago: 8, set: 9, out: 10, nov: 11, dez: 12 };
     const blocks = html.split('<article class="tt-match');
     const stmts = [];
     for (const bl of blocks.slice(1)) {
@@ -117,7 +117,7 @@ async function refreshData(env, log, withResults) {
       const comp = (bl.match(/tt-match__comp">([^<]+)</) || [])[1] || "Football";
       const tm = bl.match(/tt-match__tip">\s*<span>([^<]*)<b>([^<]+)<\/b>/);
       const tip = tm ? (tm[1].replace("Mais de:", "Plus de").replace("Abaixo de:", "Moins de").replace("Resultado Final:", "Resultat").trim() + " " + tm[2].trim()) : "";
-      const dm = bl.match(/tt-match__date">(\d{1,2})\s*([A-Za-zÀ-ÿ]{3,4})</) || [];
+      const dm = bl.match(/tt-match__date">(\d{1,2})\s*([A-Za-zÃ€-Ã¿]{3,4})</) || [];
       const day = String(dm[1] || "01").padStart(2, "0");
       const mon = months[(dm[2] || "jan").toLowerCase()] || 1;
       const ts = "2026-" + String(mon).padStart(2, "0") + "-" + day + "T00:00";
@@ -573,10 +573,10 @@ async function handle(env, msg) {
     return send(env, chat_id, HELP, KB_MAIN);
   }
 
-  if (/^(bonjour|bonsoir|salut|hello|coucou|yo|ca va|ça va|bjr|slt)\b/.test(low)) {
+  if (/^(bonjour|bonsoir|salut|hello|coucou|yo|ca va|Ã§a va|bjr|slt)\b/.test(low)) {
     let n = 0;
     try { n = (await env.DB.prepare("SELECT COUNT(*) AS n FROM fixtures").first()).n || 0; } catch (e) {}
-    const txt = "Salut Donald,\n\nJe suis pret : j'ai " + n + " matchs a venir en base et les resultats des cinq grands championnats.\nDis-moi simplement « les matchs d'aujourd'hui » et je te sors la liste. Tu cliques sur un match et je t'explique ce que j'aurais joue.\n\nRien n'est garanti : je te donne des probabilites, pas des certitudes.";
+    const txt = "Salut Donald,\n\nJe suis pret : j'ai " + n + " matchs a venir en base et les resultats des cinq grands championnats.\nDis-moi simplement Â« les matchs d'aujourd'hui Â» et je te sors la liste. Tu cliques sur un match et je t'explique ce que j'aurais joue.\n\nRien n'est garanti : je te donne des probabilites, pas des certitudes.";
     return send(env, chat_id, txt, { inline_keyboard: [[{ text: "Les matchs d'aujourd'hui", callback_data: "ml" }]] });
   }
 
