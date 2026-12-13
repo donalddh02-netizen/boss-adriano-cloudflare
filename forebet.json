@@ -1,59 +1,5 @@
 [
  {
-  "id": "2553287",
-  "league": "Equateur",
-  "home": "Orense SC",
-  "away": "Manta FC",
-  "ts": "2026-12-12T16:30",
-  "tip": "Victoire a domicile (40/28/32 %) - score prevu 2 - 1",
-  "prob": 40
- },
- {
-  "id": "2553288",
-  "league": "Equateur",
-  "home": "Delfin SC",
-  "away": "Tecnico",
-  "ts": "2026-12-12T16:30",
-  "tip": "Victoire a domicile (39/23/38 %) - score prevu 2 - 1",
-  "prob": 39
- },
- {
-  "id": "2566916",
-  "league": "Venezuela",
-  "home": "Carabobo",
-  "away": "Deportivo Tachira",
-  "ts": "2026-12-12T16:30",
-  "tip": "Victoire a l'exterieur (28/27/46 %) - score prevu 0 - 2",
-  "prob": 46
- },
- {
-  "id": "2567597",
-  "league": "Suriname",
-  "home": "Inter Moengotapoe",
-  "away": "Coronie Boys",
-  "ts": "2026-12-12T16:30",
-  "tip": "Victoire a domicile (75/21/4 %) - score prevu 3 - 0",
-  "prob": 75
- },
- {
-  "id": "2567595",
-  "league": "Argentine",
-  "home": "Rosario Central",
-  "away": "River Plate",
-  "ts": "2026-12-12T17:00",
-  "tip": "Victoire a l'exterieur (28/31/42 %) - score prevu 1 - 2",
-  "prob": 42
- },
- {
-  "id": "2562439",
-  "league": "Aruba",
-  "home": "River Plate",
-  "away": "Sporting Aruba",
-  "ts": "2026-12-12T17:30",
-  "tip": "Victoire a l'exterieur (8/18/73 %) - score prevu 1 - 5",
-  "prob": 73
- },
- {
   "id": "2567239",
   "league": "Etats-Unis",
   "home": "New England Revolution",
@@ -63,24 +9,6 @@
   "prob": 37
  },
  {
-  "id": "2567135",
-  "league": "Salvador",
-  "home": "Luís Ángel Firpo",
-  "away": "Inter F.A",
-  "ts": "2026-12-12T19:00",
-  "tip": "Victoire a domicile (36/35/30 %) - score prevu 2 - 0",
-  "prob": 36
- },
- {
-  "id": "2567344",
-  "league": "Soudan",
-  "home": "Hilal Al Sahel",
-  "away": "Dabarosa",
-  "ts": "2026-12-12T19:00",
-  "tip": "Victoire a l'exterieur (32/33/36 %) - score prevu 0 - 1",
-  "prob": 36
- },
- {
   "id": "2567401",
   "league": "Guatemala",
   "home": "CSD Municipal",
@@ -88,6 +16,15 @@
   "ts": "2026-12-12T19:00",
   "tip": "Match nul (34/47/19 %) - score prevu 1 - 1",
   "prob": 47
+ },
+ {
+  "id": "961971",
+  "league": "Salvador",
+  "home": "Luís Ángel Firpo",
+  "away": "Inter F.A",
+  "ts": "2026-12-12T19:00",
+  "tip": "Victoire a domicile (36/35/30 %) - score prevu 2 - 0",
+  "prob": 36
  },
  {
   "id": "2567598",
@@ -108,43 +45,7 @@
   "prob": 43
  },
  {
-  "id": "2539443",
-  "league": "Espagne D5",
-  "home": "Villanueva Pardillo",
-  "away": "CD Leganés B",
-  "ts": "2026-12-12T20:00",
-  "tip": "Victoire a l'exterieur (25/20/55 %) - score prevu 1 - 3",
-  "prob": 55
- },
- {
-  "id": "2539444",
-  "league": "Espagne D5",
-  "home": "CP Parla Escuela",
-  "away": "Cala Pozuelo",
-  "ts": "2026-12-12T20:00",
-  "tip": "Match nul (35/37/28 %) - score prevu 1 - 1",
-  "prob": 37
- },
- {
-  "id": "2541590",
-  "league": "Espagne D5",
-  "home": "Zafra Atlético",
-  "away": "Puebla Calzada",
-  "ts": "2026-12-12T20:00",
-  "tip": "Match nul (34/36/30 %) - score prevu 1 - 1",
-  "prob": 36
- },
- {
-  "id": "2541591",
-  "league": "Espagne D5",
-  "home": "Santa Amalia",
-  "away": "Gévora",
-  "ts": "2026-12-12T20:00",
-  "tip": "Match nul (28/46/27 %) - score prevu 1 - 1",
-  "prob": 46
- },
- {
-  "id": "2567418",
+  "id": "957181",
   "league": "Honduras",
   "home": "CD Olimpia",
   "away": "Real España",
@@ -153,17 +54,17 @@
   "prob": 55
  },
  {
-  "id": "2567422",
-  "league": "Mexique feminin",
-  "home": "Monterrey W",
-  "away": "Guadalajara W",
+  "id": "985965",
+  "league": "Nicaragua",
+  "home": "Real Estelí",
+  "away": "Managua FC",
   "ts": "2026-12-12T20:00",
-  "tip": "Victoire a domicile (38/27/34 %) - score prevu 2 - 0",
-  "prob": 38
+  "tip": "Victoire a l exterieur (32/25/43 %) - score prevu 1 - 3",
+  "prob": 43
  },
  {
   "id": "2567662",
-  "league": "Nouvelle-Zelande D2",
+  "league": "Nouvelle-Zelande",
   "home": "Auckland City",
   "away": "Wellington Olympic",
   "ts": "2026-12-12T20:00",
@@ -171,22 +72,31 @@
   "prob": 34
  },
  {
-  "id": "2567663",
-  "league": "Nicaragua",
-  "home": "Real Estelí",
-  "away": "Managua FC",
+  "id": "2567422",
+  "league": "Mexique",
+  "home": "Monterrey W",
+  "away": "Guadalajara W",
   "ts": "2026-12-12T20:00",
-  "tip": "Victoire a l'exterieur (32/25/43 %) - score prevu 1 - 3",
-  "prob": 43
+  "tip": "Victoire a domicile (38/27/34 %) - score prevu 2 - 0",
+  "prob": 38
  },
  {
   "id": "2567665",
-  "league": "Bresil",
+  "league": "Belize",
   "home": "Napoles",
   "away": "Progresso",
   "ts": "2026-12-12T20:30",
   "tip": "Victoire a domicile (46/26/28 %) - score prevu 3 - 2",
   "prob": 46
+ },
+ {
+  "id": "2567240",
+  "league": "Etats-Unis",
+  "home": "Vancouver Whitecaps",
+  "away": "Saint Louis City",
+  "ts": "2026-12-12T21:00",
+  "tip": "Victoire a domicile (43/20/38 %) - score prevu 3 - 1",
+  "prob": 43
  },
  {
   "id": "2567116",
@@ -198,21 +108,12 @@
   "prob": 38
  },
  {
-  "id": "2567134",
+  "id": "989592",
   "league": "Salvador",
   "home": "Isidro Metapán",
   "away": "CD FAS",
   "ts": "2026-12-12T21:00",
   "tip": "Match nul (25/43/32 %) - score prevu 1 - 1",
-  "prob": 43
- },
- {
-  "id": "2567240",
-  "league": "Etats-Unis",
-  "home": "Vancouver Whitecaps",
-  "away": "Saint Louis City",
-  "ts": "2026-12-12T21:00",
-  "tip": "Victoire a domicile (43/20/38 %) - score prevu 3 - 1",
   "prob": 43
  },
  {
@@ -226,7 +127,7 @@
  },
  {
   "id": "2494085",
-  "league": "Japon D2",
+  "league": "Japon",
   "home": "Montedio Yamagata",
   "away": "Vanraure Hachinohe",
   "ts": "2026-12-12T23:00",
@@ -235,7 +136,7 @@
  },
  {
   "id": "2497083",
-  "league": "Japon D3",
+  "league": "Japon",
   "home": "Roasso Kumamoto",
   "away": "Zweigen Kanazawa",
   "ts": "2026-12-12T23:00",
@@ -244,7 +145,7 @@
  },
  {
   "id": "2524740",
-  "league": "Japon D4",
+  "league": "Japon",
   "home": "J-Lease FC",
   "away": "Okinawa SV",
   "ts": "2026-12-12T23:00",
@@ -253,29 +154,29 @@
  },
  {
   "id": "2524741",
-  "league": "Japon D4",
+  "league": "Japon",
   "home": "Maruyasu Okazaki",
   "away": "VONDS Ichihara",
   "ts": "2026-12-12T23:00",
-  "tip": "Victoire a l'exterieur (10/30/60 %) - score prevu 0 - 1",
+  "tip": "Victoire a l exterieur (10/30/60 %) - score prevu 0 - 1",
   "prob": 60
  },
  {
   "id": "2524742",
-  "league": "Japon D4",
+  "league": "Japon",
   "home": "Honda Lock SC",
   "away": "Verspah Oita",
   "ts": "2026-12-12T23:00",
-  "tip": "Victoire a l'exterieur (33/26/41 %) - score prevu 1 - 2",
+  "tip": "Victoire a l exterieur (33/26/41 %) - score prevu 1 - 2",
   "prob": 41
  },
  {
   "id": "2524743",
-  "league": "Japon D4",
+  "league": "Japon",
   "home": "TIAMO Hirakata",
   "away": "Veertien Mie",
   "ts": "2026-12-12T23:00",
-  "tip": "Victoire a l'exterieur (25/35/40 %) - score prevu 2 - 3",
+  "tip": "Victoire a l exterieur (25/35/40 %) - score prevu 2 - 3",
   "prob": 40
  },
  {
@@ -293,7 +194,7 @@
   "home": "Fagiano Okayama",
   "away": "Kashiwa Reysol",
   "ts": "2026-12-13T00:00",
-  "tip": "Victoire a l'exterieur (24/21/55 %) - score prevu 0 - 1",
+  "tip": "Victoire a l exterieur (24/21/55 %) - score prevu 0 - 1",
   "prob": 55
  },
  {
@@ -307,16 +208,16 @@
  },
  {
   "id": "2494086",
-  "league": "Japon D2",
+  "league": "Japon",
   "home": "Jubilo Iwata",
   "away": "Albirex Niigata",
   "ts": "2026-12-13T00:00",
-  "tip": "Victoire a l'exterieur (31/29/40 %) - score prevu 0 - 2",
+  "tip": "Victoire a l exterieur (31/29/40 %) - score prevu 0 - 2",
   "prob": 40
  },
  {
   "id": "2494087",
-  "league": "Japon D2",
+  "league": "Japon",
   "home": "Shonan Bellmare",
   "away": "FC Imabari",
   "ts": "2026-12-13T00:00",
@@ -325,7 +226,7 @@
  },
  {
   "id": "2497084",
-  "league": "Japon D3",
+  "league": "Japon",
   "home": "Kagoshima United",
   "away": "Matsumoto Yamaga",
   "ts": "2026-12-13T00:00",
@@ -334,16 +235,16 @@
  },
  {
   "id": "2497085",
-  "league": "Japon D3",
+  "league": "Japon",
   "home": "Kochi United SC",
   "away": "Renofa Yamaguchi",
   "ts": "2026-12-13T00:00",
-  "tip": "Victoire a l'exterieur (15/24/61 %) - score prevu 0 - 3",
+  "tip": "Victoire a l exterieur (15/24/61 %) - score prevu 0 - 3",
   "prob": 61
  },
  {
   "id": "2497086",
-  "league": "Japon D3",
+  "league": "Japon",
   "home": "Kamatamare Sanuki",
   "away": "Ehime FC",
   "ts": "2026-12-13T00:00",
@@ -352,7 +253,7 @@
  },
  {
   "id": "2497087",
-  "league": "Japon D3",
+  "league": "Japon",
   "home": "Tochigi SC",
   "away": "FC Gifu",
   "ts": "2026-12-13T00:00",
@@ -361,20 +262,65 @@
  },
  {
   "id": "2535474",
-  "league": "Hong Kong D2",
+  "league": "Hong Kong",
   "home": "Lucky Mile",
   "away": "Sham Shui Po SA",
   "ts": "2026-12-13T00:15",
-  "tip": "Victoire a l'exterieur (35/21/44 %) - score prevu 1 - 4",
+  "tip": "Victoire a l exterieur (35/21/44 %) - score prevu 1 - 4",
   "prob": 44
  },
  {
   "id": "2535475",
-  "league": "Hong Kong D2",
+  "league": "Hong Kong",
   "home": "Dreams Metro Gallery",
   "away": "WSE",
   "ts": "2026-12-13T00:30",
-  "tip": "Victoire a l'exterieur (26/30/44 %) - score prevu 0 - 1",
+  "tip": "Victoire a l exterieur (26/30/44 %) - score prevu 0 - 1",
   "prob": 44
+ },
+ {
+  "id": "2535476",
+  "league": "Hong Kong",
+  "home": "Citizen AA",
+  "away": "Central &amp; Western",
+  "ts": "2026-12-13T00:30",
+  "tip": "Victoire a l exterieur (26/36/38 %) - score prevu 1 - 3",
+  "prob": 38
+ },
+ {
+  "id": "2493672",
+  "league": "Japon",
+  "home": "Avispa Fukuoka",
+  "away": "FC Tokyo",
+  "ts": "2026-12-13T01:00",
+  "tip": "Victoire a l exterieur (16/23/61 %) - score prevu 0 - 2",
+  "prob": 61
+ },
+ {
+  "id": "2493673",
+  "league": "Japon",
+  "home": "Nagoya Grampus",
+  "away": "Mito HollyHock",
+  "ts": "2026-12-13T01:00",
+  "tip": "Match nul (35/39/26 %) - score prevu 1 - 1",
+  "prob": 39
+ },
+ {
+  "id": "2493674",
+  "league": "Japon",
+  "home": "Urawa Red Diamonds",
+  "away": "Kawasaki Frontale",
+  "ts": "2026-12-13T01:00",
+  "tip": "Victoire a domicile (38/32/30 %) - score prevu 2 - 1",
+  "prob": 38
+ },
+ {
+  "id": "2559897",
+  "league": "Australie",
+  "home": "Central Coast Mariners W",
+  "away": "Brisbane Roar W",
+  "ts": "2026-12-13T01:00",
+  "tip": "Victoire a domicile (62/20/19 %) - score prevu 2 - 1",
+  "prob": 62
  }
 ]
