@@ -171,15 +171,6 @@
   "prob": 47
  },
  {
-  "id": "2562988",
-  "league": "Inde D1",
-  "home": "Real Kashmir",
-  "away": "Mohammedan SC",
-  "ts": "2026-12-14T08:00",
-  "tip": "Victoire a domicile (58/20/22 %) - score prevu 2 - 1",
-  "prob": 58
- },
- {
   "id": "2505108",
   "league": "Azerbaïdjan D1",
   "home": "Turan Tovuz",
@@ -333,6 +324,15 @@
   "prob": 43
  },
  {
+  "id": "2505105",
+  "league": "Azerbaïdjan D1",
+  "home": "Neftchi Baku",
+  "away": "Mil-Mugan",
+  "ts": "2026-12-14T10:15",
+  "tip": "Victoire a domicile (61/26/13 %) - score prevu 3 - 0",
+  "prob": 61
+ },
+ {
   "id": "2567301",
   "league": "Bulgarie Coupe",
   "home": "Slavia Sofia",
@@ -349,5 +349,41 @@
   "ts": "2026-12-14T11:00",
   "tip": "Match nul (35/48/17 %) - score prevu 1 - 1",
   "prob": 48
+ },
+ {
+  "id": "2532153",
+  "league": "Rwanda D1",
+  "home": "Police FC (RWA)",
+  "away": "Gasogi United",
+  "ts": "2026-12-14T11:00",
+  "tip": "Match nul (34/40/26 %) - score prevu 1 - 1",
+  "prob": 40
+ },
+ {
+  "id": "2567452",
+  "league": "Qatar Coupe",
+  "home": "Al Sadd SC",
+  "away": "Rayyan SC",
+  "ts": "2026-12-14T11:00",
+  "tip": "Victoire a domicile (42/34/24 %) - score prevu 4 - 1",
+  "prob": 42
+ },
+ {
+  "id": "2563753",
+  "league": "Koweït D1",
+  "home": "Sahel (KUW)",
+  "away": "Jahra FC",
+  "ts": "2026-12-14T11:35",
+  "tip": "Match nul (33/35/32 %) - score prevu 1 - 1",
+  "prob": 35
+ },
+ {
+  "id": "2567423",
+  "league": "Mexique (féminin)",
+  "home": "América W",
+  "away": "Pumas UNAM W",
+  "ts": "2026-12-14T20:00",
+  "tip": "Victoire a domicile",
+  "prob": null
  }
 ]
