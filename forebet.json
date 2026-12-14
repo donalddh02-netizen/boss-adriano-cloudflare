@@ -1,380 +1,389 @@
 [
  {
-  "id": "2567696",
-  "league": "Bahreïn D2",
-  "home": "Budaiya",
-  "away": "Tadamun Buri",
-  "ts": "2026-12-14T11:00",
-  "tip": "Victoire a l exterieur (26/23/52 %) - score prevu 1 - 2",
-  "prob": 52
- },
- {
-  "id": "2473887",
-  "league": "Pologne D2",
-  "home": "Chrobry Glogow",
-  "away": "Stal Rzeszow",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a l exterieur (24/36/40 %) - score prevu 1 - 2",
-  "prob": 40
- },
- {
-  "id": "2480895",
-  "league": "Croatie D1",
-  "home": "Lokomotiva Zagreb",
-  "away": "Dinamo Zagreb",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a l exterieur (18/13/69 %) - score prevu 1 - 2",
-  "prob": 69
- },
- {
-  "id": "2493057",
-  "league": "Turquie D2",
-  "home": "Van BB",
-  "away": "Erokspor",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a l exterieur (20/28/52 %) - score prevu 0 - 2",
-  "prob": 52
- },
- {
-  "id": "2494994",
-  "league": "Turquie D1",
-  "home": "Gaziantep",
-  "away": "Besiktas",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a l exterieur (15/22/63 %) - score prevu 0 - 3",
-  "prob": 63
- },
- {
-  "id": "2510082",
-  "league": "Israël D2",
-  "home": "Maccabi Herzliya",
-  "away": "Ironi Modi'in",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a domicile (49/26/25 %) - score prevu 3 - 1",
-  "prob": 49
- },
- {
-  "id": "2510085",
-  "league": "Israël D2",
-  "home": "Bnei Yehuda",
-  "away": "Maccabi Bnei Raina",
-  "ts": "2026-12-14T12:00",
-  "tip": "Match nul (32/40/29 %) - score prevu 1 - 1",
-  "prob": 40
- },
- {
-  "id": "2510088",
-  "league": "Israël D2",
-  "home": "Ahi Nazareth",
-  "away": "Hapoel Raanana",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a l exterieur (24/23/53 %) - score prevu 1 - 2",
-  "prob": 53
- },
- {
-  "id": "2512965",
-  "league": "Allemagne (féminin)",
-  "home": "Bayer Leverkusen W",
-  "away": "Köln W",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a domicile (39/28/33 %) - score prevu 2 - 0",
-  "prob": 39
- },
- {
-  "id": "2520307",
-  "league": "Grèce D1",
-  "home": "Kifisia",
-  "away": "OFI Creta",
-  "ts": "2026-12-14T12:00",
-  "tip": "Match nul (28/37/35 %) - score prevu 1 - 1",
-  "prob": 37
- },
- {
-  "id": "2527096",
-  "league": "Chypre D1",
-  "home": "Pafos",
-  "away": "Karmiotissa",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a domicile (68/23/9 %) - score prevu 2 - 0",
-  "prob": 68
- },
- {
-  "id": "2552685",
-  "league": "Chypre D3",
-  "home": "ASPIS",
-  "away": "Ormideia",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a domicile (40/23/38 %) - score prevu 2 - 1",
-  "prob": 40
- },
- {
-  "id": "2567406",
-  "league": "Mauritanie D1",
-  "home": "Gendrim",
-  "away": "Police",
-  "ts": "2026-12-14T12:00",
-  "tip": "Victoire a l exterieur (30/27/43 %) - score prevu 0 - 1",
-  "prob": 43
- },
- {
-  "id": "2468361",
-  "league": "Roumanie D1",
-  "home": "Otelul Galati",
-  "away": "Petrolul Ploiesti",
-  "ts": "2026-12-14T12:30",
-  "tip": "Victoire a l exterieur (28/32/41 %) - score prevu 0 - 1",
-  "prob": 41
- },
- {
-  "id": "2496637",
-  "league": "Italie D1",
-  "home": "Atalanta",
-  "away": "Genoa",
-  "ts": "2026-12-14T12:30",
-  "tip": "Victoire a domicile (41/34/25 %) - score prevu 2 - 1",
-  "prob": 41
- },
- {
-  "id": "2473581",
-  "league": "Pologne D1",
-  "home": "Piast Gliwice",
-  "away": "Zaglebie Lubin",
-  "ts": "2026-12-14T13:00",
-  "tip": "Match nul (32/38/30 %) - score prevu 1 - 1",
-  "prob": 38
- },
- {
-  "id": "2474966",
-  "league": "Tchéquie D1",
-  "home": "Teplice",
-  "away": "Sparta Praha",
-  "ts": "2026-12-14T13:00",
-  "tip": "Match nul (20/43/37 %) - score prevu 2 - 2",
-  "prob": 43
- },
- {
-  "id": "2503250",
-  "league": "Portugal D2",
-  "home": "SL Benfica B",
-  "away": "FC Vizela",
-  "ts": "2026-12-14T13:00",
-  "tip": "Victoire a domicile (46/33/20 %) - score prevu 2 - 1",
-  "prob": 46
- },
- {
-  "id": "2512799",
-  "league": "Égypte D1",
-  "home": "Pyramids",
-  "away": "NBE",
-  "ts": "2026-12-14T13:00",
-  "tip": "Victoire a domicile (47/36/16 %) - score prevu 2 - 0",
-  "prob": 47
- },
- {
-  "id": "2512800",
-  "league": "Égypte D1",
-  "home": "Ahly Cairo",
-  "away": "Petrol Asyut",
-  "ts": "2026-12-14T13:00",
-  "tip": "Victoire a domicile (69/19/12 %) - score prevu 3 - 0",
-  "prob": 69
- },
- {
-  "id": "2517459",
-  "league": "Israël D1",
-  "home": "Hapoel Haifa",
-  "away": "Hapoel Beer Sheva",
-  "ts": "2026-12-14T13:00",
-  "tip": "Victoire a l exterieur (24/29/47 %) - score prevu 1 - 2",
-  "prob": 47
- },
- {
-  "id": "2566583",
-  "league": "Coupe du Danemark",
-  "home": "FC Nordsjælland",
-  "away": "Lyngby BK",
-  "ts": "2026-12-14T13:00",
-  "tip": "Victoire a domicile (48/27/25 %) - score prevu 3 - 1",
-  "prob": 48
- },
- {
-  "id": "2475633",
-  "league": "Hongrie D1",
-  "home": "Ferencvaros",
-  "away": "Puskas Akademia",
-  "ts": "2026-12-14T13:30",
-  "tip": "Victoire a domicile (41/34/25 %) - score prevu 2 - 1",
-  "prob": 41
- },
- {
-  "id": "2517458",
-  "league": "Israël D1",
-  "home": "Beitar Jerusalem",
-  "away": "Hapoel Tel Aviv",
-  "ts": "2026-12-14T13:30",
-  "tip": "Victoire a l exterieur (26/33/41 %) - score prevu 0 - 1",
-  "prob": 41
- },
- {
-  "id": "2503246",
-  "league": "Portugal D2",
-  "home": "FC Felgueiras",
-  "away": "União Torreense",
-  "ts": "2026-12-14T13:45",
-  "tip": "Match nul (22/48/31 %) - score prevu 2 - 2",
-  "prob": 48
- },
- {
-  "id": "2492474",
-  "league": "Pays-Bas D2",
-  "home": "Emmen",
-  "away": "Helmond Sport",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a domicile (58/17/25 %) - score prevu 3 - 1",
-  "prob": 58
- },
- {
-  "id": "2492475",
-  "league": "Pays-Bas D2",
-  "home": "Volendam",
-  "away": "FC Eindhoven",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a domicile (46/21/33 %) - score prevu 3 - 1",
-  "prob": 46
- },
- {
-  "id": "2516456",
-  "league": "Pologne D2",
-  "home": "West Brom U23s",
-  "away": "Brighton U23s",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a l exterieur (25/20/55 %) - score prevu 1 - 2",
-  "prob": 55
- },
- {
-  "id": "2516459",
-  "league": "Pologne D2",
-  "home": "Chelsea U23s",
-  "away": "Wolves U23s",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a domicile (59/15/26 %) - score prevu 3 - 0",
-  "prob": 59
- },
- {
-  "id": "2516463",
-  "league": "Pologne D2",
-  "home": "Reading U23s",
-  "away": "West Ham Utd U23s",
-  "ts": "2026-12-14T14:00",
-  "tip": "Match nul (25/43/32 %) - score prevu 2 - 2",
-  "prob": 43
- },
- {
-  "id": "2516464",
-  "league": "Pologne D2",
-  "home": "Leeds United U21",
-  "away": "Brentford U21",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a domicile (41/29/30 %) - score prevu 2 - 1",
-  "prob": 41
- },
- {
-  "id": "2516465",
-  "league": "Pologne D2",
-  "home": "Derby U23s",
-  "away": "Fulham U23s",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a l exterieur (30/21/49 %) - score prevu 1 - 3",
-  "prob": 49
- },
- {
-  "id": "2516466",
-  "league": "Pologne D2",
-  "home": "Crystal Palace U21",
-  "away": "Burnley FC U23s",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a domicile (47/27/25 %) - score prevu 3 - 1",
-  "prob": 47
- },
- {
-  "id": "2516467",
-  "league": "Pologne D2",
-  "home": "Blackburn U23s",
-  "away": "Norwich U23s",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a domicile (42/18/40 %) - score prevu 3 - 2",
-  "prob": 42
- },
- {
-  "id": "2516468",
-  "league": "Pologne D2",
-  "home": "Birmingham U21",
-  "away": "Man City U23s",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a l exterieur (21/22/57 %) - score prevu 1 - 4",
+  "id": "2567741",
+  "league": "Algerie D1",
+  "home": "Hoppers",
+  "away": "Potters Tigers",
+  "ts": "2026-12-14T18:00",
+  "tip": "Victoire a l exterieur (19/24/57 %) - score prevu 1 - 2",
   "prob": 57
  },
  {
-  "id": "2516469",
-  "league": "Pologne D2",
-  "home": "Bournemouth U23",
-  "away": "Sunderland U23s",
-  "ts": "2026-12-14T14:00",
-  "tip": "Victoire a domicile (37/35/27 %) - score prevu 2 - 0",
-  "prob": 37
+  "id": "2532466",
+  "league": "Israel D3",
+  "home": "M. Kiryat Ata-Bialik",
+  "away": "Maccabi Umm Al Fahm",
+  "ts": "2026-12-14T19:00",
+  "tip": "Victoire a domicile (51/30/18 %) - score prevu 2 - 0",
+  "prob": 51
  },
  {
-  "id": "2509482",
-  "league": "Espagne D2",
-  "home": "Eldense",
-  "away": "FC Andorra",
-  "ts": "2026-12-14T14:30",
-  "tip": "Victoire a domicile (53/22/26 %) - score prevu 3 - 1",
-  "prob": 53
+  "id": "2567727",
+  "league": "Soudan D1",
+  "home": "Merikh Kosti",
+  "away": "Merreikh Abyad",
+  "ts": "2026-12-14T19:00",
+  "tip": "Match nul (32/35/33 %) - score prevu 0 - 0",
+  "prob": 35
  },
  {
-  "id": "2522959",
-  "league": "Italie D3",
-  "home": "Barletta Calcio",
-  "away": "Sorrento Calcio",
-  "ts": "2026-12-14T14:30",
-  "tip": "Victoire a domicile (41/39/20 %) - score prevu 1 - 0",
-  "prob": 41
+  "id": "2567728",
+  "league": "Soudan D1",
+  "home": "Al Zamala SC",
+  "away": "Al Hilal Al Manaqil",
+  "ts": "2026-12-14T19:00",
+  "tip": "Victoire a l exterieur (31/34/36 %) - score prevu 0 - 1",
+  "prob": 36
  },
  {
-  "id": "2496633",
-  "league": "Italie D1",
-  "home": "Juventus",
-  "away": "Monza",
-  "ts": "2026-12-14T14:45",
-  "tip": "Victoire a domicile (63/17/20 %) - score prevu 4 - 0",
-  "prob": 63
+  "id": "2567729",
+  "league": "Soudan D1",
+  "home": "Ahli Marawi",
+  "away": "Al Hilal Karima",
+  "ts": "2026-12-14T19:00",
+  "tip": "Match nul (39/44/17 %) - score prevu 1 - 1",
+  "prob": 44
  },
  {
-  "id": "2497630",
-  "league": "France D2",
-  "home": "FC Sochaux",
-  "away": "Montpellier",
-  "ts": "2026-12-14T14:45",
-  "tip": "Victoire a l exterieur (24/20/56 %) - score prevu 0 - 3",
+  "id": "2567730",
+  "league": "Soudan D1",
+  "home": "Al Saham Ad Damer",
+  "away": "Alfalah Atbra",
+  "ts": "2026-12-14T19:00",
+  "tip": "Match nul (31/38/32 %) - score prevu 1 - 1",
+  "prob": 38
+ },
+ {
+  "id": "2562442",
+  "league": "Aruba D1",
+  "home": "RCA",
+  "away": "Bubali",
+  "ts": "2026-12-14T19:30",
+  "tip": "Victoire a domicile (52/30/18 %) - score prevu 3 - 1",
+  "prob": 52
+ },
+ {
+  "id": "2567423",
+  "league": "Mexique D1 (feminin)",
+  "home": "América W",
+  "away": "Pumas UNAM W",
+  "ts": "2026-12-14T20:00",
+  "tip": "Victoire a domicile (50/31/20 %) - score prevu 3 - 1",
+  "prob": 50
+ },
+ {
+  "id": "2567766",
+  "league": "Thailande D1",
+  "home": "Udon Banchan",
+  "away": "Phitsanulok FC",
+  "ts": "2026-12-15T03:00",
+  "tip": "Victoire a l exterieur (30/34/36 %) - score prevu 0 - 1",
+  "prob": 36
+ },
+ {
+  "id": "2559747",
+  "league": "Australie D1",
+  "home": "Adelaide United",
+  "away": "Brisbane Roar",
+  "ts": "2026-12-15T03:30",
+  "tip": "Victoire a l exterieur (15/29/56 %) - score prevu 0 - 1",
   "prob": 56
  },
  {
-  "id": "2502542",
-  "league": "Israël",
-  "home": "Aveley FC",
-  "away": "Enfield Town",
-  "ts": "2026-12-14T14:45",
-  "tip": "Victoire a l exterieur (32/29/39 %) - score prevu 2 - 3",
+  "id": "2567197",
+  "league": "Bangladesh D1",
+  "home": "PWD Sports Club",
+  "away": "Arambagh KS",
+  "ts": "2026-12-15T03:30",
+  "tip": "Victoire a l exterieur (27/36/37 %) - score prevu 0 - 1",
+  "prob": 37
+ },
+ {
+  "id": "2567198",
+  "league": "Bangladesh D1",
+  "home": "MSC Limited Dhaka",
+  "away": "City Club",
+  "ts": "2026-12-15T03:30",
+  "tip": "Match nul (42/43/15 %) - score prevu 3 - 3",
+  "prob": 43
+ },
+ {
+  "id": "2567199",
+  "league": "Bangladesh D1",
+  "home": "Dhaka Wanderers",
+  "away": "Bangladesh Police",
+  "ts": "2026-12-15T03:30",
+  "tip": "Victoire a l exterieur (12/10/78 %) - score prevu 0 - 3",
+  "prob": 78
+ },
+ {
+  "id": "2567767",
+  "league": "Thailande D1",
+  "home": "Phetchaburi",
+  "away": "Khon Kaen United",
+  "ts": "2026-12-15T05:00",
+  "tip": "Victoire a l exterieur (33/26/41 %) - score prevu 0 - 1",
+  "prob": 41
+ },
+ {
+  "id": "2562989",
+  "league": "Inde D1",
+  "home": "Chanmari",
+  "away": "Gokulam FC",
+  "ts": "2026-12-15T05:30",
+  "tip": "Match nul (32/39/30 %) - score prevu 1 - 1",
   "prob": 39
  },
  {
-  "id": "2522247",
-  "league": "Italie D3",
-  "home": "Latina Calcio",
-  "away": "Livorno",
-  "ts": "2026-12-14T14:45",
-  "tip": "Victoire a domicile (48/36/15 %) - score prevu 2 - 1",
-  "prob": 48
+  "id": "2521049",
+  "league": "Italie D1",
+  "home": "Genoa U19",
+  "away": "Cagliari U19",
+  "ts": "2026-12-15T06:00",
+  "tip": "Victoire a domicile (42/34/24 %) - score prevu 2 - 1",
+  "prob": 42
+ },
+ {
+  "id": "2505005",
+  "league": "Portugal D1",
+  "home": "Farense U23",
+  "away": "Felgueiras U23",
+  "ts": "2026-12-15T06:00",
+  "tip": "Victoire a l exterieur (27/33/40 %) - score prevu 0 - 1",
+  "prob": 40
+ },
+ {
+  "id": "2567768",
+  "league": "Thailande D1",
+  "home": "Sisaket United",
+  "away": "Samui United",
+  "ts": "2026-12-15T06:00",
+  "tip": "Victoire a domicile (40/38/22 %) - score prevu 1 - 0",
+  "prob": 40
+ },
+ {
+  "id": "2567789",
+  "league": "Irlande D2",
+  "home": "Fard Alborz",
+  "away": "Mes Soongoun",
+  "ts": "2026-12-15T06:30",
+  "tip": "Match nul (33/40/27 %) - score prevu 1 - 1",
+  "prob": 40
+ },
+ {
+  "id": "2567790",
+  "league": "Irlande D2",
+  "home": "Mes Rafsanjan",
+  "away": "Saipa Karaj",
+  "ts": "2026-12-15T06:30",
+  "tip": "Match nul (32/56/12 %) - score prevu 1 - 1",
+  "prob": 56
+ },
+ {
+  "id": "2567769",
+  "league": "Thailande D1",
+  "home": "Ayutthaya United",
+  "away": "Bangkapi",
+  "ts": "2026-12-15T06:30",
+  "tip": "Victoire a domicile (55/25/20 %) - score prevu 3 - 0",
+  "prob": 55
+ },
+ {
+  "id": "2567791",
+  "league": "Irlande D2",
+  "home": "Foolad Novin",
+  "away": "Mes Kerman",
+  "ts": "2026-12-15T07:00",
+  "tip": "Match nul (43/47/10 %) - score prevu 1 - 1",
+  "prob": 47
+ },
+ {
+  "id": "2532464",
+  "league": "Israel D3",
+  "home": "Hapoel Ironi Arraba",
+  "away": "Tzeirey Tamra",
+  "ts": "2026-12-15T07:00",
+  "tip": "Victoire a l exterieur (36/27/37 %) - score prevu 2 - 3",
+  "prob": 37
+ },
+ {
+  "id": "2532465",
+  "league": "Israel D3",
+  "home": "Maccabi Nujeidat Ahmed",
+  "away": "Ironi Baka El Garbiya",
+  "ts": "2026-12-15T07:00",
+  "tip": "Victoire a domicile (37/32/30 %) - score prevu 3 - 2",
+  "prob": 37
+ },
+ {
+  "id": "2567808",
+  "league": "Kenya D1",
+  "home": "KCB Nairobi",
+  "away": "Kenya Police FC",
+  "ts": "2026-12-15T07:00",
+  "tip": "Match nul (31/47/22 %) - score prevu 0 - 0",
+  "prob": 47
+ },
+ {
+  "id": "2567770",
+  "league": "Thailande D1",
+  "home": "Prachuap",
+  "away": "Nakhonphanom United 2520",
+  "ts": "2026-12-15T07:00",
+  "tip": "Victoire a domicile (69/11/20 %) - score prevu 2 - 0",
+  "prob": 69
+ },
+ {
+  "id": "2567771",
+  "league": "Thailande D1",
+  "home": "Chiangrai United",
+  "away": "FC Mahasarakham",
+  "ts": "2026-12-15T07:00",
+  "tip": "Match nul (38/42/20 %) - score prevu 1 - 1",
+  "prob": 42
+ },
+ {
+  "id": "2532770",
+  "league": "Israel D3",
+  "home": "Shimshon Tel Aviv",
+  "away": "Hapoel Azor",
+  "ts": "2026-12-15T07:15",
+  "tip": "Victoire a domicile (45/22/32 %) - score prevu 1 - 0",
+  "prob": 45
+ },
+ {
+  "id": "2558453",
+  "league": "Liban D1",
+  "home": "Reyady Abaseya",
+  "away": "Tadamon Sour",
+  "ts": "2026-12-15T07:15",
+  "tip": "Victoire a l exterieur (22/32/46 %) - score prevu 0 - 1",
+  "prob": 46
+ },
+ {
+  "id": "2558456",
+  "league": "Liban D1",
+  "home": "Shabab Al Sahel",
+  "away": "Al Ikhaa Al Ahli",
+  "ts": "2026-12-15T07:15",
+  "tip": "Victoire a domicile (45/34/22 %) - score prevu 1 - 0",
+  "prob": 45
+ },
+ {
+  "id": "2513368",
+  "league": "Arabie saoudite D2",
+  "home": "Al Bukiryah",
+  "away": "Jeddah Club",
+  "ts": "2026-12-15T07:20",
+  "tip": "Match nul (28/46/27 %) - score prevu 1 - 1",
+  "prob": 46
+ },
+ {
+  "id": "2513369",
+  "league": "Arabie saoudite D2",
+  "home": "Damak",
+  "away": "Al Raed Club",
+  "ts": "2026-12-15T07:30",
+  "tip": "Match nul (34/39/26 %) - score prevu 2 - 2",
+  "prob": 39
+ },
+ {
+  "id": "2567792",
+  "league": "Irlande D2",
+  "home": "Pars Jonoubi Jam",
+  "away": "Niroye Zamini",
+  "ts": "2026-12-15T07:30",
+  "tip": "Victoire a domicile (65/17/18 %) - score prevu 1 - 0",
+  "prob": 65
+ },
+ {
+  "id": "2563608",
+  "league": "Inde D1",
+  "home": "Nagaland United",
+  "away": "Sreenidi Deccan",
+  "ts": "2026-12-15T08:00",
+  "tip": "Match nul (32/35/33 %) - score prevu 1 - 1",
+  "prob": 35
+ },
+ {
+  "id": "2521046",
+  "league": "Italie D1",
+  "home": "Monza U19",
+  "away": "Empoli U19",
+  "ts": "2026-12-15T08:00",
+  "tip": "Victoire a l exterieur (21/35/44 %) - score prevu 0 - 1",
+  "prob": 44
+ },
+ {
+  "id": "2567720",
+  "league": "Tunisie D2",
+  "home": "CO Médenine",
+  "away": "Stade Gabésien",
+  "ts": "2026-12-15T08:00",
+  "tip": "Match nul (23/40/37 %) - score prevu 0 - 0",
+  "prob": 40
+ },
+ {
+  "id": "2567721",
+  "league": "Tunisie D2",
+  "home": "EGS Gafsa",
+  "away": "Kalâa Sport",
+  "ts": "2026-12-15T08:00",
+  "tip": "Victoire a domicile (45/34/20 %) - score prevu 2 - 0",
+  "prob": 45
+ },
+ {
+  "id": "2567722",
+  "league": "Tunisie D2",
+  "home": "AS Kasserine",
+  "away": "US Ksour Essef",
+  "ts": "2026-12-15T08:00",
+  "tip": "Match nul (33/49/18 %) - score prevu 1 - 1",
+  "prob": 49
+ },
+ {
+  "id": "2567723",
+  "league": "Tunisie D2",
+  "home": "JS Kairouanaise",
+  "away": "Redeyef",
+  "ts": "2026-12-15T08:00",
+  "tip": "Victoire a domicile (45/33/22 %) - score prevu 1 - 0",
+  "prob": 45
+ },
+ {
+  "id": "2567724",
+  "league": "Tunisie D2",
+  "home": "Sporting Club de Moknine",
+  "away": "CS Korba",
+  "ts": "2026-12-15T08:00",
+  "tip": "Victoire a l exterieur (21/33/47 %) - score prevu 0 - 2",
+  "prob": 47
+ },
+ {
+  "id": "2567725",
+  "league": "Tunisie D2",
+  "home": "Olympique du Kef",
+  "away": "Jendouba Sport",
+  "ts": "2026-12-15T08:00",
+  "tip": "Match nul (24/57/19 %) - score prevu 1 - 1",
+  "prob": 57
+ },
+ {
+  "id": "2567726",
+  "league": "Tunisie D2",
+  "home": "AS Ariana",
+  "away": "Bouchamma",
+  "ts": "2026-12-15T08:00",
+  "tip": "Victoire a domicile (52/28/20 %) - score prevu 3 - 1",
+  "prob": 52
+ },
+ {
+  "id": "2529745",
+  "league": "Ouganda D1",
+  "home": "UPDF FC",
+  "away": "Kigezi Home Boyz",
+  "ts": "2026-12-15T08:00",
+  "tip": "Victoire a domicile (37/34/29 %) - score prevu 1 - 0",
+  "prob": 37
  }
 ]
