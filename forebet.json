@@ -1,128 +1,398 @@
 [
  {
-  "id": "fanjaclub|nasrsalalah|20261216t0740",
-  "league": "OmC",
-  "home": "Fanja Club",
-  "away": "Nasr Salalah",
-  "ts": "2026-12-16T07:40",
-  "tip": "Victoire a l exterieur - score prevu 0 - 1",
-  "prob": ""
+  "id": "atromitosfc|aek|20261216t1200",
+  "league": "Grèce - D1",
+  "home": "Atromitos FC",
+  "away": "AEK",
+  "ts": "2026-12-16T12:00",
+  "tip": "Victoire a l exterieur (16/20/64 %) - score prevu 0 - 2",
+  "prob": "16/20/64"
  },
  {
-  "id": "nairobiunited|afcleopards|20261216t0800",
-  "league": "Kenya D1",
-  "home": "Nairobi United",
-  "away": "AFC Leopards",
-  "ts": "2026-12-16T08:00",
-  "tip": "Match nul (18/47/35 %) - score prevu 1 a 1",
-  "prob": "18/47/35"
+  "id": "krasavaodintsovo|asillysi|20261216t1200",
+  "league": "Chypre - Coupe",
+  "home": "Krasava Odintsovo",
+  "away": "ASIL Lysi",
+  "ts": "2026-12-16T12:00",
+  "tip": "Victoire a l exterieur (35/18/47 %) - score prevu 1 - 2",
+  "prob": "35/18/47"
  },
  {
-  "id": "makeniallstars|zanacofc|20261216t0800",
-  "league": "Zambie D1",
-  "home": "Makeni All Stars",
-  "away": "Zanaco FC",
-  "ts": "2026-12-16T08:00",
-  "tip": "Victoire a l exterieur - score prevu 0 - 3",
-  "prob": ""
+  "id": "nouakchottacademie|nouakchottkings|20261216t1200",
+  "league": "Mauritanie - D1",
+  "home": "Nouakchott Academie",
+  "away": "Nouakchott King's",
+  "ts": "2026-12-16T12:00",
+  "tip": "Victoire a l exterieur (35/25/40 %) - score prevu 1 - 2",
+  "prob": "35/25/40"
  },
  {
-  "id": "cesenau19|interu19|20261216t0800",
-  "league": "ItP",
-  "home": "Cesena U19",
-  "away": "Inter U19",
-  "ts": "2026-12-16T08:00",
-  "tip": "Victoire a l exterieur - score prevu 1 - 3",
-  "prob": ""
+  "id": "viperssc|villasc|20261216t1200",
+  "league": "Ouganda - D1",
+  "home": "Vipers SC",
+  "away": "Villa SC",
+  "ts": "2026-12-16T12:00",
+  "tip": "Victoire a l exterieur (29/33/38 %) - score prevu 0 - 1",
+  "prob": "29/33/38"
  },
  {
-  "id": "thebees|orbitcollegefc|20261216t0830",
-  "league": "Afrique du Sud D2",
-  "home": "The Bees",
-  "away": "ORBIT College FC",
-  "ts": "2026-12-16T08:30",
-  "tip": "Victoire a domicile - score prevu 1 - 0",
-  "prob": ""
+  "id": "milanu19|parmau19|20261216t1200",
+  "league": "Italie - Primavera",
+  "home": "Milan U19",
+  "away": "Parma U19",
+  "ts": "2026-12-16T12:00",
+  "tip": "Victoire a domicile (40/29/31 %) - score prevu 2 - 1",
+  "prob": "40/29/31"
  },
  {
-  "id": "midlandswanderers|highbury|20261216t0830",
-  "league": "Afrique du Sud D2",
-  "home": "Midlands Wanderers",
-  "away": "Highbury",
-  "ts": "2026-12-16T08:30",
-  "tip": "Victoire a l exterieur - score prevu 0 - 2",
-  "prob": ""
+  "id": "fiorentinau19|bolognau19|20261216t1200",
+  "league": "Italie - Primavera",
+  "home": "Fiorentina U19",
+  "away": "Bologna U19",
+  "ts": "2026-12-16T12:00",
+  "tip": "Victoire a domicile (50/24/26 %) - score prevu 3 - 1",
+  "prob": "50/24/26"
  },
  {
-  "id": "odisha|sportingdelhi|20261216t0900",
-  "league": "Isl",
-  "home": "Odisha",
-  "away": "Sporting Delhi",
-  "ts": "2026-12-16T09:00",
-  "tip": "Match nul (19/55/26 %) - score prevu 2 a 2",
-  "prob": "19/55/26"
+  "id": "gvvv|feyenoord|20261216t1245",
+  "league": "Pays-Bas - Coupe",
+  "home": "GVVV",
+  "away": "Feyenoord",
+  "ts": "2026-12-16T12:45",
+  "tip": "Victoire a domicile (41/20/39 %) - score prevu 2 - 1",
+  "prob": "41/20/39"
  },
  {
-  "id": "alfatehksa|alkholoodclub|20261216t0930",
-  "league": "Arabie Saoudite D1",
-  "home": "Al Fateh (KSA)",
-  "away": "Al Kholood Club",
-  "ts": "2026-12-16T09:30",
-  "tip": "Victoire a l exterieur - score prevu 1 - 3",
-  "prob": ""
+  "id": "almasry|ghazlalmahalla|20261216t1300",
+  "league": "Égypte - D1",
+  "home": "Al Masry",
+  "away": "Ghazl Al Mahalla",
+  "ts": "2026-12-16T13:00",
+  "tip": "Victoire a domicile (43/30/28 %) - score prevu 1 - 0",
+  "prob": "43/30/28"
  },
  {
-  "id": "aladalah|hajerclub|20261216t0930",
-  "league": "Arabie Saoudite D2",
-  "home": "Al Adalah",
-  "away": "Hajer Club",
-  "ts": "2026-12-16T09:30",
-  "tip": "Match nul (26/50/24 %) - score prevu 1 a 1",
-  "prob": "26/50/24"
+  "id": "enppicairo|talaeaaljaish|20261216t1300",
+  "league": "Égypte - D1",
+  "home": "ENPPI Cairo",
+  "away": "Tala'ea Al Jaish",
+  "ts": "2026-12-16T13:00",
+  "tip": "Match nul (30/49/21 %) - score prevu 1 - 1",
+  "prob": "30/49/21"
  },
  {
-  "id": "sebailfk|bakusporting|20261216t0930",
-  "league": "Az D2",
-  "home": "Sebail FK",
-  "away": "Baku Sporting",
-  "ts": "2026-12-16T09:30",
-  "tip": "Victoire a domicile - score prevu 2 - 0",
-  "prob": ""
+  "id": "girona|deportivoalaves|20261216t1300",
+  "league": "Espagne - Coupe",
+  "home": "Girona",
+  "away": "Deportivo Alavés",
+  "ts": "2026-12-16T13:00",
+  "tip": "Victoire a l exterieur (30/34/36 %) - score prevu 1 - 2",
+  "prob": "30/34/36"
  },
  {
-  "id": "shababriyadh|neomsc|20261216t0945",
-  "league": "Arabie Saoudite D1",
-  "home": "Shabab Riyadh",
-  "away": "Neom SC",
-  "ts": "2026-12-16T09:45",
-  "tip": "Victoire a domicile - score prevu 3 - 1",
-  "prob": ""
+  "id": "reddis|realsociedad|20261216t1300",
+  "league": "Espagne - Coupe",
+  "home": "Reddis",
+  "away": "Real Sociedad",
+  "ts": "2026-12-16T13:00",
+  "tip": "Victoire a l exterieur (19/20/61 %) - score prevu 0 - 1",
+  "prob": "19/20/61"
  },
  {
-  "id": "cotonsport|pwdbamenda|20261216t1000",
-  "league": "Cameroun D1",
-  "home": "Coton Sport",
-  "away": "PWD Bamenda",
-  "ts": "2026-12-16T10:00",
-  "tip": "Victoire a domicile - score prevu 2 - 0",
-  "prob": ""
+  "id": "cdcastellon|albacetebalompie|20261216t1300",
+  "league": "Espagne - Coupe",
+  "home": "CD Castellon",
+  "away": "Albacete Balompie",
+  "ts": "2026-12-16T13:00",
+  "tip": "Victoire a domicile (48/25/27 %) - score prevu 2 - 0",
+  "prob": "48/25/27"
+ },
+ {
+  "id": "maritimo|lusitaniafc|20261216t1300",
+  "league": "Portugal - Coupe",
+  "home": "Marítimo",
+  "away": "Lusitânia FC",
+  "ts": "2026-12-16T13:00",
+  "tip": "Victoire a l exterieur (23/14/63 %) - score prevu 0 - 1",
+  "prob": "23/14/63"
+ },
+ {
+  "id": "fortunadusseldorfii|sfbaumberg|20261216t1330",
+  "league": "Allemagne - D5",
+  "home": "Fortuna Dusseldorf II",
+  "away": "SF Baumberg",
+  "ts": "2026-12-16T13:30",
+  "tip": "Victoire a domicile (39/34/27 %) - score prevu 1 - 0",
+  "prob": "39/34/27"
+ },
+ {
+  "id": "jagiellonia|pogonszczecin|20261216t1400",
+  "league": "Pologne - D1",
+  "home": "Jagiellonia",
+  "away": "Pogon Szczecin",
+  "ts": "2026-12-16T14:00",
+  "tip": "Victoire a domicile (43/33/24 %) - score prevu 2 - 1",
+  "prob": "43/33/24"
+ },
+ {
+  "id": "beerschotwilrijk|clubbruggeii|20261216t1400",
+  "league": "Belgique - D2",
+  "home": "Beerschot Wilrijk",
+  "away": "Club Brugge II",
+  "ts": "2026-12-16T14:00",
+  "tip": "Victoire a domicile (71/14/15 %) - score prevu 3 - 0",
+  "prob": "71/14/15"
+ },
+ {
+  "id": "hsvhoek|azalkmaar|20261216t1400",
+  "league": "Pays-Bas - Coupe",
+  "home": "HSV Hoek",
+  "away": "AZ Alkmaar",
+  "ts": "2026-12-16T14:00",
+  "tip": "Victoire a l exterieur (23/20/57 %) - score prevu 0 - 3",
+  "prob": "23/20/57"
+ },
+ {
+  "id": "atleticogranadillaw|alavesw|20261216t1400",
+  "league": "Espagne - Féminin",
+  "home": "Atletico Granadilla W",
+  "away": "Alaves W",
+  "ts": "2026-12-16T14:00",
+  "tip": "Match nul (41/45/14 %) - score prevu 1 - 1",
+  "prob": "41/45/14"
+ },
+ {
+  "id": "charleroimarchienne|unionrochefortoise|20261216t1400",
+  "league": "Belgique - D3",
+  "home": "Charleroi Marchienne",
+  "away": "Union Rochefortoise",
+  "ts": "2026-12-16T14:00",
+  "tip": "Victoire a l exterieur (30/21/49 %) - score prevu 2 - 3",
+  "prob": "30/21/49"
  },
  {
   "id": "crystalpalace|sunderland|20261216t1430",
-  "league": "EFL",
+  "league": "Angleterre - EFL Trophy",
   "home": "Crystal Palace",
   "away": "Sunderland",
   "ts": "2026-12-16T14:30",
-  "tip": "Match nul - score prevu ",
+  "tip": "Match nul (37/38/25 %) - score prevu 0 - 0",
+  "prob": "37/38/25"
+ },
+ {
+  "id": "crystalpalace|sunderland|20261216t1430",
+  "league": "Angleterre - EFL Trophy",
+  "home": "Crystal Palace",
+  "away": "Sunderland",
+  "ts": "2026-12-16T14:30",
+  "tip": "Match nul - score prevu ?",
   "prob": ""
  },
  {
+  "id": "larne|limavadyunited|20261216t1445",
+  "league": "Irlande du Nord",
+  "home": "Larne",
+  "away": "Limavady United",
+  "ts": "2026-12-16T14:45",
+  "tip": "Victoire a l exterieur (42/14/44 %) - score prevu 1 - 3",
+  "prob": "42/14/44"
+ },
+ {
+  "id": "colerainefc|carrickrangers|20261216t1445",
+  "league": "Irlande du Nord",
+  "home": "Coleraine FC",
+  "away": "Carrick Rangers",
+  "ts": "2026-12-16T14:45",
+  "tip": "Victoire a domicile (53/26/21 %) - score prevu 3 - 1",
+  "prob": "53/26/21"
+ },
+ {
+  "id": "chemal|tevraghzeine|20261216t1450",
+  "league": "Mauritanie - D1",
+  "home": "Chemal",
+  "away": "Tevragh-Zeïne",
+  "ts": "2026-12-16T14:50",
+  "tip": "Match nul (26/52/22 %) - score prevu 1 - 1",
+  "prob": "26/52/22"
+ },
+ {
+  "id": "liverpool|bournemouth|20261216t1500",
+  "league": "Angleterre - EFL Trophy",
+  "home": "Liverpool",
+  "away": "Bournemouth",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a domicile (45/32/23 %) - score prevu 2 - 0",
+  "prob": "45/32/23"
+ },
+ {
+  "id": "rayomajadahonda|osasuna|20261216t1500",
+  "league": "Espagne - Coupe",
+  "home": "Rayo Majadahonda",
+  "away": "Osasuna",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (14/30/56 %) - score prevu 0 - 1",
+  "prob": "14/30/56"
+ },
+ {
+  "id": "mirandes|deportivolacoruna|20261216t1500",
+  "league": "Espagne - Coupe",
+  "home": "Mirandés",
+  "away": "Deportivo La Coruña",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (17/26/57 %) - score prevu 0 - 3",
+  "prob": "17/26/57"
+ },
+ {
+  "id": "uesantandreu|valencia|20261216t1500",
+  "league": "Espagne - Coupe",
+  "home": "UE Sant Andreu",
+  "away": "Valencia",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (21/27/52 %) - score prevu 0 - 1",
+  "prob": "21/27/52"
+ },
+ {
+  "id": "arosasc|atleticomadrid|20261216t1500",
+  "league": "Espagne - Coupe",
+  "home": "Arosa SC",
+  "away": "Atlético Madrid",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (25/14/61 %) - score prevu 0 - 1",
+  "prob": "25/14/61"
+ },
+ {
+  "id": "napoli|fiorentina|20261216t1500",
+  "league": "Italie - Coupe",
+  "home": "Napoli",
+  "away": "Fiorentina",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a domicile (41/39/20 %) - score prevu 2 - 1",
+  "prob": "41/39/20"
+ },
+ {
+  "id": "psveindhoven|vitesse|20261216t1500",
+  "league": "Pays-Bas - Coupe",
+  "home": "PSV Eindhoven",
+  "away": "Vitesse",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a domicile (68/15/17 %) - score prevu 3 - 0",
+  "prob": "68/15/17"
+ },
+ {
+  "id": "chapelton|mountpleasant|20261216t1500",
+  "league": "Jamaïque",
+  "home": "Chapelton",
+  "away": "Mount Pleasant",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (15/33/52 %) - score prevu 0 - 2",
+  "prob": "15/33/52"
+ },
+ {
+  "id": "centralfctampt|carnbeemtpleasant|20261216t1500",
+  "league": "Trinité-et-Tobago - D1",
+  "home": "Central FC (T&amp;T)",
+  "away": "Carnbee/Mt. Pleasant",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a domicile (43/29/28 %) - score prevu 1 - 0",
+  "prob": "43/29/28"
+ },
+ {
+  "id": "servettechenoisw|parisw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "Servette Chênois W",
+  "away": "Paris W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a domicile (35/31/34 %) - score prevu 4 - 1",
+  "prob": "35/31/34"
+ },
+ {
+  "id": "psgw|juventusw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "PSG W",
+  "away": "Juventus W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (25/35/40 %) - score prevu 1 - 2",
+  "prob": "25/35/40"
+ },
+ {
+  "id": "lyonw|hackenw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "Lyon W",
+  "away": "Hacken W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a domicile (52/33/15 %) - score prevu 5 - 1",
+  "prob": "52/33/15"
+ },
+ {
+  "id": "ohleuvenw|chelseaw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "OH Leuven W",
+  "away": "Chelsea W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (17/25/58 %) - score prevu 0 - 1",
+  "prob": "17/25/58"
+ },
+ {
+  "id": "mancityw|austriawienw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "Man City W",
+  "away": "Austria Wien W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a domicile (66/20/14 %) - score prevu 1 - 0",
+  "prob": "66/20/14"
+ },
+ {
+  "id": "kogew|slbenficaw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "Koge W",
+  "away": "SL Benfica W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a domicile (63/14/23 %) - score prevu 4 - 0",
+  "prob": "63/14/23"
+ },
+ {
+  "id": "intermilanow|arsenallfcw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "Inter Milano W",
+  "away": "Arsenal LFC W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (26/23/51 %) - score prevu 1 - 3",
+  "prob": "26/23/51"
+ },
+ {
+  "id": "bayernmunichw|barcelonaw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "Bayern Munich W",
+  "away": "Barcelona W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Match nul (26/39/35 %) - score prevu 2 - 2",
+  "prob": "26/39/35"
+ },
+ {
+  "id": "romaw|realmadridw|20261216t1500",
+  "league": "Ligue des champions féminine",
+  "home": "Roma W",
+  "away": "Real Madrid W",
+  "ts": "2026-12-16T15:00",
+  "tip": "Victoire a l exterieur (25/37/38 %) - score prevu 1 - 2",
+  "prob": "25/37/38"
+ },
+ {
+  "id": "sportingcp|atleticocp|20261216t1545",
+  "league": "Portugal - Coupe",
+  "home": "Sporting CP",
+  "away": "Atlético CP",
+  "ts": "2026-12-16T15:45",
+  "tip": "Match nul (31/44/25 %) - score prevu 2 - 2",
+  "prob": "31/44/25"
+ },
+ {
   "id": "cdmarathon|cdolimpia|20261216t2100",
-  "league": "Hn D1",
+  "league": "Honduras - D1",
   "home": "CD Marathón",
   "away": "CD Olimpia",
   "ts": "2026-12-16T21:00",
-  "tip": "Victoire a l exterieur - score prevu ",
+  "tip": "Victoire a l exterieur - score prevu ?",
   "prob": ""
  }
 ]
