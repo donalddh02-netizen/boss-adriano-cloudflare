@@ -1,380 +1,209 @@
 [
  {
-  "away": "Skenderbeu",
-  "home": "KF Laci",
-  "id": "KF Laci|Skenderbeu|20261223T0730",
+  "away": "FK Vora",
+  "home": "Vllaznia Shkodër",
+  "id": "Vllaznia Shkodër|FK Vora|20261223T1830",
   "league": "Albanie - D1",
-  "prob": "26/32/42",
-  "tip": "Victoire a l exterieur (26/32/42 %) - score prevu 0 - 1",
-  "ts": "2026-12-23T07:30"
+  "prob": "43/39/18",
+  "tip": "Victoire a domicile (43/39/18 %) - score prevu 2 - 0",
+  "ts": "2026-12-23T18:30"
  },
  {
-  "away": "AF Elbasani",
-  "home": "Partizani Tirana",
-  "id": "Partizani Tirana|AF Elbasani|20261223T0730",
-  "league": "Albanie - D1",
-  "prob": "29/37/35",
-  "tip": "Match nul (29/37/35 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T07:30"
- },
- {
-  "away": "FK Kukesi",
-  "home": "Korabi Peshkopi",
-  "id": "Korabi Peshkopi|FK Kukesi|20261223T0730",
-  "league": "Albanie - D2",
-  "prob": "33/35/32",
-  "tip": "Match nul (33/35/32 %) - score prevu 2 - 2",
-  "ts": "2026-12-23T07:30"
- },
- {
-  "away": "Al-Saqer",
-  "home": "Al Najma (KSA)",
-  "id": "Al Najma (KSA)|Al-Saqer|20261223T0720",
-  "league": "Arabie saoudite - D2",
-  "prob": "41/32/27",
-  "tip": "Victoire a domicile (41/32/27 %) - score prevu 2 - 0",
-  "ts": "2026-12-23T07:20"
- },
- {
-  "away": "Al Adalah",
-  "home": "Al Jabalain",
-  "id": "Al Jabalain|Al Adalah|20261223T0725",
-  "league": "Arabie saoudite - D2",
-  "prob": "46/31/23",
-  "tip": "Victoire a domicile (46/31/23 %) - score prevu 2 - 1",
-  "ts": "2026-12-23T07:25"
- },
- {
-  "away": "Damak",
-  "home": "Hajer Club",
-  "id": "Hajer Club|Damak|20261223T0935",
-  "league": "Arabie saoudite - D2",
-  "prob": "16/35/49",
-  "tip": "Victoire a l exterieur (16/35/49 %) - score prevu 0 - 2",
-  "ts": "2026-12-23T09:35"
- },
- {
-  "away": "Le Messager Ngozi",
-  "home": "Inter Star",
-  "id": "Inter Star|Le Messager Ngozi|20261223T0700",
-  "league": "Burundi - D1",
-  "prob": "28/41/31",
-  "tip": "Match nul (28/41/31 %) - score prevu 2 - 2",
-  "ts": "2026-12-23T07:00"
- },
- {
-  "away": "Canon Yaoundé",
-  "home": "Colombe FC",
-  "id": "Colombe FC|Canon Yaoundé|20261223T0930",
-  "league": "Cameroun - D1",
-  "prob": "41/29/30",
-  "tip": "Victoire a domicile (41/29/30 %) - score prevu 1 - 0",
-  "ts": "2026-12-23T09:30"
- },
- {
-  "away": "Gazelle",
-  "home": "Union Abong-Mbang",
-  "id": "Union Abong-Mbang|Gazelle|20261223T0930",
-  "league": "Cameroun - D1",
-  "prob": "31/33/36",
-  "tip": "Victoire a l exterieur (31/33/36 %) - score prevu 0 - 2",
-  "ts": "2026-12-23T09:30"
- },
- {
-  "away": "CF Mounana",
-  "home": "AS Pélican",
-  "id": "AS Pélican|CF Mounana|20261223T0800",
-  "league": "Gabon - D1",
-  "prob": "22/24/54",
-  "tip": "Victoire a l exterieur (22/24/54 %) - score prevu 1 - 2",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "US Oyem",
-  "home": "FC 105 Libreville",
-  "id": "FC 105 Libreville|US Oyem|20261223T0930",
-  "league": "Gabon - D1",
-  "prob": "24/43/33",
-  "tip": "Match nul (24/43/33 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T09:30"
- },
- {
-  "away": "Missile FC",
-  "home": "Oyem AC",
-  "id": "Oyem AC|Missile FC|20261223T0930",
-  "league": "Gabon - D1",
-  "prob": "36/41/24",
-  "tip": "Match nul (36/41/24 %) - score prevu 2 - 2",
-  "ts": "2026-12-23T09:30"
- },
- {
-  "away": "AS Mangasport",
-  "home": "US Bitam",
-  "id": "US Bitam|AS Mangasport|20261223T0930",
-  "league": "Gabon - D1",
-  "prob": "27/28/45",
-  "tip": "Victoire a l exterieur (27/28/45 %) - score prevu 1 - 2",
-  "ts": "2026-12-23T09:30"
- },
- {
-  "away": "AS Stade Mandji",
-  "home": "Vautour Club",
-  "id": "Vautour Club|AS Stade Mandji|20261223T0930",
-  "league": "Gabon - D1",
-  "prob": "23/52/25",
-  "tip": "Match nul (23/52/25 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T09:30"
- },
- {
-  "away": "Niki Volos",
-  "home": "Aris Salonica",
-  "id": "Aris Salonica|Niki Volos|20261223T0800",
+  "away": "AE Larisa",
+  "home": "PAOK",
+  "id": "PAOK|AE Larisa|20261223T1800",
   "league": "Grèce - Coupe",
-  "prob": "34/44/22",
-  "tip": "Match nul (34/44/22 %) - score prevu 0 - 0",
-  "ts": "2026-12-23T08:00"
+  "prob": "41/38/21",
+  "tip": "Victoire a domicile (41/38/21 %) - score prevu 1 - 0",
+  "ts": "2026-12-23T18:00"
  },
  {
-  "away": "Bhayangkara Utd",
-  "home": "Persib Bandung",
-  "id": "Persib Bandung|Bhayangkara Utd|20261223T0700",
-  "league": "Indonésie - D1",
-  "prob": "39/41/20",
-  "tip": "Match nul (39/41/20 %) - score prevu 2 - 2",
-  "ts": "2026-12-23T07:00"
+  "away": "AEK",
+  "home": "Olympiacos FC",
+  "id": "Olympiacos FC|AEK|20261223T1900",
+  "league": "Grèce - D1",
+  "prob": "32/33/35",
+  "tip": "Victoire a l exterieur (32/33/35 %) - score prevu 1 - 2",
+  "ts": "2026-12-23T19:00"
  },
  {
-  "away": "Esteghlal Khuzestan",
-  "home": "Mes Shahr-e Babak",
-  "id": "Mes Shahr-e Babak|Esteghlal Khuzestan|20261223T0630",
-  "league": "Iran - D1",
-  "prob": "22/60/18",
-  "tip": "Match nul (22/60/18 %) - score prevu 0 - 0",
-  "ts": "2026-12-23T06:30"
+  "away": "Racing Club Haitien",
+  "home": "Violette AC",
+  "id": "Violette AC|Racing Club Haitien|20261223T2200",
+  "league": "Haïti - D1",
+  "prob": "64/26/10",
+  "tip": "Victoire a domicile (64/26/10 %) - score prevu 2 - 0",
+  "ts": "2026-12-23T22:00"
  },
  {
-  "away": "Esteghlal Tehran",
-  "home": "Malavan FC",
-  "id": "Malavan FC|Esteghlal Tehran|20261223T0645",
-  "league": "Iran - D1",
-  "prob": "10/31/59",
-  "tip": "Victoire a l exterieur (10/31/59 %) - score prevu 0 - 3",
-  "ts": "2026-12-23T06:45"
- },
- {
-  "away": "Sepahan Esfahan",
-  "home": "Paykan FC",
-  "id": "Paykan FC|Sepahan Esfahan|20261223T0800",
-  "league": "Iran - D1",
-  "prob": "23/38/39",
-  "tip": "Victoire a l exterieur (23/38/39 %) - score prevu 1 - 2",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Mes Rafsanjan",
-  "home": "Naft Gachsaran",
-  "id": "Naft Gachsaran|Mes Rafsanjan|20261223T0630",
-  "league": "Iran - D2",
-  "prob": "30/47/22",
-  "tip": "Match nul (30/47/22 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T06:30"
- },
- {
-  "away": "Sorkhpooshan Pakdasht",
-  "home": "Naft M. Soleyman",
-  "id": "Naft M. Soleyman|Sorkhpooshan Pakdasht|20261223T0630",
-  "league": "Iran - D2",
-  "prob": "35/53/12",
-  "tip": "Match nul (35/53/12 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T06:30"
- },
- {
-  "away": "Be'sat Kermanshah",
-  "home": "Shahin Bandar Ameri",
-  "id": "Shahin Bandar Ameri|Be'sat Kermanshah|20261223T0700",
-  "league": "Iran - D2",
-  "prob": "32/41/26",
-  "tip": "Match nul (32/41/26 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T07:00"
- },
- {
-  "away": "Doqarah",
-  "home": "Al Salt",
-  "id": "Al Salt|Doqarah|20261223T0800",
-  "league": "Jordanie - D1",
-  "prob": "35/31/34",
-  "tip": "Victoire a domicile (35/31/34 %) - score prevu 2 - 0",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Al Ansar Club",
-  "home": "Reyady Abaseya",
-  "id": "Reyady Abaseya|Al Ansar Club|20261223T0715",
-  "league": "Liban - D1",
-  "prob": "18/31/51",
-  "tip": "Victoire a l exterieur (18/31/51 %) - score prevu 0 - 2",
-  "ts": "2026-12-23T07:15"
- },
- {
-  "away": "Selangor FA",
-  "home": "Darul Takzim",
-  "id": "Darul Takzim|Selangor FA|20261223T0715",
-  "league": "Malaisie - D1",
-  "prob": "41/29/30",
-  "tip": "Victoire a domicile (41/29/30 %) - score prevu 3 - 1",
-  "ts": "2026-12-23T07:15"
- },
- {
-  "away": "Kuching FA",
-  "home": "Terengganu",
-  "id": "Terengganu|Kuching FA|20261223T0800",
-  "league": "Malaisie - D1",
-  "prob": "31/34/35",
-  "tip": "Victoire a l exterieur (31/34/35 %) - score prevu 1 - 2",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Bukedea",
-  "home": "Kigezi Home Boyz",
-  "id": "Kigezi Home Boyz|Bukedea|20261223T0800",
-  "league": "Ouganda - D1",
-  "prob": "31/37/32",
-  "tip": "Match nul (31/37/32 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Kataka",
-  "home": "Lugazi Municipal",
-  "id": "Lugazi Municipal|Kataka|20261223T0800",
-  "league": "Ouganda - D1",
-  "prob": "35/37/28",
-  "tip": "Match nul (35/37/28 %) - score prevu 0 - 0",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "UPDF FC",
-  "home": "Ntugasaze",
-  "id": "Ntugasaze|UPDF FC|20261223T0800",
-  "league": "Ouganda - D1",
-  "prob": "31/32/36",
-  "tip": "Victoire a l exterieur (31/32/36 %) - score prevu 0 - 2",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "TP Mazembe",
-  "home": "New Soger",
-  "id": "New Soger|TP Mazembe|20261223T0800",
-  "league": "RD Congo - D1",
-  "prob": "4/40/56",
-  "tip": "Victoire a l exterieur (4/40/56 %) - score prevu 0 - 2",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Gicumbi",
-  "home": "Al Hilal Al Sudani",
-  "id": "Al Hilal Al Sudani|Gicumbi|20261223T0800",
-  "league": "Rwanda - D1",
-  "prob": "56/28/15",
-  "tip": "Victoire a domicile (56/28/15 %) - score prevu 3 - 0",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Bangkok Glass",
-  "home": "Sukhothai FC",
-  "id": "Sukhothai FC|Bangkok Glass|20261223T0630",
-  "league": "Thaïlande - D1",
-  "prob": "19/45/36",
-  "tip": "Match nul (19/45/36 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T06:30"
- },
- {
-  "away": "Buriram United",
-  "home": "Uthai Thani FC",
-  "id": "Uthai Thani FC|Buriram United|20261223T0700",
-  "league": "Thaïlande - D1",
-  "prob": "8/35/57",
-  "tip": "Victoire a l exterieur (8/35/57 %) - score prevu 1 - 2",
-  "ts": "2026-12-23T07:00"
- },
- {
-  "away": "Club Africain Tunis",
-  "home": "AS Marsa",
-  "id": "AS Marsa|Club Africain Tunis|20261223T0800",
-  "league": "Tunisie - D1",
-  "prob": "22/40/38",
-  "tip": "Match nul (22/40/38 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Samsunspor",
-  "home": "Sivasspor",
-  "id": "Sivasspor|Samsunspor|20261223T0700",
-  "league": "Turquie - Coupe",
-  "prob": "26/36/38",
-  "tip": "Victoire a l exterieur (26/36/38 %) - score prevu 1 - 2",
-  "ts": "2026-12-23T07:00"
- },
- {
-  "away": "Antalyaspor",
-  "home": "Erzurum BB",
-  "id": "Erzurum BB|Antalyaspor|20261223T0800",
-  "league": "Turquie - Coupe",
-  "prob": "31/33/36",
-  "tip": "Victoire a l exterieur (31/33/36 %) - score prevu 1 - 2",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Rizespor",
-  "home": "Fatih Karagümrük",
-  "id": "Fatih Karagümrük|Rizespor|20261223T0900",
-  "league": "Turquie - Coupe",
+  "away": "Cavalier FC",
+  "home": "Portmore United",
+  "id": "Portmore United|Cavalier FC|20261223T2100",
+  "league": "Jamaïque - D1",
   "prob": "34/40/26",
   "tip": "Match nul (34/40/26 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T09:00"
+  "ts": "2026-12-23T21:00"
  },
  {
-  "away": "Konkola Blades",
-  "home": "Nkana FC",
-  "id": "Nkana FC|Konkola Blades|20261223T0800",
-  "league": "Zambie - D1",
-  "prob": "41/40/19",
-  "tip": "Victoire a domicile (41/40/19 %) - score prevu 1 - 0",
-  "ts": "2026-12-23T08:00"
+  "away": "Treasure Beach",
+  "home": "Tivoli Gardens",
+  "id": "Tivoli Gardens|Treasure Beach|20261223T2100",
+  "league": "Jamaïque - D1",
+  "prob": "55/28/17",
+  "tip": "Victoire a domicile (55/28/17 %) - score prevu 3 - 1",
+  "ts": "2026-12-23T21:00"
  },
  {
-  "away": "Kabwe Warriors",
-  "home": "Red Arrows FC",
-  "id": "Red Arrows FC|Kabwe Warriors|20261223T0800",
-  "league": "Zambie - D1",
-  "prob": "43/34/24",
-  "tip": "Victoire a domicile (43/34/24 %) - score prevu 1 - 0",
-  "ts": "2026-12-23T08:00"
+  "away": "Humble Lions",
+  "home": "Waterhouse FC",
+  "id": "Waterhouse FC|Humble Lions|20261224T0000",
+  "league": "Jamaïque - D1",
+  "prob": "75/18/7",
+  "tip": "Victoire a domicile (75/18/7 %) - score prevu 2 - 0",
+  "ts": "2026-12-24T00:00"
  },
  {
-  "away": "Dubai United",
-  "home": "Hatta Club",
-  "id": "Hatta Club|Dubai United|20261223T0750",
-  "league": "Émirats arabes unis - D1",
-  "prob": "38/33/29",
-  "tip": "Victoire a domicile (38/33/29 %) - score prevu 2 - 1",
-  "ts": "2026-12-23T07:50"
+  "away": "Maghreb Tétouan",
+  "home": "Maghreb Fès",
+  "id": "Maghreb Fès|Maghreb Tétouan|20261223T1900",
+  "league": "Maroc - D1",
+  "prob": "49/40/12",
+  "tip": "Victoire a domicile (49/40/12 %) - score prevu 1 - 0",
+  "ts": "2026-12-23T19:00"
  },
  {
-  "away": "Baniyas",
-  "home": "Ittihad Kalba",
-  "id": "Ittihad Kalba|Baniyas|20261223T0750",
-  "league": "Émirats arabes unis - D1",
-  "prob": "29/34/37",
-  "tip": "Victoire a l exterieur (29/34/37 %) - score prevu 0 - 2",
-  "ts": "2026-12-23T07:50"
+  "away": "US Amal Tiznit",
+  "home": "FAR Rabat",
+  "id": "FAR Rabat|US Amal Tiznit|20261223T2100",
+  "league": "Maroc - D1",
+  "prob": "36/34/30",
+  "tip": "Victoire a domicile (36/34/30 %) - score prevu 1 - 0",
+  "ts": "2026-12-23T21:00"
  },
  {
-  "away": "Ethiopian Medhin",
-  "home": "Sidama Bunna",
-  "id": "Sidama Bunna|Ethiopian Medhin|20261223T0800",
-  "league": "Éthiopie - D1",
-  "prob": "35/41/24",
-  "tip": "Match nul (35/41/24 %) - score prevu 0 - 0",
-  "ts": "2026-12-23T08:00"
+  "away": "Lusitânia FC",
+  "home": "Portimonense SC",
+  "id": "Portimonense SC|Lusitânia FC|20261223T1900",
+  "league": "Portugal - D2",
+  "prob": "22/29/49",
+  "tip": "Victoire a l exterieur (22/29/49 %) - score prevu 2 - 3",
+  "ts": "2026-12-23T19:00"
+ },
+ {
+  "away": "SL Benfica B",
+  "home": "CD Tondela",
+  "id": "CD Tondela|SL Benfica B|20261223T2115",
+  "league": "Portugal - D2",
+  "prob": "27/39/34",
+  "tip": "Match nul (27/39/34 %) - score prevu 0 - 0",
+  "ts": "2026-12-23T21:15"
+ },
+ {
+  "away": "Mus Menderesspor",
+  "home": "Galatasaray",
+  "id": "Galatasaray|Mus Menderesspor|20261223T1830",
+  "league": "Turquie - Coupe",
+  "prob": "55/15/30",
+  "tip": "Victoire a domicile (55/15/30 %) - score prevu 3 - 0",
+  "ts": "2026-12-23T18:30"
+ },
+ {
+  "away": "Inverness CT",
+  "home": "Arbroath FC",
+  "id": "Arbroath FC|Inverness CT|20261223T2030",
+  "league": "Écosse - D2",
+  "prob": "33/30/37",
+  "tip": "Victoire a l exterieur (33/30/37 %) - score prevu 1 - 3",
+  "ts": "2026-12-23T20:30"
+ },
+ {
+  "away": "Greenock Morton",
+  "home": "Ayr United",
+  "id": "Ayr United|Greenock Morton|20261223T2045",
+  "league": "Écosse - D2",
+  "prob": "45/29/26",
+  "tip": "Victoire a domicile (45/29/26 %) - score prevu 2 - 1",
+  "ts": "2026-12-23T20:45"
+ },
+ {
+  "away": "East Fife",
+  "home": "Alloa Athletic",
+  "id": "Alloa Athletic|East Fife|20261223T2045",
+  "league": "Écosse - D3",
+  "prob": "39/31/29",
+  "tip": "Victoire a domicile (39/31/29 %) - score prevu 2 - 1",
+  "ts": "2026-12-23T20:45"
+ },
+ {
+  "away": "Montrose FC",
+  "home": "Ross County",
+  "id": "Ross County|Montrose FC|20261223T2045",
+  "league": "Écosse - D3",
+  "prob": "68/24/8",
+  "tip": "Victoire a domicile (68/24/8 %) - score prevu 3 - 0",
+  "ts": "2026-12-23T20:45"
+ },
+ {
+  "away": "Forfar Athletic",
+  "home": "Elgin City",
+  "id": "Elgin City|Forfar Athletic|20261223T2045",
+  "league": "Écosse - D4",
+  "prob": "53/28/20",
+  "tip": "Victoire a domicile (53/28/20 %) - score prevu 2 - 0",
+  "ts": "2026-12-23T20:45"
+ },
+ {
+  "away": "Annan Athletic",
+  "home": "Stranraer FC",
+  "id": "Stranraer FC|Annan Athletic|20261223T2045",
+  "league": "Écosse - D4",
+  "prob": "55/23/22",
+  "tip": "Victoire a domicile (55/23/22 %) - score prevu 2 - 1",
+  "ts": "2026-12-23T20:45"
+ },
+ {
+  "away": "Tranent Juniors",
+  "home": "Gala Fairydean",
+  "id": "Gala Fairydean|Tranent Juniors|20261223T2045",
+  "league": "Écosse - D5",
+  "prob": "11/15/74",
+  "tip": "Victoire a l exterieur (11/15/74 %) - score prevu 1 - 2",
+  "ts": "2026-12-23T20:45"
+ },
+ {
+  "away": "Formartine United",
+  "home": "Huntly FC",
+  "id": "Huntly FC|Formartine United|20261223T2100",
+  "league": "Écosse - D5",
+  "prob": "26/35/38",
+  "tip": "Victoire a l exterieur (26/35/38 %) - score prevu 0 - 2",
+  "ts": "2026-12-23T21:00"
+ },
+ {
+  "away": "Banks O' Dee",
+  "home": "Strathspey Thistle",
+  "id": "Strathspey Thistle|Banks O' Dee|20261223T2100",
+  "league": "Écosse - D5",
+  "prob": "28/26/46",
+  "tip": "Victoire a l exterieur (28/26/46 %) - score prevu 1 - 3",
+  "ts": "2026-12-23T21:00"
+ },
+ {
+  "away": "Pyramids",
+  "home": "Semouha Club",
+  "id": "Semouha Club|Pyramids|20261223T1900",
+  "league": "Égypte - D1",
+  "prob": "12/24/65",
+  "tip": "Victoire a l exterieur (12/24/65 %) - score prevu 0 - 2",
+  "ts": "2026-12-23T19:00"
+ },
+ {
+  "away": "Tala'ea Al Jaish",
+  "home": "Zamalek SC",
+  "id": "Zamalek SC|Tala'ea Al Jaish|20261223T1900",
+  "league": "Égypte - D1",
+  "prob": "50/36/13",
+  "tip": "Victoire a domicile (50/36/13 %) - score prevu 2 - 0",
+  "ts": "2026-12-23T19:00"
  }
 ]
