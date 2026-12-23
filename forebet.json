@@ -63,13 +63,22 @@
   "ts": "2026-12-23T07:00"
  },
  {
-  "away": "Persita Tangerang",
-  "home": "Madura United FC",
-  "id": "Madura United FC|Persita Tangerang|20261223T0330",
-  "league": "Indonésie - D1",
-  "prob": "27/35/38",
-  "tip": "Victoire a l exterieur (27/35/38 %) - score prevu 1 - 2",
-  "ts": "2026-12-23T03:30"
+  "away": "CF Mounana",
+  "home": "AS Pélican",
+  "id": "AS Pélican|CF Mounana|20261223T0800",
+  "league": "Gabon - D1",
+  "prob": "22/24/54",
+  "tip": "Victoire a l exterieur (22/24/54 %) - score prevu 1 - 2",
+  "ts": "2026-12-23T08:00"
+ },
+ {
+  "away": "Niki Volos",
+  "home": "Aris Salonica",
+  "id": "Aris Salonica|Niki Volos|20261223T0800",
+  "league": "Grèce - Coupe",
+  "prob": "34/44/22",
+  "tip": "Match nul (34/44/22 %) - score prevu 0 - 0",
+  "ts": "2026-12-23T08:00"
  },
  {
   "away": "Bhayangkara Utd",
@@ -261,48 +270,21 @@
   "ts": "2026-12-23T08:00"
  },
  {
+  "away": "Bukedea",
+  "home": "Kigezi Home Boyz",
+  "id": "Kigezi Home Boyz|Bukedea|20261223T0800",
+  "league": "Ouganda - D1",
+  "prob": "31/37/32",
+  "tip": "Match nul (31/37/32 %) - score prevu 1 - 1",
+  "ts": "2026-12-23T08:00"
+ },
+ {
   "away": "TP Mazembe",
   "home": "New Soger",
   "id": "New Soger|TP Mazembe|20261223T0800",
   "league": "RD Congo - D1",
   "prob": "4/40/56",
   "tip": "Victoire a l exterieur (4/40/56 %) - score prevu 0 - 2",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Taliya Hama",
-  "home": "Foutoua Club",
-  "id": "Foutoua Club|Taliya Hama|20261223T0800",
-  "league": "Syrie - D1",
-  "prob": "22/40/38",
-  "tip": "Match nul (22/40/38 %) - score prevu 1 - 1",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Jaish Damascus",
-  "home": "Hurriya Aleppo",
-  "id": "Hurriya Aleppo|Jaish Damascus|20261223T0800",
-  "league": "Syrie - D1",
-  "prob": "37/30/33",
-  "tip": "Victoire a domicile (37/30/33 %) - score prevu 2 - 1",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Ittihad Aleppo",
-  "home": "Shorta Damascus",
-  "id": "Shorta Damascus|Ittihad Aleppo|20261223T0800",
-  "league": "Syrie - D1",
-  "prob": "22/32/46",
-  "tip": "Victoire a l exterieur (22/32/46 %) - score prevu 0 - 2",
-  "ts": "2026-12-23T08:00"
- },
- {
-  "away": "Karamah",
-  "home": "Wathba Homs",
-  "id": "Wathba Homs|Karamah|20261223T0800",
-  "league": "Syrie - D1",
-  "prob": "19/41/40",
-  "tip": "Match nul (19/41/40 %) - score prevu 1 - 1",
   "ts": "2026-12-23T08:00"
  },
  {
@@ -358,6 +340,24 @@
   "prob": "26/36/38",
   "tip": "Victoire a l exterieur (26/36/38 %) - score prevu 1 - 2",
   "ts": "2026-12-23T07:00"
+ },
+ {
+  "away": "Konkola Blades",
+  "home": "Nkana FC",
+  "id": "Nkana FC|Konkola Blades|20261223T0800",
+  "league": "Zambie - D1",
+  "prob": "41/40/19",
+  "tip": "Victoire a domicile (41/40/19 %) - score prevu 1 - 0",
+  "ts": "2026-12-23T08:00"
+ },
+ {
+  "away": "Kabwe Warriors",
+  "home": "Red Arrows FC",
+  "id": "Red Arrows FC|Kabwe Warriors|20261223T0800",
+  "league": "Zambie - D1",
+  "prob": "43/34/24",
+  "tip": "Victoire a domicile (43/34/24 %) - score prevu 1 - 0",
+  "ts": "2026-12-23T08:00"
  },
  {
   "away": "Dubai United",
