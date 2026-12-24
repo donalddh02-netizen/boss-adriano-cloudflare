@@ -1,137 +1,83 @@
 [
  {
-  "id": "Hapoel Azor|Ironi Kiryat Gat|20261224T1800",
-  "league": "Israël - Coupe",
-  "home": "Hapoel Azor",
-  "away": "Ironi Kiryat Gat",
-  "ts": "2026-12-24T18:00",
-  "tip": "Match nul (28/42/30 %) - score prevu 3 - 3",
-  "prob": "28/42/30"
+  "id": "Dhaka Wanderers|Bangladesh Police|20261225T0930",
+  "league": "Bangladesh - D1",
+  "home": "Dhaka Wanderers",
+  "away": "Bangladesh Police",
+  "ts": "2026-12-25T09:30",
+  "tip": "Victoire a l exterieur (4/20/76 %) - score prevu 1 - 3",
+  "prob": "4/20/76"
  },
  {
-  "id": "Ironi Kiryat Malakhi|Ironi Tiberias|20261224T1800",
-  "league": "Israël - Coupe",
-  "home": "Ironi Kiryat Malakhi",
-  "away": "Ironi Tiberias",
-  "ts": "2026-12-24T18:00",
-  "tip": "Victoire a domicile (51/27/22 %) - score prevu 1 - 0",
-  "prob": "51/27/22"
+  "id": "MSC Limited Dhaka|Chattogram|20261225T0930",
+  "league": "Bangladesh - D1",
+  "home": "MSC Limited Dhaka",
+  "away": "Chattogram",
+  "ts": "2026-12-25T09:30",
+  "tip": "Victoire a domicile (49/25/26 %) - score prevu 1 - 0",
+  "prob": "49/25/26"
  },
  {
-  "id": "Maccabi Yavne|Maccabi Herzliya|20261224T1800",
-  "league": "Israël - Coupe",
-  "home": "Maccabi Yavne",
-  "away": "Maccabi Herzliya",
-  "ts": "2026-12-24T18:00",
+  "id": "PWD Sports Club|Bashundhara Kings|20261225T0930",
+  "league": "Bangladesh - D1",
+  "home": "PWD Sports Club",
+  "away": "Bashundhara Kings",
+  "ts": "2026-12-25T09:30",
+  "tip": "Victoire a l exterieur (5/27/68 %) - score prevu 0 - 3",
+  "prob": "5/27/68"
+ },
+ {
+  "id": "M. Kiryat Ata-Bialik|Beitar Nahariya|20261225T1030",
+  "league": "IsraÃ«l - D3",
+  "home": "M. Kiryat Ata-Bialik",
+  "away": "Beitar Nahariya",
+  "ts": "2026-12-25T10:30",
+  "tip": "Victoire a domicile (34/33/32 %) - score prevu 1 - 0",
+  "prob": "34/33/32"
+ },
+ {
+  "id": "Zaqatala FK|Shahdagh Qusar|20261225T1100",
+  "league": "AzerbaÃ¯djan - D2",
+  "home": "Zaqatala FK",
+  "away": "Shahdagh Qusar",
+  "ts": "2026-12-25T11:00",
+  "tip": "Victoire a l exterieur (19/20/62 %) - score prevu 0 - 2",
+  "prob": "19/20/62"
+ },
+ {
+  "id": "Hapoel Marmorek|MS Jerusalem|20261225T1100",
+  "league": "IsraÃ«l - D3",
+  "home": "Hapoel Marmorek",
+  "away": "MS Jerusalem",
+  "ts": "2026-12-25T11:00",
+  "tip": "Victoire a l exterieur (28/35/37 %) - score prevu 1 - 2",
+  "prob": "28/35/37"
+ },
+ {
+  "id": "Nordia Jerusalem|Sderot|20261225T1100",
+  "league": "IsraÃ«l - D3",
+  "home": "Nordia Jerusalem",
+  "away": "Sderot",
+  "ts": "2026-12-25T11:00",
+  "tip": "Victoire a l exterieur (28/30/42 %) - score prevu 0 - 2",
+  "prob": "28/30/42"
+ },
+ {
+  "id": "Hapoel Migdal HaEmek|FC Tira|20261225T1130",
+  "league": "IsraÃ«l - D3",
+  "home": "Hapoel Migdal HaEmek",
+  "away": "FC Tira",
+  "ts": "2026-12-25T11:30",
+  "tip": "Victoire a l exterieur (19/36/45 %) - score prevu 1 - 2",
+  "prob": "19/36/45"
+ },
+ {
+  "id": "Shimshon Tel Aviv|Hapoel Herzliya|20261225T1130",
+  "league": "IsraÃ«l - D3",
+  "home": "Shimshon Tel Aviv",
+  "away": "Hapoel Herzliya",
+  "ts": "2026-12-25T11:30",
   "tip": "Match nul (32/42/26 %) - score prevu 1 - 1",
   "prob": "32/42/26"
- },
- {
-  "id": "Dinamo Tirana|KF Tirana|20261224T1830",
-  "league": "Albanie - D1",
-  "home": "Dinamo Tirana",
-  "away": "KF Tirana",
-  "ts": "2026-12-24T18:30",
-  "tip": "Match nul (28/37/35 %) - score prevu 1 - 1",
-  "prob": "28/37/35"
- },
- {
-  "id": "Teuta Durres|Egnatia Rrogozhine|20261224T1830",
-  "league": "Albanie - D1",
-  "home": "Teuta Durres",
-  "away": "Egnatia Rrogozhine",
-  "ts": "2026-12-24T18:30",
-  "tip": "Match nul (33/41/25 %) - score prevu 1 - 1",
-  "prob": "33/41/25"
- },
- {
-  "id": "Dodoma Jiji|Young Africans|20261224T1830",
-  "league": "Tanzanie - D1",
-  "home": "Dodoma Jiji",
-  "away": "Young Africans",
-  "ts": "2026-12-24T18:30",
-  "tip": "Victoire a l exterieur (12/28/59 %) - score prevu 0 - 3",
-  "prob": "12/28/59"
- },
- {
-  "id": "Besiktas|Eskisehirspor|20261224T1830",
-  "league": "Turquie - Coupe",
-  "home": "Besiktas",
-  "away": "Eskisehirspor",
-  "ts": "2026-12-24T18:30",
-  "tip": "Victoire a domicile (60/13/27 %) - score prevu 3 - 0",
-  "prob": "60/13/27"
- },
- {
-  "id": "Kfar Saba 1928|FC Dimona|20261224T1900",
-  "league": "Israël - D3",
-  "home": "Kfar Saba 1928",
-  "away": "FC Dimona",
-  "ts": "2026-12-24T19:00",
-  "tip": "Victoire a l exterieur (29/30/41 %) - score prevu 0 - 1",
-  "prob": "29/30/41"
- },
- {
-  "id": "Raja Casablanca|Wydad Casablanca|20261224T1900",
-  "league": "Maroc - D1",
-  "home": "Raja Casablanca",
-  "away": "Wydad Casablanca",
-  "ts": "2026-12-24T19:00",
-  "tip": "Match nul (30/36/34 %) - score prevu 1 - 1",
-  "prob": "30/36/34"
- },
- {
-  "id": "Ceramica Cleopatra|Ahly Cairo|20261224T1900",
-  "league": "Égypte - D1",
-  "home": "Ceramica Cleopatra",
-  "away": "Ahly Cairo",
-  "ts": "2026-12-24T19:00",
-  "tip": "Victoire a l exterieur (20/34/47 %) - score prevu 0 - 2",
-  "prob": "20/34/47"
- },
- {
-  "id": "Petrojet Suez|Future FC|20261224T1900",
-  "league": "Égypte - D1",
-  "home": "Petrojet Suez",
-  "away": "Future FC",
-  "ts": "2026-12-24T19:00",
-  "tip": "Match nul (21/42/37 %) - score prevu 1 - 1",
-  "prob": "21/42/37"
- },
- {
-  "id": "Dunbeholden FC|Arnett Gardens|20261224T2100",
-  "league": "Jamaïque - D1",
-  "home": "Dunbeholden FC",
-  "away": "Arnett Gardens",
-  "ts": "2026-12-24T21:00",
-  "tip": "Victoire a l exterieur (26/28/45 %) - score prevu 0 - 2",
-  "prob": "26/28/45"
- },
- {
-  "id": "Molynes United|Chapelton|20261224T2100",
-  "league": "Jamaïque - D1",
-  "home": "Molynes United",
-  "away": "Chapelton",
-  "ts": "2026-12-24T21:00",
-  "tip": "Victoire a domicile (41/35/24 %) - score prevu 2 - 1",
-  "prob": "41/35/24"
- },
- {
-  "id": "Racing United|Mount Pleasant|20261224T2100",
-  "league": "Jamaïque - D1",
-  "home": "Racing United",
-  "away": "Mount Pleasant",
-  "ts": "2026-12-24T21:00",
-  "tip": "Victoire a l exterieur (20/29/50 %) - score prevu 1 - 2",
-  "prob": "20/29/50"
- },
- {
-  "id": "Tru-Juice|Montego Bay Utd|20261224T2100",
-  "league": "Jamaïque - D1",
-  "home": "Tru-Juice",
-  "away": "Montego Bay Utd",
-  "ts": "2026-12-24T21:00",
-  "tip": "Match nul (28/42/30 %) - score prevu 1 - 1",
-  "prob": "28/42/30"
  }
 ]
