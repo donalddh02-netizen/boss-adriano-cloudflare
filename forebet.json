@@ -1,59 +1,5 @@
 [
  {
-  "away": "Fanja Club",
-  "home": "Nasr Salalah",
-  "id": "Nasr Salalah|Fanja Club|20261225T1645",
-  "league": "Oman - Coupe",
-  "prob": "27/44/29",
-  "tip": "Match nul (27/44/29 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T16:45"
- },
- {
-  "away": "Al Sadaka",
-  "home": "Al Ahli Benghazi",
-  "id": "Al Ahli Benghazi|Al Sadaka|20261225T1700",
-  "league": "Libye - D1",
-  "prob": "74/18/7",
-  "tip": "Victoire a domicile (74/18/7 %) - score prevu 2 - 0",
-  "ts": "2026-12-25T17:00"
- },
- {
-  "away": "Al Hala",
-  "home": "Ittihad Al Reef",
-  "id": "Ittihad Al Reef|Al Hala|20261225T1700",
-  "league": "Bahreïn - D2",
-  "prob": "21/28/51",
-  "tip": "Victoire a l exterieur (21/28/51 %) - score prevu 0 - 3",
-  "ts": "2026-12-25T17:00"
- },
- {
-  "away": "Shabab Manama",
-  "home": "Bouri SC",
-  "id": "Bouri SC|Shabab Manama|20261225T1730",
-  "league": "Bahreïn - D2",
-  "prob": "11/19/71",
-  "tip": "Victoire a l exterieur (11/19/71 %) - score prevu 1 - 3",
-  "ts": "2026-12-25T17:30"
- },
- {
-  "away": "Police",
-  "home": "AS Douanes (MTN)",
-  "id": "AS Douanes (MTN)|Police|20261225T1800",
-  "league": "Mauritanie - D1",
-  "prob": "14/49/37",
-  "tip": "Match nul (14/49/37 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T18:00"
- },
- {
-  "away": "MC Alger",
-  "home": "USM Alger",
-  "id": "USM Alger|MC Alger|20261225T1800",
-  "league": "Algérie - D1",
-  "prob": "28/45/26",
-  "tip": "Match nul (28/45/26 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T18:00"
- },
- {
   "away": "Nouakchott King's",
   "home": "Gendrim",
   "id": "Gendrim|Nouakchott King's|20261225T2050",
@@ -61,15 +7,6 @@
   "prob": "24/33/43",
   "tip": "Victoire a l exterieur (24/33/43 %) - score prevu 0 - 1",
   "ts": "2026-12-25T20:50"
- },
- {
-  "away": "FUS Rabat",
-  "home": "Kawkab Marrakech",
-  "id": "Kawkab Marrakech|FUS Rabat|20261225T2100",
-  "league": "Maroc - D1",
-  "prob": "38/37/26",
-  "tip": "Victoire a domicile (38/37/26 %) - score prevu 2 - 1",
-  "ts": "2026-12-25T21:00"
  },
  {
   "away": "Ahli Marawi",
