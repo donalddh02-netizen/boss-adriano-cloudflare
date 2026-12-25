@@ -1,380 +1,191 @@
 [
  {
-  "away": "Police Tero FC",
-  "home": "Chainat FC",
-  "id": "Chainat FC|Police Tero FC|20261225T1300",
-  "league": "Thaïlande - D2",
-  "prob": "31/46/23",
-  "tip": "Match nul (31/46/23 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Hapoel Haifa",
-  "home": "Hapoel Katamon",
-  "id": "Hapoel Katamon|Hapoel Haifa|20261225T1300",
-  "league": "Israël - Coupe",
-  "prob": "36/33/31",
-  "tip": "Victoire a domicile (36/33/31 %) - score prevu 2 - 1",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Hapoel Afula",
-  "home": "Hapoel Kfar Shalem",
-  "id": "Hapoel Kfar Shalem|Hapoel Afula|20261225T1300",
-  "league": "Israël - Coupe",
-  "prob": "32/35/33",
-  "tip": "Match nul (32/35/33 %) - score prevu 2 - 2",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Hapoel Petah Tikva",
-  "home": "Hapoel Rishon Lezion",
-  "id": "Hapoel Rishon Lezion|Hapoel Petah Tikva|20261225T1300",
-  "league": "Israël - Coupe",
-  "prob": "28/35/37",
-  "tip": "Victoire a l exterieur (28/35/37 %) - score prevu 0 - 2",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Taliya Hama",
-  "home": "Hutteen Latakia",
-  "id": "Hutteen Latakia|Taliya Hama|20261225T1300",
-  "league": "Syrie - D1",
-  "prob": "32/47/21",
-  "tip": "Match nul (32/47/21 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Hapoel Ramat Gan",
-  "home": "Ironi Modi'in",
-  "id": "Ironi Modi'in|Hapoel Ramat Gan|20261225T1300",
-  "league": "Israël - Coupe",
-  "prob": "20/28/52",
-  "tip": "Victoire a l exterieur (20/28/52 %) - score prevu 0 - 3",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Majd Damascus",
-  "home": "Ittihad Aleppo",
-  "id": "Ittihad Aleppo|Majd Damascus|20261225T1300",
-  "league": "Syrie - D1",
-  "prob": "60/31/9",
-  "tip": "Victoire a domicile (60/31/9 %) - score prevu 2 - 1",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Maccabi Petah Tikva",
-  "home": "Kafr Qasim",
-  "id": "Kafr Qasim|Maccabi Petah Tikva|20261225T1300",
-  "league": "Israël - Coupe",
-  "prob": "35/34/31",
-  "tip": "Victoire a domicile (35/34/31 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Shorta Damascus",
-  "home": "Karamah",
-  "id": "Karamah|Shorta Damascus|20261225T1300",
-  "league": "Syrie - D1",
-  "prob": "49/25/26",
-  "tip": "Victoire a domicile (49/25/26 %) - score prevu 3 - 1",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Ironi Kiryat Shmona",
-  "home": "Kiryat Yam SC",
-  "id": "Kiryat Yam SC|Ironi Kiryat Shmona|20261225T1300",
-  "league": "Israël - Coupe",
-  "prob": "28/37/35",
-  "tip": "Match nul (28/37/35 %) - score prevu 2 - 2",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Foutoua Club",
-  "home": "Nawa'ir Hama",
-  "id": "Nawa'ir Hama|Foutoua Club|20261225T1300",
-  "league": "Syrie - D1",
-  "prob": "36/47/17",
-  "tip": "Match nul (36/47/17 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Hurriya Aleppo",
-  "home": "Wahda Damascus",
-  "id": "Wahda Damascus|Hurriya Aleppo|20261225T1300",
-  "league": "Syrie - D1",
-  "prob": "20/32/48",
-  "tip": "Victoire a l exterieur (20/32/48 %) - score prevu 1 - 2",
-  "ts": "2026-12-25T13:00"
- },
- {
-  "away": "Bac Ninh",
-  "home": "Cong an Nhan dan",
-  "id": "Cong an Nhan dan|Bac Ninh|20261225T1315",
-  "league": "Viêt Nam - D1",
-  "prob": "47/28/25",
-  "tip": "Victoire a domicile (47/28/25 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T13:15"
- },
- {
-  "away": "Tersana Giza",
-  "home": "Dairut SC",
-  "id": "Dairut SC|Tersana Giza|20261225T1330",
-  "league": "Égypte - D2",
-  "prob": "24/22/54",
-  "tip": "Victoire a l exterieur (24/22/54 %) - score prevu 0 - 2",
-  "ts": "2026-12-25T13:30"
- },
- {
-  "away": "Mansoura SC",
-  "home": "Delta United",
-  "id": "Delta United|Mansoura SC|20261225T1330",
-  "league": "Égypte - D2",
-  "prob": "28/33/40",
-  "tip": "Victoire a l exterieur (28/33/40 %) - score prevu 0 - 1",
-  "ts": "2026-12-25T13:30"
- },
- {
-  "away": "Dakhleya",
-  "home": "Proxy",
-  "id": "Proxy|Dakhleya|20261225T1330",
-  "league": "Égypte - D2",
-  "prob": "34/46/20",
-  "tip": "Match nul (34/46/20 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T13:30"
- },
- {
-  "away": "Pharco",
-  "home": "Sekka Al Hadid",
-  "id": "Sekka Al Hadid|Pharco|20261225T1330",
-  "league": "Égypte - D2",
-  "prob": "29/39/32",
-  "tip": "Match nul (29/39/32 %) - score prevu 0 - 0",
-  "ts": "2026-12-25T13:30"
- },
- {
-  "away": "Mjees SC",
-  "home": "Al Shabab (Oman)",
-  "id": "Al Shabab (Oman)|Mjees SC|20261225T1345",
+  "away": "Fanja Club",
+  "home": "Nasr Salalah",
+  "id": "Nasr Salalah|Fanja Club|20261225T1645",
   "league": "Oman - Coupe",
-  "prob": "68/13/19",
-  "tip": "Victoire a domicile (68/13/19 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T13:45"
+  "prob": "27/44/29",
+  "tip": "Match nul (27/44/29 %) - score prevu 1 - 1",
+  "ts": "2026-12-25T16:45"
  },
  {
-  "away": "Dubba Al Husun",
-  "home": "Emirates Club",
-  "id": "Emirates Club|Dubba Al Husun|20261225T1345",
-  "league": "Émirats arabes unis - D2",
+  "away": "Al Sadaka",
+  "home": "Al Ahli Benghazi",
+  "id": "Al Ahli Benghazi|Al Sadaka|20261225T1700",
+  "league": "Libye - D1",
+  "prob": "74/18/7",
+  "tip": "Victoire a domicile (74/18/7 %) - score prevu 2 - 0",
+  "ts": "2026-12-25T17:00"
+ },
+ {
+  "away": "Al Hala",
+  "home": "Ittihad Al Reef",
+  "id": "Ittihad Al Reef|Al Hala|20261225T1700",
+  "league": "Bahreïn - D2",
+  "prob": "21/28/51",
+  "tip": "Victoire a l exterieur (21/28/51 %) - score prevu 0 - 3",
+  "ts": "2026-12-25T17:00"
+ },
+ {
+  "away": "Shabab Manama",
+  "home": "Bouri SC",
+  "id": "Bouri SC|Shabab Manama|20261225T1730",
+  "league": "Bahreïn - D2",
+  "prob": "11/19/71",
+  "tip": "Victoire a l exterieur (11/19/71 %) - score prevu 1 - 3",
+  "ts": "2026-12-25T17:30"
+ },
+ {
+  "away": "Police",
+  "home": "AS Douanes (MTN)",
+  "id": "AS Douanes (MTN)|Police|20261225T1800",
+  "league": "Mauritanie - D1",
+  "prob": "14/49/37",
+  "tip": "Match nul (14/49/37 %) - score prevu 1 - 1",
+  "ts": "2026-12-25T18:00"
+ },
+ {
+  "away": "MC Alger",
+  "home": "USM Alger",
+  "id": "USM Alger|MC Alger|20261225T1800",
+  "league": "Algérie - D1",
+  "prob": "28/45/26",
+  "tip": "Match nul (28/45/26 %) - score prevu 1 - 1",
+  "ts": "2026-12-25T18:00"
+ },
+ {
+  "away": "Nouakchott King's",
+  "home": "Gendrim",
+  "id": "Gendrim|Nouakchott King's|20261225T2050",
+  "league": "Mauritanie - D1",
+  "prob": "24/33/43",
+  "tip": "Victoire a l exterieur (24/33/43 %) - score prevu 0 - 1",
+  "ts": "2026-12-25T20:50"
+ },
+ {
+  "away": "FUS Rabat",
+  "home": "Kawkab Marrakech",
+  "id": "Kawkab Marrakech|FUS Rabat|20261225T2100",
+  "league": "Maroc - D1",
   "prob": "38/37/26",
-  "tip": "Victoire a domicile (38/37/26 %) - score prevu 3 - 1",
-  "ts": "2026-12-25T13:45"
+  "tip": "Victoire a domicile (38/37/26 %) - score prevu 2 - 1",
+  "ts": "2026-12-25T21:00"
  },
  {
-  "away": "Chadormalu SC",
-  "home": "Persepolis FC",
-  "id": "Persepolis FC|Chadormalu SC|20261225T1345",
-  "league": "Iran - D1",
-  "prob": "49/39/11",
-  "tip": "Victoire a domicile (49/39/11 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T13:45"
+  "away": "Ahli Marawi",
+  "home": "Al Amal Atbara",
+  "id": "Al Amal Atbara|Ahli Marawi|20261226T0100",
+  "league": "Soudan - D1",
+  "prob": "30/25/45",
+  "tip": "Victoire a l exterieur (30/25/45 %) - score prevu 0 - 1",
+  "ts": "2026-12-26T01:00"
  },
  {
-  "away": "Forte Virtus",
-  "home": "Al Arabi (UAE)",
-  "id": "Al Arabi (UAE)|Forte Virtus|20261225T1350",
-  "league": "Émirats arabes unis - D2",
-  "prob": "31/37/32",
-  "tip": "Match nul (31/37/32 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T13:50"
+  "away": "Al Amir Dongola",
+  "home": "Al Hilal Al Sudani",
+  "id": "Al Hilal Al Sudani|Al Amir Dongola|20261226T0100",
+  "league": "Soudan - D1",
+  "prob": "44/29/27",
+  "tip": "Victoire a domicile (44/29/27 %) - score prevu 2 - 0",
+  "ts": "2026-12-26T01:00"
  },
  {
-  "away": "Al Dhafra",
-  "home": "Jazira Abu Dhabi",
-  "id": "Jazira Abu Dhabi|Al Dhafra|20261225T1350",
-  "league": "Émirats arabes unis - D1",
-  "prob": "74/14/13",
-  "tip": "Victoire a domicile (74/14/13 %) - score prevu 3 - 1",
-  "ts": "2026-12-25T13:50"
+  "away": "Al Rabita Alsilaim",
+  "home": "Al Saham Ad Damer",
+  "id": "Al Saham Ad Damer|Al Rabita Alsilaim|20261226T0100",
+  "league": "Soudan - D1",
+  "prob": "40/33/27",
+  "tip": "Victoire a domicile (40/33/27 %) - score prevu 1 - 0",
+  "ts": "2026-12-26T01:00"
  },
  {
-  "away": "Kitayosce",
-  "home": "Singida Black Stars",
-  "id": "Singida Black Stars|Kitayosce|20261225T1400",
-  "league": "Tanzanie - D1",
-  "prob": "27/45/28",
-  "tip": "Match nul (27/45/28 %) - score prevu 2 - 2",
-  "ts": "2026-12-25T14:00"
+  "away": "Al Waab SC",
+  "home": "Ahli Doha",
+  "id": "Ahli Doha|Al Waab SC|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "19/32/49",
+  "tip": "Victoire a l exterieur (19/32/49 %) - score prevu 0 - 1",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "Nasr Benghazi",
-  "home": "Al Sharara",
-  "id": "Al Sharara|Nasr Benghazi|20261225T1430",
-  "league": "Libye - D1",
-  "prob": "26/36/38",
-  "tip": "Victoire a l exterieur (26/36/38 %) - score prevu 0 - 2",
-  "ts": "2026-12-25T14:30"
+  "away": "Sailiya SC",
+  "home": "Al Bidda SC",
+  "id": "Al Bidda SC|Sailiya SC|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "53/20/27",
+  "tip": "Victoire a domicile (53/20/27 %) - score prevu 3 - 0",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "Al Majd Tripoli",
-  "home": "Al Watan",
-  "id": "Al Watan|Al Majd Tripoli|20261225T1430",
-  "league": "Libye - D1",
-  "prob": "36/30/34",
-  "tip": "Victoire a domicile (36/30/34 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T14:30"
+  "away": "Khor SC",
+  "home": "Al Wakra",
+  "id": "Al Wakra|Khor SC|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "39/28/33",
+  "tip": "Victoire a domicile (39/28/33 %) - score prevu 2 - 1",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "Gol Gohar",
-  "home": "Foolad Khuzestan",
-  "id": "Foolad Khuzestan|Gol Gohar|20261225T1430",
-  "league": "Iran - D1",
-  "prob": "27/51/22",
-  "tip": "Match nul (27/51/22 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T14:30"
+  "away": "Markhiya SC",
+  "home": "Al-Duhail",
+  "id": "Al-Duhail|Markhiya SC|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "37/39/24",
+  "tip": "Match nul (37/39/24 %) - score prevu 2 - 2",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "Al-Karma",
-  "home": "Zawra'a Baghdad",
-  "id": "Zawra'a Baghdad|Al-Karma|20261225T1430",
-  "league": "Irak - D1",
-  "prob": "31/41/28",
-  "tip": "Match nul (31/41/28 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T14:30"
+  "away": "Gharrafa SC",
+  "home": "Lusail City FC",
+  "id": "Lusail City FC|Gharrafa SC|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "42/39/19",
+  "tip": "Victoire a domicile (42/39/19 %) - score prevu 3 - 2",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "Beni Oulbane",
-  "home": "AS Khroub",
-  "id": "AS Khroub|Beni Oulbane|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "42/33/25",
-  "tip": "Victoire a domicile (42/33/25 %) - score prevu 2 - 1",
-  "ts": "2026-12-25T15:00"
+  "away": "Arabi Doha",
+  "home": "Mesaimeer SC",
+  "id": "Mesaimeer SC|Arabi Doha|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "26/34/40",
+  "tip": "Victoire a l exterieur (26/34/40 %) - score prevu 1 - 2",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "CR Béni Thour",
-  "home": "CA Batna",
-  "id": "CA Batna|CR Béni Thour|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "62/25/13",
-  "tip": "Victoire a domicile (62/25/13 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T15:00"
+  "away": "Qatar SC",
+  "home": "Muaither SC",
+  "id": "Muaither SC|Qatar SC|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "36/29/35",
+  "tip": "Victoire a domicile (36/29/35 %) - score prevu 2 - 1",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "RC Arbaa",
-  "home": "ES Mostaganem",
-  "id": "ES Mostaganem|RC Arbaa|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "64/19/16",
-  "tip": "Victoire a domicile (64/19/16 %) - score prevu 3 - 0",
-  "ts": "2026-12-25T15:00"
+  "away": "Kharaitiyat",
+  "home": "Rayyan SC",
+  "id": "Rayyan SC|Kharaitiyat|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "47/35/18",
+  "tip": "Victoire a domicile (47/35/18 %) - score prevu 1 - 0",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "JSM Tiaret",
-  "home": "ESM Koléa",
-  "id": "ESM Koléa|JSM Tiaret|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "38/32/30",
-  "tip": "Victoire a domicile (38/32/30 %) - score prevu 2 - 0",
-  "ts": "2026-12-25T15:00"
+  "away": "Shamal SC",
+  "home": "Umm Salal SC",
+  "id": "Umm Salal SC|Shamal SC|20261226T0200",
+  "league": "Qatar - Coupe",
+  "prob": "37/39/24",
+  "tip": "Match nul (37/39/24 %) - score prevu 1 - 1",
+  "ts": "2026-12-26T02:00"
  },
  {
-  "away": "Taghit",
-  "home": "GC Mascara",
-  "id": "GC Mascara|Taghit|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "53/26/22",
-  "tip": "Victoire a domicile (53/26/22 %) - score prevu 2 - 0",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "MO Béjaïa",
-  "home": "JS Jijel",
-  "id": "JS Jijel|MO Béjaïa|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "31/36/33",
-  "tip": "Match nul (31/36/33 %) - score prevu 1 - 1",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "MO Constantine",
-  "home": "JSM Skikda",
-  "id": "JSM Skikda|MO Constantine|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "44/23/33",
-  "tip": "Victoire a domicile (44/23/33 %) - score prevu 2 - 0",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "ASM Oran",
-  "home": "NA Hussein Dey",
-  "id": "NA Hussein Dey|ASM Oran|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "31/34/35",
-  "tip": "Victoire a l exterieur (31/34/35 %) - score prevu 0 - 2",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "IRB Nezla",
-  "home": "NRB Telaghema",
-  "id": "NRB Telaghema|IRB Nezla|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "43/30/27",
-  "tip": "Victoire a domicile (43/30/27 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "NC Magra",
-  "home": "Paradou AC",
-  "id": "Paradou AC|NC Magra|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "57/25/18",
-  "tip": "Victoire a domicile (57/25/18 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "Wihdat Amman",
-  "home": "Ramtha Club",
-  "id": "Ramtha Club|Wihdat Amman|20261225T1500",
-  "league": "Jordanie - D1",
-  "prob": "35/32/33",
-  "tip": "Victoire a domicile (35/32/33 %) - score prevu 2 - 1",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "RC Kouba",
-  "home": "Sidi Benali",
-  "id": "Sidi Benali|RC Kouba|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "28/35/37",
-  "tip": "Victoire a l exterieur (28/35/37 %) - score prevu 0 - 1",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "JS Azazga",
-  "home": "US Chaouia",
-  "id": "US Chaouia|JS Azazga|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "39/33/28",
-  "tip": "Victoire a domicile (39/33/28 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "MSP Batna",
-  "home": "USM Annaba",
-  "id": "USM Annaba|MSP Batna|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "43/28/29",
-  "tip": "Victoire a domicile (43/28/29 %) - score prevu 2 - 0",
-  "ts": "2026-12-25T15:00"
- },
- {
-  "away": "WA Mostaganem",
-  "home": "WA Tlemcen",
-  "id": "WA Tlemcen|WA Mostaganem|20261225T1500",
-  "league": "Algérie - D2",
-  "prob": "52/29/18",
-  "tip": "Victoire a domicile (52/29/18 %) - score prevu 1 - 0",
-  "ts": "2026-12-25T15:00"
+  "away": "AC Taipei W",
+  "home": "Valkyrie W",
+  "id": "Valkyrie W|AC Taipei W|20261226T0530",
+  "league": "Taïwan - Féminin",
+  "prob": "33/16/51",
+  "tip": "Victoire a l exterieur (33/16/51 %) - score prevu 1 - 2",
+  "ts": "2026-12-26T05:30"
  }
 ]
