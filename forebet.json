@@ -1,41 +1,5 @@
 [
  {
-  "away": "Nouakchott King's",
-  "home": "Gendrim",
-  "id": "Gendrim|Nouakchott King's|20261225T2050",
-  "league": "Mauritanie - D1",
-  "prob": "24/33/43",
-  "tip": "Victoire a l exterieur (24/33/43 %) - score prevu 0 - 1",
-  "ts": "2026-12-25T20:50"
- },
- {
-  "away": "Ahli Marawi",
-  "home": "Al Amal Atbara",
-  "id": "Al Amal Atbara|Ahli Marawi|20261226T0100",
-  "league": "Soudan - D1",
-  "prob": "30/25/45",
-  "tip": "Victoire a l exterieur (30/25/45 %) - score prevu 0 - 1",
-  "ts": "2026-12-26T01:00"
- },
- {
-  "away": "Al Amir Dongola",
-  "home": "Al Hilal Al Sudani",
-  "id": "Al Hilal Al Sudani|Al Amir Dongola|20261226T0100",
-  "league": "Soudan - D1",
-  "prob": "44/29/27",
-  "tip": "Victoire a domicile (44/29/27 %) - score prevu 2 - 0",
-  "ts": "2026-12-26T01:00"
- },
- {
-  "away": "Al Rabita Alsilaim",
-  "home": "Al Saham Ad Damer",
-  "id": "Al Saham Ad Damer|Al Rabita Alsilaim|20261226T0100",
-  "league": "Soudan - D1",
-  "prob": "40/33/27",
-  "tip": "Victoire a domicile (40/33/27 %) - score prevu 1 - 0",
-  "ts": "2026-12-26T01:00"
- },
- {
   "away": "Al Waab SC",
   "home": "Ahli Doha",
   "id": "Ahli Doha|Al Waab SC|20261226T0200",
