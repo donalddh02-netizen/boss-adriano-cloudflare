@@ -1,110 +1,47 @@
 [
  {
-  "away": "Onze Créateurs",
-  "home": "Derby Académie",
-  "id": "Derby Académie|Onze Créateurs|20261226T1930",
-  "league": "Mali - D1",
-  "prob": "29/53/17",
-  "tip": "Match nul (29/53/17 %) - score prevu 1 - 1",
-  "ts": "2026-12-26T19:30"
- },
- {
-  "away": "Hapoel Tirat HaCarmel",
-  "home": "Hapoel Umm Al Fahm",
-  "id": "Hapoel Umm Al Fahm|Hapoel Tirat HaCarmel|20261226T1930",
-  "league": "Israël - D3",
-  "prob": "51/25/24",
-  "tip": "Victoire a domicile (51/25/24 %) - score prevu 1 - 0",
-  "ts": "2026-12-26T19:30"
- },
- {
-  "away": "Union Saint-Gilloise",
-  "home": "Standard Liège",
-  "id": "Standard Liège|Union Saint-Gilloise|20261226T2045",
-  "league": "Belgique - Pro League",
-  "prob": "15/27/58",
-  "tip": "Victoire a l exterieur (15/27/58 %) - score prevu 1 - 2",
-  "ts": "2026-12-26T20:45"
- },
- {
-  "away": "Waasland Beveren",
-  "home": "RAAL La Louvière",
-  "id": "RAAL La Louvière|Waasland Beveren|20261226T2045",
-  "league": "Belgique - Pro League",
-  "prob": "36/38/26",
-  "tip": "Match nul (36/38/26 %) - score prevu 1 - 1",
-  "ts": "2026-12-26T20:45"
- },
- {
-  "away": "Armee",
-  "home": "Nouadhibou",
-  "id": "Nouadhibou|Armee|20261226T2050",
-  "league": "Mauritanie - D1",
-  "prob": "64/29/8",
-  "tip": "Victoire a domicile (64/29/8 %) - score prevu 1 - 0",
-  "ts": "2026-12-26T20:50"
- },
- {
-  "away": "Manchester City",
-  "home": "Newcastle United",
-  "id": "Newcastle United|Manchester City|20261226T2100",
-  "league": "Angleterre - Premier League",
-  "prob": "16/39/44",
-  "tip": "Victoire a l exterieur (16/39/44 %) - score prevu 1 - 2",
-  "ts": "2026-12-26T21:00"
- },
- {
-  "away": "Maghreb Fès",
-  "home": "CODM Meknès",
-  "id": "CODM Meknès|Maghreb Fès|20261226T2100",
-  "league": "Maroc - D1",
-  "prob": "34/37/29",
-  "tip": "Match nul (34/37/29 %) - score prevu 1 - 1",
-  "ts": "2026-12-26T21:00"
- },
- {
-  "away": "Al Hilal Karima",
-  "home": "Alfalah Atbra",
-  "id": "Alfalah Atbra|Al Hilal Karima|20261227T0100",
-  "league": "Soudan - D1",
-  "prob": "45/31/24",
-  "tip": "Victoire a domicile (45/31/24 %) - score prevu 2 - 0",
-  "ts": "2026-12-27T01:00"
- },
- {
-  "away": "LD Alajuelense",
-  "home": "CS Cartaginés",
-  "id": "CS Cartaginés|LD Alajuelense|20261227T0300",
-  "league": "Costa Rica - D1",
-  "prob": "35/34/32",
-  "tip": "Victoire a domicile (35/34/32 %) - score prevu 1 - 0",
-  "ts": "2026-12-27T03:00"
- },
- {
-  "away": "Gamba Osaka",
-  "home": "Kashiwa Reysol",
-  "id": "Kashiwa Reysol|Gamba Osaka|20261227T0510",
-  "league": "Japon - Coupe",
-  "prob": "36/31/33",
-  "tip": "Victoire a domicile (36/31/33 %) - score prevu 1 - 0",
-  "ts": "2026-12-27T05:10"
- },
- {
-  "away": "Sydney W",
-  "home": "Melbourne City W",
   "id": "Melbourne City W|Sydney W|20261227T0515",
   "league": "Australie - Féminin",
-  "prob": "36/30/34",
+  "home": "Melbourne City W",
+  "away": "Sydney W",
+  "ts": "2026-12-27T05:15",
   "tip": "Victoire a domicile (36/30/34 %) - score prevu 2 - 1",
-  "ts": "2026-12-27T05:15"
+  "prob": "36/30/34"
  },
  {
-  "away": "Central Coast Mariners W",
-  "home": "Adelaide United W",
   "id": "Adelaide United W|Central Coast Mariners W|20261227T0650",
   "league": "Australie - Féminin",
-  "prob": "24/17/58",
+  "home": "Adelaide United W",
+  "away": "Central Coast Mariners W",
+  "ts": "2026-12-27T06:50",
   "tip": "Victoire a l exterieur (24/17/58 %) - score prevu 0 - 1",
-  "ts": "2026-12-27T06:50"
+  "prob": "24/17/58"
+ },
+ {
+  "id": "CS Cartaginés|LD Alajuelense|20261227T0300",
+  "league": "Costa Rica - D1",
+  "home": "CS Cartaginés",
+  "away": "LD Alajuelense",
+  "ts": "2026-12-27T03:00",
+  "tip": "Victoire a domicile (35/34/32 %) - score prevu 1 - 0",
+  "prob": "35/34/32"
+ },
+ {
+  "id": "Kashiwa Reysol|Gamba Osaka|20261227T0510",
+  "league": "Japon - Coupe",
+  "home": "Kashiwa Reysol",
+  "away": "Gamba Osaka",
+  "ts": "2026-12-27T05:10",
+  "tip": "Victoire a domicile (36/31/33 %) - score prevu 1 - 0",
+  "prob": "36/31/33"
+ },
+ {
+  "id": "Alfalah Atbra|Al Hilal Karima|20261227T0100",
+  "league": "Soudan - D1",
+  "home": "Alfalah Atbra",
+  "away": "Al Hilal Karima",
+  "ts": "2026-12-27T01:00",
+  "tip": "Victoire a domicile (45/31/24 %) - score prevu 2 - 0",
+  "prob": "45/31/24"
  }
 ]
