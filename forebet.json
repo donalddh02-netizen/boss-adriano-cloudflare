@@ -1,5 +1,14 @@
 [
  {
+  "id": "Kashiwa Reysol|Gamba Osaka|20261227T0510",
+  "league": "Japon - Coupe",
+  "home": "Kashiwa Reysol",
+  "away": "Gamba Osaka",
+  "ts": "2026-12-27T05:10",
+  "tip": "Victoire a domicile (36/31/33 %) - score prevu 1 - 0",
+  "prob": "36/31/33"
+ },
+ {
   "id": "Melbourne City W|Sydney W|20261227T0515",
   "league": "Australie - Féminin",
   "home": "Melbourne City W",
@@ -16,32 +25,5 @@
   "ts": "2026-12-27T06:50",
   "tip": "Victoire a l exterieur (24/17/58 %) - score prevu 0 - 1",
   "prob": "24/17/58"
- },
- {
-  "id": "CS Cartaginés|LD Alajuelense|20261227T0300",
-  "league": "Costa Rica - D1",
-  "home": "CS Cartaginés",
-  "away": "LD Alajuelense",
-  "ts": "2026-12-27T03:00",
-  "tip": "Victoire a domicile (35/34/32 %) - score prevu 1 - 0",
-  "prob": "35/34/32"
- },
- {
-  "id": "Kashiwa Reysol|Gamba Osaka|20261227T0510",
-  "league": "Japon - Coupe",
-  "home": "Kashiwa Reysol",
-  "away": "Gamba Osaka",
-  "ts": "2026-12-27T05:10",
-  "tip": "Victoire a domicile (36/31/33 %) - score prevu 1 - 0",
-  "prob": "36/31/33"
- },
- {
-  "id": "Alfalah Atbra|Al Hilal Karima|20261227T0100",
-  "league": "Soudan - D1",
-  "home": "Alfalah Atbra",
-  "away": "Al Hilal Karima",
-  "ts": "2026-12-27T01:00",
-  "tip": "Victoire a domicile (45/31/24 %) - score prevu 2 - 0",
-  "prob": "45/31/24"
  }
 ]
