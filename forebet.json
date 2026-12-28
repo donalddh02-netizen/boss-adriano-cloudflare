@@ -1,5 +1,50 @@
 [
  {
+  "away": "Hawks",
+  "home": "Bombada",
+  "id": "Bombada|Hawks|20261228T1700",
+  "league": "Gambie - D1",
+  "prob": "31/44/26",
+  "tip": "Match nul (31/44/26 %) - score prevu 2 - 2",
+  "ts": "2026-12-28T17:00"
+ },
+ {
+  "away": "Dutch Lions",
+  "home": "Hart Academy",
+  "id": "Hart Academy|Dutch Lions|20261228T1700",
+  "league": "Gambie - D1",
+  "prob": "26/28/46",
+  "tip": "Victoire a l exterieur (26/28/46 %) - score prevu 0 - 2",
+  "ts": "2026-12-28T17:00"
+ },
+ {
+  "away": "Brikama United",
+  "home": "Kanifing East",
+  "id": "Kanifing East|Brikama United|20261228T1700",
+  "league": "Gambie - D1",
+  "prob": "24/28/48",
+  "tip": "Victoire a l exterieur (24/28/48 %) - score prevu 0 - 2",
+  "ts": "2026-12-28T17:00"
+ },
+ {
+  "away": "AS Bakaridjan",
+  "home": "Djoliba AC",
+  "id": "Djoliba AC|AS Bakaridjan|20261228T1700",
+  "league": "Mali - D1",
+  "prob": "52/36/12",
+  "tip": "Victoire a domicile (52/36/12 %) - score prevu 2 - 0",
+  "ts": "2026-12-28T17:00"
+ },
+ {
+  "away": "AS Kayes",
+  "home": "Stade Malien",
+  "id": "Stade Malien|AS Kayes|20261228T1700",
+  "league": "Mali - D1",
+  "prob": "42/36/22",
+  "tip": "Victoire a domicile (42/36/22 %) - score prevu 2 - 0",
+  "ts": "2026-12-28T17:00"
+ },
+ {
   "away": "BST Galaxy",
   "home": "Colley Stars",
   "id": "Colley Stars|BST Galaxy|20261228T1800",
@@ -9,21 +54,21 @@
   "ts": "2026-12-28T18:00"
  },
  {
-  "away": "Petrojet Suez",
-  "home": "Al Qanah",
-  "id": "Al Qanah|Petrojet Suez|20261228T1900",
-  "league": "Egypte - D1",
-  "prob": "39/35/27",
-  "tip": "Victoire a domicile (39/35/27 %) - score prevu 2 - 1",
-  "ts": "2026-12-28T19:00"
- },
- {
   "away": "Ittihad Alexandria",
   "home": "Ahly Cairo",
   "id": "Ahly Cairo|Ittihad Alexandria|20261228T1900",
   "league": "Egypte - D1",
   "prob": "33/42/25",
   "tip": "Match nul (33/42/25 %) - score prevu 2 - 2",
+  "ts": "2026-12-28T19:00"
+ },
+ {
+  "away": "Petrojet Suez",
+  "home": "Al Qanah",
+  "id": "Al Qanah|Petrojet Suez|20261228T1900",
+  "league": "Egypte - D1",
+  "prob": "39/35/27",
+  "tip": "Victoire a domicile (39/35/27 %) - score prevu 2 - 1",
   "ts": "2026-12-28T19:00"
  },
  {
