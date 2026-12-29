@@ -1,32 +1,5 @@
 [
  {
-  "away": "USM Alger",
-  "home": "CR Témouchent",
-  "id": "CR Témouchent|USM Alger|20261229T174",
-  "league": "Algerie - D1",
-  "prob": "15/22/63",
-  "tip": "Victoire a l exterieur (15/22/63 %) - score prevu 0 - 3",
-  "ts": "2026-12-29T17:45"
- },
- {
-  "away": "JS Saoura",
-  "home": "MC Alger",
-  "id": "MC Alger|JS Saoura|20261229T200",
-  "league": "Algerie - D1",
-  "prob": "45/31/25",
-  "tip": "Victoire a domicile (45/31/25 %) - score prevu 1 - 0",
-  "ts": "2026-12-29T20:00"
- },
- {
-  "away": "Blackburn Rovers",
-  "home": "Wrexham FC",
-  "id": "Wrexham FC|Blackburn Rovers|20261229T190",
-  "league": "Angleterre - Championship",
-  "prob": "43/34/23",
-  "tip": "Victoire a domicile (43/34/23 %) - score prevu 2 - 1",
-  "ts": "2026-12-29T19:00"
- },
- {
   "away": "Stoke City",
   "home": "Bristol City",
   "id": "Bristol City|Stoke City|20261229T204",
@@ -45,39 +18,12 @@
   "ts": "2026-12-29T20:45"
  },
  {
-  "away": "Sheffield United",
-  "home": "Derby County",
-  "id": "Derby County|Sheffield United|20261229T204",
-  "league": "Angleterre - Championship",
-  "prob": "22/33/45",
-  "tip": "Victoire a l exterieur (22/33/45 %) - score prevu 1 - 2",
-  "ts": "2026-12-29T20:45"
- },
- {
-  "away": "Bolton Wanderers",
-  "home": "Middlesbrough",
-  "id": "Middlesbrough|Bolton Wanderers|20261229T204",
-  "league": "Angleterre - Championship",
-  "prob": "48/22/30",
-  "tip": "Victoire a domicile (48/22/30 %) - score prevu 2 - 1",
-  "ts": "2026-12-29T20:45"
- },
- {
   "away": "Portsmouth",
   "home": "Millwall",
   "id": "Millwall|Portsmouth|20261229T204",
   "league": "Angleterre - Championship",
   "prob": "37/34/29",
   "tip": "Victoire a domicile (37/34/29 %) - score prevu 2 - 0",
-  "ts": "2026-12-29T20:45"
- },
- {
-  "away": "Charlton Athletic",
-  "home": "Norwich City",
-  "id": "Norwich City|Charlton Athletic|20261229T204",
-  "league": "Angleterre - Championship",
-  "prob": "42/34/24",
-  "tip": "Victoire a domicile (42/34/24 %) - score prevu 2 - 1",
   "ts": "2026-12-29T20:45"
  },
  {
@@ -90,15 +36,6 @@
   "ts": "2026-12-29T20:45"
  },
  {
-  "away": "Wolverhampton",
-  "home": "Watford",
-  "id": "Watford|Wolverhampton|20261229T204",
-  "league": "Angleterre - Championship",
-  "prob": "24/29/48",
-  "tip": "Victoire a l exterieur (24/29/48 %) - score prevu 1 - 2",
-  "ts": "2026-12-29T20:45"
- },
- {
   "away": "Preston North End",
   "home": "West Bromwich",
   "id": "West Bromwich|Preston North End|20261229T204",
@@ -106,6 +43,24 @@
   "prob": "60/30/10",
   "tip": "Victoire a domicile (60/30/10 %) - score prevu 1 - 0",
   "ts": "2026-12-29T20:45"
+ },
+ {
+  "away": "Cardiff City",
+  "home": "Birmingham City",
+  "id": "Birmingham City|Cardiff City|20261229T210",
+  "league": "Angleterre - Championship",
+  "prob": "37/32/31",
+  "tip": "Victoire a domicile (37/32/31 %) - score prevu 2 - 1",
+  "ts": "2026-12-29T21:00"
+ },
+ {
+  "away": "West Ham",
+  "home": "Southampton",
+  "id": "Southampton|West Ham|20261229T211",
+  "league": "Angleterre - Championship",
+  "prob": "30/42/28",
+  "tip": "Match nul (30/42/28 %) - score prevu 2 - 2",
+  "ts": "2026-12-29T21:15"
  },
  {
   "away": "Luton Town",
@@ -126,15 +81,6 @@
   "ts": "2026-12-29T20:45"
  },
  {
-  "away": "Bradford City",
-  "home": "Blackpool",
-  "id": "Blackpool|Bradford City|20261229T204",
-  "league": "Angleterre - League One",
-  "prob": "22/28/50",
-  "tip": "Victoire a l exterieur (22/28/50 %) - score prevu 0 - 2",
-  "ts": "2026-12-29T20:45"
- },
- {
   "away": "Oxford United",
   "home": "Bromley FC",
   "id": "Bromley FC|Oxford United|20261229T204",
@@ -144,30 +90,12 @@
   "ts": "2026-12-29T20:45"
  },
  {
-  "away": "Doncaster Rovers",
-  "home": "Cambridge Utd",
-  "id": "Cambridge Utd|Doncaster Rovers|20261229T204",
-  "league": "Angleterre - League One",
-  "prob": "29/32/39",
-  "tip": "Victoire a l exterieur (29/32/39 %) - score prevu 1 - 2",
-  "ts": "2026-12-29T20:45"
- },
- {
   "away": "Leicester City",
   "home": "Leyton Orient",
   "id": "Leyton Orient|Leicester City|20261229T204",
   "league": "Angleterre - League One",
   "prob": "24/23/53",
   "tip": "Victoire a l exterieur (24/23/53 %) - score prevu 1 - 2",
-  "ts": "2026-12-29T20:45"
- },
- {
-  "away": "Milton Keynes Dons",
-  "home": "Plymouth Argyle",
-  "id": "Plymouth Argyle|Milton Keynes Dons|20261229T204",
-  "league": "Angleterre - League One",
-  "prob": "31/42/27",
-  "tip": "Match nul (31/42/27 %) - score prevu 1 - 1",
   "ts": "2026-12-29T20:45"
  },
  {
@@ -189,30 +117,39 @@
   "ts": "2026-12-29T20:45"
  },
  {
-  "away": "Notts County",
-  "home": "Wigan Athletic",
-  "id": "Wigan Athletic|Notts County|20261229T204",
+  "away": "Peterborough",
+  "home": "Reading",
+  "id": "Reading|Peterborough|20261229T210",
   "league": "Angleterre - League One",
-  "prob": "24/42/34",
-  "tip": "Match nul (24/42/34 %) - score prevu 2 - 2",
-  "ts": "2026-12-29T20:45"
+  "prob": "53/28/19",
+  "tip": "Victoire a domicile (53/28/19 %) - score prevu 3 - 1",
+  "ts": "2026-12-29T21:00"
  },
  {
-  "away": "Stevenage",
-  "home": "Wycombe",
-  "id": "Wycombe|Stevenage|20261229T204",
-  "league": "Angleterre - League One",
-  "prob": "32/42/25",
-  "tip": "Match nul (32/42/25 %) - score prevu 1 - 1",
-  "ts": "2026-12-29T20:45"
- },
- {
-  "away": "Salford City",
-  "home": "Rochdale",
-  "id": "Rochdale|Salford City|20261229T204",
+  "away": "Rotherham",
+  "home": "Accrington Stanley",
+  "id": "Accrington Stanley|Rotherham|20261229T204",
   "league": "Angleterre - League Two",
-  "prob": "26/34/40",
-  "tip": "Victoire a l exterieur (26/34/40 %) - score prevu 0 - 1",
+  "prob": "50/27/23",
+  "tip": "Victoire a domicile (50/27/23 %) - score prevu 2 - 1",
+  "ts": "2026-12-29T20:45"
+ },
+ {
+  "away": "Cheltenham",
+  "home": "Northampton Town",
+  "id": "Northampton Town|Cheltenham|20261229T204",
+  "league": "Angleterre - League Two",
+  "prob": "32/35/33",
+  "tip": "Match nul (32/35/33 %) - score prevu 1 - 1",
+  "ts": "2026-12-29T20:45"
+ },
+ {
+  "away": "Bristol Rovers",
+  "home": "Port Vale",
+  "id": "Port Vale|Bristol Rovers|20261229T204",
+  "league": "Angleterre - League Two",
+  "prob": "64/22/13",
+  "tip": "Victoire a domicile (64/22/13 %) - score prevu 2 - 0",
   "ts": "2026-12-29T20:45"
  },
  {
@@ -243,138 +180,75 @@
   "ts": "2026-12-29T20:45"
  },
  {
-  "away": "Solihull Moors",
-  "home": "Forest Green",
-  "id": "Forest Green|Solihull Moors|20261229T200",
-  "league": "Angleterre - National League",
-  "prob": "47/25/27",
-  "tip": "Victoire a domicile (47/25/27 %) - score prevu 2 - 0",
-  "ts": "2026-12-29T20:00"
- },
- {
-  "away": "Leeds United",
-  "home": "Hull City",
-  "id": "Hull City|Leeds United|20261229T203",
+  "away": "Manchester City",
+  "home": "Everton",
+  "id": "Everton|Manchester City|20261229T211",
   "league": "Angleterre - Premier League",
-  "prob": "29/45/26",
-  "tip": "Match nul (29/45/26 %) - score prevu 1 - 1",
-  "ts": "2026-12-29T20:30"
+  "prob": "18/30/51",
+  "tip": "Victoire a l exterieur (18/30/51 %) - score prevu 1 - 2",
+  "ts": "2026-12-29T21:15"
  },
  {
-  "away": "Brighton",
-  "home": "Tottenham",
-  "id": "Tottenham|Brighton|20261229T203",
-  "league": "Angleterre - Premier League",
-  "prob": "29/31/40",
-  "tip": "Victoire a l exterieur (29/31/40 %) - score prevu 0 - 2",
-  "ts": "2026-12-29T20:30"
+  "away": "Perth Glory W",
+  "home": "Brisbane Roar W",
+  "id": "Brisbane Roar W|Perth Glory W|20261230T065",
+  "league": "Australie feminine - A-League Women",
+  "prob": "24/32/44",
+  "tip": "Victoire a l exterieur (24/32/44 %) - score prevu 0 - 1",
+  "ts": "2026-12-30T06:50"
  },
  {
-  "away": "Semouha Club",
-  "home": "FC Masr",
-  "id": "FC Masr|Semouha Club|20261229T190",
-  "league": "Egypte - D1",
-  "prob": "30/44/26",
-  "tip": "Match nul (30/44/26 %) - score prevu 1 - 1",
-  "ts": "2026-12-29T19:00"
+  "away": "Dungannon Swifts",
+  "home": "Cliftonville Belfast",
+  "id": "Cliftonville Belfast|Dungannon Swifts|20261229T204",
+  "league": "Irlande du Nord - Premiership",
+  "prob": "30/38/33",
+  "tip": "Match nul (30/38/33 %) - score prevu 1 - 1",
+  "ts": "2026-12-29T20:45"
  },
  {
-  "away": "Al Masry",
-  "home": "Future FC",
-  "id": "Future FC|Al Masry|20261229T190",
-  "league": "Egypte - D1",
-  "prob": "24/49/26",
-  "tip": "Match nul (24/49/26 %) - score prevu 1 - 1",
-  "ts": "2026-12-29T19:00"
+  "away": "Larne",
+  "home": "Portadown FC",
+  "id": "Portadown FC|Larne|20261229T204",
+  "league": "Irlande du Nord - Premiership",
+  "prob": "21/24/56",
+  "tip": "Victoire a l exterieur (21/24/56 %) - score prevu 1 - 2",
+  "ts": "2026-12-29T20:45"
  },
  {
-  "away": "Ajman Club",
-  "home": "Al Ain",
-  "id": "Al Ain|Ajman Club|20261229T164",
-  "league": "Emirats arabes unis - D1",
-  "prob": "47/34/19",
-  "tip": "Victoire a domicile (47/34/19 %) - score prevu 3 - 1",
-  "ts": "2026-12-29T16:45"
- },
- {
-  "away": "Fortune",
-  "home": "Greater Tomorrow",
-  "id": "Greater Tomorrow|Fortune|20261229T170",
-  "league": "Gambie - D1",
-  "prob": "11/37/52",
-  "tip": "Victoire a l exterieur (11/37/52 %) - score prevu 0 - 2",
-  "ts": "2026-12-29T17:00"
- },
- {
-  "away": "Medina United",
-  "home": "Team Rhino",
-  "id": "Team Rhino|Medina United|20261229T170",
-  "league": "Gambie - D1",
-  "prob": "12/42/47",
-  "tip": "Victoire a l exterieur (12/42/47 %) - score prevu 0 - 1",
-  "ts": "2026-12-29T17:00"
- },
- {
-  "away": "Hapoel Katamon",
-  "home": "Ironi Kiryat Shmona",
-  "id": "Ironi Kiryat Shmona|Hapoel Katamon|20261229T183",
-  "league": "Israel - D1",
-  "prob": "37/41/22",
-  "tip": "Match nul (37/41/22 %) - score prevu 1 - 1",
-  "ts": "2026-12-29T18:30"
- },
- {
-  "away": "Maccabi Petah Tikva",
-  "home": "Ironi Tiberias",
-  "id": "Ironi Tiberias|Maccabi Petah Tikva|20261229T183",
-  "league": "Israel - D1",
-  "prob": "25/44/31",
-  "tip": "Match nul (25/44/31 %) - score prevu 0 - 0",
-  "ts": "2026-12-29T18:30"
- },
- {
-  "away": "Maccabi Haifa",
-  "home": "Hapoel Petah Tikva",
-  "id": "Hapoel Petah Tikva|Maccabi Haifa|20261229T184",
-  "league": "Israel - D1",
-  "prob": "23/24/53",
-  "tip": "Victoire a l exterieur (23/24/53 %) - score prevu 1 - 2",
-  "ts": "2026-12-29T18:45"
- },
- {
-  "away": "Bnei Sakhnin",
-  "home": "Beitar Jerusalem",
-  "id": "Beitar Jerusalem|Bnei Sakhnin|20261229T190",
-  "league": "Israel - D1",
-  "prob": "23/56/22",
-  "tip": "Match nul (23/56/22 %) - score prevu 1 - 1",
-  "ts": "2026-12-29T19:00"
- },
- {
-  "away": "Jazeera Amman",
-  "home": "Wihdat Amman",
-  "id": "Wihdat Amman|Jazeera Amman|20261229T170",
-  "league": "Jordanie - D1",
-  "prob": "33/35/32",
-  "tip": "Match nul (33/35/32 %) - score prevu 1 - 1",
-  "ts": "2026-12-29T17:00"
- },
- {
-  "away": "FC Famalicão",
-  "home": "Casa Pia AC",
-  "id": "Casa Pia AC|FC Famalicão|20261229T194",
+  "away": "Sporting CP",
+  "home": "SL Benfica",
+  "id": "SL Benfica|Sporting CP|20261229T214",
   "league": "Portugal - Liga Portugal",
-  "prob": "22/31/47",
-  "tip": "Victoire a l exterieur (22/31/47 %) - score prevu 0 - 2",
-  "ts": "2026-12-29T19:45"
+  "prob": "34/31/35",
+  "tip": "Victoire a l exterieur (34/31/35 %) - score prevu 2 - 3",
+  "ts": "2026-12-29T21:45"
  },
  {
-  "away": "Amarante",
-  "home": "FC Penafiel",
-  "id": "FC Penafiel|Amarante|20261229T190",
-  "league": "Portugal - Liga Portugal 2",
-  "prob": "39/46/15",
-  "tip": "Match nul (39/46/15 %) - score prevu 1 - 1",
-  "ts": "2026-12-29T19:00"
+  "away": "San Juan Jabloteh",
+  "home": "Caledonia AIA",
+  "id": "Caledonia AIA|San Juan Jabloteh|20261229T230",
+  "league": "Trinite et Tobago - D1",
+  "prob": "30/22/48",
+  "tip": "Victoire a l exterieur (30/22/48 %) - score prevu 1 - 4",
+  "ts": "2026-12-29T23:00"
+ },
+ {
+  "away": "Queen's Park",
+  "home": "Club Sando",
+  "id": "Club Sando|Queen's Park|20261229T230",
+  "league": "Trinite et Tobago - D1",
+  "prob": "34/28/38",
+  "tip": "Victoire a l exterieur (34/28/38 %) - score prevu 0 - 1",
+  "ts": "2026-12-29T23:00"
+ },
+ {
+  "away": "Cunupia FC",
+  "home": "Point Fortin Civic",
+  "id": "Point Fortin Civic|Cunupia FC|20261230T010",
+  "league": "Trinite et Tobago - D1",
+  "prob": "34/18/47",
+  "tip": "Victoire a l exterieur (34/18/47 %) - score prevu 1 - 3",
+  "ts": "2026-12-30T01:00"
  }
 ]
