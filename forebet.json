@@ -1,23 +1,5 @@
 [
  {
-  "away": "Ratchaburi FC",
-  "home": "Ayutthaya FC",
-  "id": "Ayutthaya FC|Ratchaburi FC|20261230T090",
-  "league": "Thailande - League Cup",
-  "prob": "36/26/38",
-  "tip": "Victoire a l exterieur (36/26/38 %) - score prevu 0 - 1",
-  "ts": "2026-12-30T09:00"
- },
- {
-  "away": "Perth Glory",
-  "home": "Brisbane Roar",
-  "id": "Brisbane Roar|Perth Glory|20261230T094",
-  "league": "Australie - A-League",
-  "prob": "47/35/18",
-  "tip": "Victoire a domicile (47/35/18 %) - score prevu 2 - 1",
-  "ts": "2026-12-30T09:40"
- },
- {
   "away": "Port FC",
   "home": "Chiangrai United",
   "id": "Chiangrai United|Port FC|20261230T120",
@@ -153,15 +135,6 @@
   "ts": "2026-12-30T13:30"
  },
  {
-  "away": "Al Jabalain",
-  "home": "Damak",
-  "id": "Damak|Al Jabalain|20261230T134",
-  "league": "Arabie saoudite - D2",
-  "prob": "26/38/36",
-  "tip": "Match nul (26/38/36 %) - score prevu 1 - 1",
-  "ts": "2026-12-30T13:40"
- },
- {
   "away": "Ibri Club",
   "home": "Oman Club",
   "id": "Oman Club|Ibri Club|20261230T134",
@@ -169,6 +142,24 @@
   "prob": "33/37/31",
   "tip": "Match nul (33/37/31 %) - score prevu 2 - 2",
   "ts": "2026-12-30T13:45"
+ },
+ {
+  "away": "Ittihad Kalba",
+  "home": "Al Ahli Dubai",
+  "id": "Al Ahli Dubai|Ittihad Kalba|20261230T135",
+  "league": "Emirats arabes unis - Pro League",
+  "prob": "50/32/18",
+  "tip": "Victoire a domicile (50/32/18 %) - score prevu 2 - 1",
+  "ts": "2026-12-30T13:55"
+ },
+ {
+  "away": "Hatta Club",
+  "home": "Wahda Abu Dhabi",
+  "id": "Wahda Abu Dhabi|Hatta Club|20261230T135",
+  "league": "Emirats arabes unis - Pro League",
+  "prob": "59/18/23",
+  "tip": "Victoire a domicile (59/18/23 %) - score prevu 3 - 1",
+  "ts": "2026-12-30T13:55"
  },
  {
   "away": "Fanja Club",
@@ -252,6 +243,15 @@
   "ts": "2026-12-30T14:00"
  },
  {
+  "away": "Amagaju",
+  "home": "Al Hilal Al Sudani",
+  "id": "Al Hilal Al Sudani|Amagaju|20261230T140",
+  "league": "Rwanda - Premier League",
+  "prob": "67/20/13",
+  "tip": "Victoire a domicile (67/20/13 %) - score prevu 4 - 0",
+  "ts": "2026-12-30T14:00"
+ },
+ {
   "away": "Zawra'a Baghdad",
   "home": "Naft SC Baghdad",
   "id": "Naft SC Baghdad|Zawra'a Baghdad|20261230T143",
@@ -324,6 +324,15 @@
   "ts": "2026-12-30T16:15"
  },
  {
+  "away": "Baniyas",
+  "home": "Jazira Abu Dhabi",
+  "id": "Jazira Abu Dhabi|Baniyas|20261230T164",
+  "league": "Emirats arabes unis - Pro League",
+  "prob": "58/20/22",
+  "tip": "Victoire a domicile (58/20/22 %) - score prevu 3 - 1",
+  "ts": "2026-12-30T16:45"
+ },
+ {
   "away": "Raja Casablanca",
   "home": "Wydad Temara",
   "id": "Wydad Temara|Raja Casablanca|20261230T170",
@@ -357,15 +366,6 @@
   "league": "Irak - D1",
   "prob": "30/39/31",
   "tip": "Match nul (30/39/31 %) - score prevu 1 - 1",
-  "ts": "2026-12-30T17:00"
- },
- {
-  "away": "Azam",
-  "home": "Young Africans",
-  "id": "Young Africans|Azam|20261230T170",
-  "league": "Tanzanie - D1",
-  "prob": "40/29/31",
-  "tip": "Victoire a domicile (40/29/31 %) - score prevu 2 - 1",
   "ts": "2026-12-30T17:00"
  }
 ]
