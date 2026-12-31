@@ -36,6 +36,24 @@
   "ts": "2026-12-31T09:00"
  },
  {
+  "away": "Adelaide United",
+  "home": "Auckland",
+  "id": "Auckland|Adelaide United|20270101T050",
+  "league": "Australie - A-League",
+  "prob": "48/39/12",
+  "tip": "Victoire a domicile (48/39/12 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T05:00"
+ },
+ {
+  "away": "NBE",
+  "home": "Pyramids",
+  "id": "Pyramids|NBE|20261231T140",
+  "league": "Egypte - Coupe",
+  "prob": "55/31/14",
+  "tip": "Victoire a domicile (55/31/14 %) - score prevu 1 - 0",
+  "ts": "2026-12-31T14:00"
+ },
+ {
   "away": "ENPPI Cairo",
   "home": "Zamalek SC",
   "id": "Zamalek SC|ENPPI Cairo|20261231T140",
@@ -43,15 +61,6 @@
   "prob": "54/27/19",
   "tip": "Victoire a domicile (54/27/19 %) - score prevu 1 - 0",
   "ts": "2026-12-31T14:00"
- },
- {
-  "away": "NBE",
-  "home": "Pyramids",
-  "id": "Pyramids|NBE|20261231T160",
-  "league": "Egypte - Coupe",
-  "prob": "55/31/14",
-  "tip": "Victoire a domicile (55/31/14 %) - score prevu 1 - 0",
-  "ts": "2026-12-31T16:00"
  },
  {
   "away": "Dairut SC",
