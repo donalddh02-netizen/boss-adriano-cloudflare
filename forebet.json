@@ -1,101 +1,11 @@
 [
  {
-  "away": "Nouadhibou",
-  "home": "Police",
-  "id": "Police|Nouadhibou|20261230T205",
-  "league": "Mauritanie - D1",
-  "prob": "22/40/38",
-  "tip": "Match nul (22/40/38 %) - score prevu 1 - 1",
-  "ts": "2026-12-30T20:50"
- },
- {
-  "away": "Montego Bay Utd",
-  "home": "Dunbeholden FC",
-  "id": "Dunbeholden FC|Montego Bay Utd|20261230T210",
-  "league": "Jamaique - Premier League",
-  "prob": "29/15/57",
-  "tip": "Victoire a l exterieur (29/15/57 %) - score prevu 1 - 2",
-  "ts": "2026-12-30T21:00"
- },
- {
-  "away": "Treasure Beach",
-  "home": "Humble Lions",
-  "id": "Humble Lions|Treasure Beach|20261230T210",
-  "league": "Jamaique - Premier League",
-  "prob": "49/28/23",
-  "tip": "Victoire a domicile (49/28/23 %) - score prevu 2 - 1",
-  "ts": "2026-12-30T21:00"
- },
- {
-  "away": "Maghreb Fès",
-  "home": "Difaâ El Jadidi",
-  "id": "Difaâ El Jadidi|Maghreb Fès|20261230T210",
-  "league": "Maroc - Botola Pro",
-  "prob": "17/48/35",
-  "tip": "Match nul (17/48/35 %) - score prevu 1 - 1",
-  "ts": "2026-12-30T21:00"
- },
- {
-  "away": "FUS Rabat",
-  "home": "RSB Berkane",
-  "id": "RSB Berkane|FUS Rabat|20261230T210",
-  "league": "Maroc - Botola Pro",
-  "prob": "28/53/19",
-  "tip": "Match nul (28/53/19 %) - score prevu 1 - 1",
-  "ts": "2026-12-30T21:00"
- },
- {
-  "away": "Liverpool",
-  "home": "Aston Villa",
-  "id": "Aston Villa|Liverpool|20261230T211",
-  "league": "Angleterre - Premier League",
-  "prob": "21/43/36",
-  "tip": "Match nul (21/43/36 %) - score prevu 2 - 2",
-  "ts": "2026-12-30T21:15"
- },
- {
-  "away": "Chelsea",
-  "home": "Ipswich Town",
-  "id": "Ipswich Town|Chelsea|20261230T211",
-  "league": "Angleterre - Premier League",
-  "prob": "21/28/51",
-  "tip": "Victoire a l exterieur (21/28/51 %) - score prevu 1 - 3",
-  "ts": "2026-12-30T21:15"
- },
- {
-  "away": "FC Alverca",
-  "home": "GD Estoril",
-  "id": "GD Estoril|FC Alverca|20261230T211",
-  "league": "Portugal - Liga Portugal",
-  "prob": "31/33/36",
-  "tip": "Victoire a l exterieur (31/33/36 %) - score prevu 1 - 2",
-  "ts": "2026-12-30T21:15"
- },
- {
-  "away": "Uniao Leiria",
-  "home": "Lusitânia FC",
-  "id": "Lusitânia FC|Uniao Leiria|20261230T211",
-  "league": "Portugal - Liga Portugal 2",
-  "prob": "38/43/19",
-  "tip": "Match nul (38/43/19 %) - score prevu 1 - 1",
-  "ts": "2026-12-30T21:15"
- },
- {
-  "away": "Chapelton",
-  "home": "Waterhouse FC",
-  "id": "Waterhouse FC|Chapelton|20261231T000",
-  "league": "Jamaique - Premier League",
-  "prob": "56/27/17",
-  "tip": "Victoire a domicile (56/27/17 %) - score prevu 3 - 0",
-  "ts": "2026-12-31T00:00"
- },
- {
-  "away": "Saprissa",
-  "home": "CS Cartaginés",
-  "id": "CS Cartaginés|Saprissa|20261231T030",
-  "league": "Costa Rica - D1",
-  "prob": "39/26/35",
-  "tip": "Victoire a domicile (39/26/35 %) - score prevu 1 - 0",
-  "ts": "2026-12-31T03:00"
+  "away": "Melbourne City W",
+  "home": "Central Coast Mariners W",
+  "id": "Central Coast Mariners W|Melbourne City W|20261231T061",
+  "league": "Australie - W-League",
+  "prob": "27/42/32",
+  "tip": "Match nul (27/42/32 %) - score prevu 1 - 1",
+  "ts": "2026-12-31T06:15"
  }
 ]
