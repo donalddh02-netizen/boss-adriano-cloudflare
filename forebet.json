@@ -9,6 +9,15 @@
   "ts": "2027-01-01T05:00"
  },
  {
+  "away": "Macarthur FC",
+  "home": "WS Wanderers",
+  "id": "WS Wanderers|Macarthur FC|20270101T090",
+  "league": "Australie - A-League",
+  "prob": "31/35/34",
+  "tip": "Match nul (31/35/34 %) - score prevu 2 - 2",
+  "ts": "2027-01-01T09:00"
+ },
+ {
   "away": "Wellington Phoenix W",
   "home": "Newcastle Jets W",
   "id": "Newcastle Jets W|Wellington Phoenix W|20270101T070",
@@ -18,49 +27,31 @@
   "ts": "2027-01-01T07:00"
  },
  {
-  "away": "Maccabi Nujeidat Ahmed",
-  "home": "Beitar Nahariya",
-  "id": "Beitar Nahariya|Maccabi Nujeidat Ahmed|20261231T180",
-  "league": "Israel - D3",
-  "prob": "39/47/14",
-  "tip": "Match nul (39/47/14 %) - score prevu 1 - 1",
-  "ts": "2026-12-31T18:00"
+  "away": "PWD Sports Club",
+  "home": "Arambagh KS",
+  "id": "Arambagh KS|PWD Sports Club|20270101T093",
+  "league": "Bangladesh - Premier League",
+  "prob": "42/37/22",
+  "tip": "Victoire a domicile (42/37/22 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T09:30"
  },
  {
-  "away": "Mount Pleasant",
-  "home": "Cavalier FC",
-  "id": "Cavalier FC|Mount Pleasant|20261231T210",
-  "league": "Jamaique - Premier League",
-  "prob": "21/25/54",
-  "tip": "Victoire a l exterieur (21/25/54 %) - score prevu 1 - 2",
-  "ts": "2026-12-31T21:00"
+  "away": "Brothers Union",
+  "home": "MSC Limited Dhaka",
+  "id": "MSC Limited Dhaka|Brothers Union|20270101T093",
+  "league": "Bangladesh - Premier League",
+  "prob": "55/26/19",
+  "tip": "Victoire a domicile (55/26/19 %) - score prevu 2 - 0",
+  "ts": "2027-01-01T09:30"
  },
  {
-  "away": "Arnett Gardens",
-  "home": "Portmore United",
-  "id": "Portmore United|Arnett Gardens|20261231T210",
-  "league": "Jamaique - Premier League",
-  "prob": "37/39/24",
-  "tip": "Match nul (37/39/24 %) - score prevu 1 - 1",
-  "ts": "2026-12-31T21:00"
- },
- {
-  "away": "Molynes United",
-  "home": "Racing United",
-  "id": "Racing United|Molynes United|20261231T210",
-  "league": "Jamaique - Premier League",
+  "away": "Eastern AA",
+  "home": "North District",
+  "id": "North District|Eastern AA|20270101T080",
+  "league": "Hong Kong - Premier League",
   "prob": "40/27/33",
-  "tip": "Victoire a domicile (40/27/33 %) - score prevu 2 - 1",
-  "ts": "2026-12-31T21:00"
- },
- {
-  "away": "Tru-Juice",
-  "home": "Tivoli Gardens",
-  "id": "Tivoli Gardens|Tru-Juice|20261231T210",
-  "league": "Jamaique - Premier League",
-  "prob": "38/21/41",
-  "tip": "Victoire a l exterieur (38/21/41 %) - score prevu 1 - 2",
-  "ts": "2026-12-31T21:00"
+  "tip": "Victoire a domicile (40/27/33 %) - score prevu 3 - 1",
+  "ts": "2027-01-01T08:00"
  },
  {
   "away": "Gamba Osaka",
@@ -70,23 +61,5 @@
   "prob": "28/42/30",
   "tip": "Match nul (28/42/30 %) - score prevu 1 - 1",
   "ts": "2027-01-01T05:45"
- },
- {
-  "away": "AS Douanes (MTN)",
-  "home": "Nouakchott Academie",
-  "id": "Nouakchott Academie|AS Douanes (MTN)|20261231T180",
-  "league": "Mauritanie - D1",
-  "prob": "14/37/50",
-  "tip": "Victoire a l exterieur (14/37/50 %) - score prevu 1 - 2",
-  "ts": "2026-12-31T18:00"
- },
- {
-  "away": "SNIM",
-  "home": "Gendrim",
-  "id": "Gendrim|SNIM|20261231T205",
-  "league": "Mauritanie - D1",
-  "prob": "39/41/20",
-  "tip": "Match nul (39/41/20 %) - score prevu 1 - 1",
-  "ts": "2026-12-31T20:50"
  }
 ]
