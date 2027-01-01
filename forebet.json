@@ -1,12 +1,30 @@
 [
  {
-  "away": "Wolverhampton",
-  "home": "Millwall",
-  "id": "Millwall|Wolverhampton|20270101T133",
+  "away": "Portsmouth",
+  "home": "Birmingham City",
+  "id": "Birmingham City|Portsmouth|20270101T160",
   "league": "Angleterre - Championship",
-  "prob": "20/38/42",
-  "tip": "Victoire a l exterieur (20/38/42 %) - score prevu 1 - 2",
-  "ts": "2027-01-01T13:30"
+  "prob": "47/30/23",
+  "tip": "Victoire a domicile (47/30/23 %) - score prevu 3 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "West Ham",
+  "home": "Bristol City",
+  "id": "Bristol City|West Ham|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "15/29/57",
+  "tip": "Victoire a l exterieur (15/29/57 %) - score prevu 0 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Blackburn Rovers",
+  "home": "Derby County",
+  "id": "Derby County|Blackburn Rovers|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "34/34/32",
+  "tip": "Victoire a domicile (34/34/32 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T16:00"
  },
  {
   "away": "Preston North End",
@@ -72,13 +90,148 @@
   "ts": "2027-01-01T16:00"
  },
  {
-  "away": "Al Fateh (KSA)",
-  "home": "Abha Club",
-  "id": "Abha Club|Al Fateh (KSA)|20270101T135",
-  "league": "Arabie saoudite - Pro League",
-  "prob": "38/33/29",
-  "tip": "Victoire a domicile (38/33/29 %) - score prevu 2 - 1",
-  "ts": "2027-01-01T13:50"
+  "away": "Peterborough",
+  "home": "AFC Wimbledon",
+  "id": "AFC Wimbledon|Peterborough|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "29/44/27",
+  "tip": "Match nul (29/44/27 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Notts County",
+  "home": "Barnsley",
+  "id": "Barnsley|Notts County|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "14/40/46",
+  "tip": "Victoire a l exterieur (14/40/46 %) - score prevu 1 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Doncaster Rovers",
+  "home": "Blackpool",
+  "id": "Blackpool|Doncaster Rovers|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "28/29/43",
+  "tip": "Victoire a l exterieur (28/29/43 %) - score prevu 0 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Stevenage",
+  "home": "Bromley FC",
+  "id": "Bromley FC|Stevenage|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "29/31/40",
+  "tip": "Victoire a l exterieur (29/31/40 %) - score prevu 1 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Oxford United",
+  "home": "Leyton Orient",
+  "id": "Leyton Orient|Oxford United|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "34/28/38",
+  "tip": "Victoire a l exterieur (34/28/38 %) - score prevu 0 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Milton Keynes Dons",
+  "home": "Reading",
+  "id": "Reading|Milton Keynes Dons|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "32/43/25",
+  "tip": "Match nul (32/43/25 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Huddersfield",
+  "home": "Sheffield Wednesday",
+  "id": "Sheffield Wednesday|Huddersfield|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "20/41/39",
+  "tip": "Match nul (20/41/39 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Bradford City",
+  "home": "Wigan Athletic",
+  "id": "Wigan Athletic|Bradford City|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "25/33/42",
+  "tip": "Victoire a l exterieur (25/33/42 %) - score prevu 0 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Leicester City",
+  "home": "Wycombe",
+  "id": "Wycombe|Leicester City|20270101T160",
+  "league": "Angleterre - League One",
+  "prob": "30/32/38",
+  "tip": "Victoire a l exterieur (30/32/38 %) - score prevu 0 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Oldham Athletic",
+  "home": "Crewe Alexandra",
+  "id": "Crewe Alexandra|Oldham Athletic|20270101T160",
+  "league": "Angleterre - League Two",
+  "prob": "39/38/24",
+  "tip": "Victoire a domicile (39/38/24 %) - score prevu 1 - 0",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Tranmere Rovers",
+  "home": "Grimsby Town",
+  "id": "Grimsby Town|Tranmere Rovers|20270101T160",
+  "league": "Angleterre - League Two",
+  "prob": "28/40/32",
+  "tip": "Match nul (28/40/32 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Barnet",
+  "home": "Newport County",
+  "id": "Newport County|Barnet|20270101T160",
+  "league": "Angleterre - League Two",
+  "prob": "25/38/37",
+  "tip": "Match nul (25/38/37 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Fleetwood Town",
+  "home": "Port Vale",
+  "id": "Port Vale|Fleetwood Town|20270101T160",
+  "league": "Angleterre - League Two",
+  "prob": "32/41/27",
+  "tip": "Match nul (32/41/27 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Chesterfield",
+  "home": "Rochdale",
+  "id": "Rochdale|Chesterfield|20270101T160",
+  "league": "Angleterre - League Two",
+  "prob": "31/23/46",
+  "tip": "Victoire a l exterieur (31/23/46 %) - score prevu 1 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Cheltenham",
+  "home": "Walsall FC",
+  "id": "Walsall FC|Cheltenham|20270101T160",
+  "league": "Angleterre - League Two",
+  "prob": "47/27/26",
+  "tip": "Victoire a domicile (47/27/26 %) - score prevu 2 - 0",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Salford City",
+  "home": "York City",
+  "id": "York City|Salford City|20270101T160",
+  "league": "Angleterre - League Two",
+  "prob": "36/35/30",
+  "tip": "Victoire a domicile (36/35/30 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T16:00"
  },
  {
   "away": "Al Ahli",
@@ -88,33 +241,6 @@
   "prob": "23/25/52",
   "tip": "Victoire a l exterieur (23/25/52 %) - score prevu 0 - 1",
   "ts": "2027-01-01T15:00"
- },
- {
-  "away": "Dikhil",
-  "home": "Gendarmerie Nationale",
-  "id": "Gendarmerie Nationale|Dikhil|20270101T130",
-  "league": "Djibouti - Premier League",
-  "prob": "25/38/37",
-  "tip": "Match nul (25/38/37 %) - score prevu 1 - 1",
-  "ts": "2027-01-01T13:00"
- },
- {
-  "away": "Arta",
-  "home": "ASAS Djibouti T\u00e9l\u00e9com",
-  "id": "ASAS Djibouti T\u00e9l\u00e9com|Arta|20270101T150",
-  "league": "Djibouti - Premier League",
-  "prob": "28/23/49",
-  "tip": "Victoire a l exterieur (28/23/49 %) - score prevu 1 - 2",
-  "ts": "2027-01-01T15:00"
- },
- {
-  "away": "Adama Kenema",
-  "home": "Defence Force",
-  "id": "Defence Force|Adama Kenema|20270101T133",
-  "league": "Ethiopie - Premier League",
-  "prob": "21/52/27",
-  "tip": "Match nul (21/52/27 %) - score prevu 0 - 0",
-  "ts": "2027-01-01T13:30"
  },
  {
   "away": "Awassa Kenema",
@@ -144,57 +270,12 @@
   "ts": "2027-01-01T14:30"
  },
  {
-  "away": "Hapoel Ironi Arraba",
-  "home": "FC Karmiel Safed",
-  "id": "FC Karmiel Safed|Hapoel Ironi Arraba|20270101T120",
-  "league": "Israel - Liga Alef",
-  "prob": "62/23/14",
-  "tip": "Victoire a domicile (62/23/14 %) - score prevu 2 - 0",
-  "ts": "2027-01-01T12:00"
- },
- {
-  "away": "Hapoel Bnei Musmus",
-  "home": "Ironi Baka El Garbiya",
-  "id": "Ironi Baka El Garbiya|Hapoel Bnei Musmus|20270101T120",
-  "league": "Israel - Liga Alef",
-  "prob": "33/52/15",
-  "tip": "Match nul (33/52/15 %) - score prevu 1 - 1",
-  "ts": "2027-01-01T12:00"
- },
- {
-  "away": "Maccabi Neve Sha'anan",
-  "home": "Tzeirey Tamra",
-  "id": "Tzeirey Tamra|Maccabi Neve Sha'anan|20270101T120",
-  "league": "Israel - Liga Alef",
-  "prob": "27/28/45",
-  "tip": "Victoire a l exterieur (27/28/45 %) - score prevu 1 - 3",
-  "ts": "2027-01-01T12:00"
- },
- {
-  "away": "Maccabi Kabilio Jaffa",
-  "home": "Ahi Nazareth",
-  "id": "Ahi Nazareth|Maccabi Kabilio Jaffa|20270101T140",
-  "league": "Israel - Liga Leumit",
-  "prob": "49/20/31",
-  "tip": "Victoire a domicile (49/20/31 %) - score prevu 3 - 2",
-  "ts": "2027-01-01T14:00"
- },
- {
   "away": "Hapoel Acre",
   "home": "Bnei Yehuda",
   "id": "Bnei Yehuda|Hapoel Acre|20270101T140",
   "league": "Israel - Liga Leumit",
   "prob": "64/27/10",
   "tip": "Victoire a domicile (64/27/10 %) - score prevu 2 - 1",
-  "ts": "2027-01-01T14:00"
- },
- {
-  "away": "Maccabi Herzliya",
-  "home": "Hapoel Kfar Saba",
-  "id": "Hapoel Kfar Saba|Maccabi Herzliya|20270101T140",
-  "league": "Israel - Liga Leumit",
-  "prob": "30/33/37",
-  "tip": "Victoire a l exterieur (30/33/37 %) - score prevu 0 - 2",
   "ts": "2027-01-01T14:00"
  },
  {
@@ -214,15 +295,6 @@
   "prob": "35/50/15",
   "tip": "Match nul (35/50/15 %) - score prevu 1 - 1",
   "ts": "2027-01-01T14:00"
- },
- {
-  "away": "Al Sharara",
-  "home": "Al Batnan",
-  "id": "Al Batnan|Al Sharara|20270101T133",
-  "league": "Libye - Premier League",
-  "prob": "39/37/24",
-  "tip": "Victoire a domicile (39/37/24 %) - score prevu 1 - 0",
-  "ts": "2027-01-01T13:30"
  },
  {
   "away": "Al Taawun (LIB)",
@@ -277,59 +349,5 @@
   "prob": "43/24/33",
   "tip": "Victoire a domicile (43/24/33 %) - score prevu 3 - 1",
   "ts": "2027-01-01T14:15"
- },
- {
-  "away": "Taliya Hama",
-  "home": "Foutoua Club",
-  "id": "Foutoua Club|Taliya Hama|20270101T130",
-  "league": "Syrie - Premier League",
-  "prob": "23/42/35",
-  "tip": "Match nul (23/42/35 %) - score prevu 1 - 1",
-  "ts": "2027-01-01T13:00"
- },
- {
-  "away": "Jaish Damascus",
-  "home": "Hurriya Aleppo",
-  "id": "Hurriya Aleppo|Jaish Damascus|20270101T130",
-  "league": "Syrie - Premier League",
-  "prob": "44/26/30",
-  "tip": "Victoire a domicile (44/26/30 %) - score prevu 2 - 1",
-  "ts": "2027-01-01T13:00"
- },
- {
-  "away": "Jihad (SYR)",
-  "home": "Nawa'ir Hama",
-  "id": "Nawa'ir Hama|Jihad (SYR)|20270101T130",
-  "league": "Syrie - Premier League",
-  "prob": "49/31/20",
-  "tip": "Victoire a domicile (49/31/20 %) - score prevu 3 - 1",
-  "ts": "2027-01-01T13:00"
- },
- {
-  "away": "Wahda Damascus",
-  "home": "Tishreen SC",
-  "id": "Tishreen SC|Wahda Damascus|20270101T130",
-  "league": "Syrie - Premier League",
-  "prob": "34/46/20",
-  "tip": "Match nul (34/46/20 %) - score prevu 1 - 1",
-  "ts": "2027-01-01T13:00"
- },
- {
-  "away": "Karamah",
-  "home": "Wathba Homs",
-  "id": "Wathba Homs|Karamah|20270101T130",
-  "league": "Syrie - Premier League",
-  "prob": "18/42/40",
-  "tip": "Match nul (18/42/40 %) - score prevu 1 - 1",
-  "ts": "2027-01-01T13:00"
- },
- {
-  "away": "Mbeya City",
-  "home": "Coastal Union",
-  "id": "Coastal Union|Mbeya City|20270101T140",
-  "league": "Tanzanie - Premier League",
-  "prob": "27/40/33",
-  "tip": "Match nul (27/40/33 %) - score prevu 1 - 1",
-  "ts": "2027-01-01T14:00"
  }
 ]
