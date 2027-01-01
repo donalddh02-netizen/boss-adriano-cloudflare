@@ -9,6 +9,69 @@
   "ts": "2027-01-01T13:30"
  },
  {
+  "away": "Preston North End",
+  "home": "Middlesbrough",
+  "id": "Middlesbrough|Preston North End|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "60/25/15",
+  "tip": "Victoire a domicile (60/25/15 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Lincoln City",
+  "home": "Norwich City",
+  "id": "Norwich City|Lincoln City|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "46/39/15",
+  "tip": "Victoire a domicile (46/39/15 %) - score prevu 2 - 0",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Cardiff City",
+  "home": "Southampton",
+  "id": "Southampton|Cardiff City|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "41/28/31",
+  "tip": "Victoire a domicile (41/28/31 %) - score prevu 3 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Charlton Athletic",
+  "home": "Swansea City",
+  "id": "Swansea City|Charlton Athletic|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "48/37/15",
+  "tip": "Victoire a domicile (48/37/15 %) - score prevu 2 - 0",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "QPR",
+  "home": "Watford",
+  "id": "Watford|QPR|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "32/37/30",
+  "tip": "Match nul (32/37/30 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Stoke City",
+  "home": "West Bromwich",
+  "id": "West Bromwich|Stoke City|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "33/36/32",
+  "tip": "Match nul (33/36/32 %) - score prevu 2 - 2",
+  "ts": "2027-01-01T16:00"
+ },
+ {
+  "away": "Bolton Wanderers",
+  "home": "Wrexham FC",
+  "id": "Wrexham FC|Bolton Wanderers|20270101T160",
+  "league": "Angleterre - Championship",
+  "prob": "33/36/31",
+  "tip": "Match nul (33/36/31 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T16:00"
+ },
+ {
   "away": "Al Fateh (KSA)",
   "home": "Abha Club",
   "id": "Abha Club|Al Fateh (KSA)|20270101T135",
@@ -27,60 +90,6 @@
   "ts": "2027-01-01T15:00"
  },
  {
-  "away": "Macarthur FC",
-  "home": "WS Wanderers",
-  "id": "WS Wanderers|Macarthur FC|20270101T090",
-  "league": "Australie - A-League",
-  "prob": "31/35/34",
-  "tip": "Match nul (31/35/34 %) - score prevu 2 - 2",
-  "ts": "2027-01-01T09:00"
- },
- {
-  "away": "Wellington Phoenix W",
-  "home": "Newcastle Jets W",
-  "id": "Newcastle Jets W|Wellington Phoenix W|20270101T070",
-  "league": "Australie feminine - A-League Women",
-  "prob": "30/13/57",
-  "tip": "Victoire a l exterieur (30/13/57 %) - score prevu 0 - 2",
-  "ts": "2027-01-01T07:00"
- },
- {
-  "away": "PWD Sports Club",
-  "home": "Arambagh KS",
-  "id": "Arambagh KS|PWD Sports Club|20270101T093",
-  "league": "Bangladesh - Premier League",
-  "prob": "42/37/22",
-  "tip": "Victoire a domicile (42/37/22 %) - score prevu 2 - 1",
-  "ts": "2027-01-01T09:30"
- },
- {
-  "away": "Bashundhara Kings",
-  "home": "Bangladesh Police",
-  "id": "Bangladesh Police|Bashundhara Kings|20270101T093",
-  "league": "Bangladesh - Premier League",
-  "prob": "20/31/50",
-  "tip": "Victoire a l exterieur (20/31/50 %) - score prevu 1 - 3",
-  "ts": "2027-01-01T09:30"
- },
- {
-  "away": "Chattogram",
-  "home": "Fakirerpool",
-  "id": "Fakirerpool|Chattogram|20270101T093",
-  "league": "Bangladesh - Premier League",
-  "prob": "41/18/40",
-  "tip": "Victoire a domicile (41/18/40 %) - score prevu 2 - 1",
-  "ts": "2027-01-01T09:30"
- },
- {
-  "away": "Brothers Union",
-  "home": "MSC Limited Dhaka",
-  "id": "MSC Limited Dhaka|Brothers Union|20270101T093",
-  "league": "Bangladesh - Premier League",
-  "prob": "55/26/19",
-  "tip": "Victoire a domicile (55/26/19 %) - score prevu 2 - 0",
-  "ts": "2027-01-01T09:30"
- },
- {
   "away": "Dikhil",
   "home": "Gendarmerie Nationale",
   "id": "Gendarmerie Nationale|Dikhil|20270101T130",
@@ -91,8 +100,8 @@
  },
  {
   "away": "Arta",
-  "home": "ASAS Djibouti Télécom",
-  "id": "ASAS Djibouti Télécom|Arta|20270101T150",
+  "home": "ASAS Djibouti T\u00e9l\u00e9com",
+  "id": "ASAS Djibouti T\u00e9l\u00e9com|Arta|20270101T150",
   "league": "Djibouti - Premier League",
   "prob": "28/23/49",
   "tip": "Victoire a l exterieur (28/23/49 %) - score prevu 1 - 2",
@@ -117,15 +126,6 @@
   "ts": "2027-01-01T14:00"
  },
  {
-  "away": "Eastern AA",
-  "home": "North District",
-  "id": "North District|Eastern AA|20270101T080",
-  "league": "Hong Kong - Premier League",
-  "prob": "40/27/33",
-  "tip": "Victoire a domicile (40/27/33 %) - score prevu 3 - 1",
-  "ts": "2027-01-01T08:00"
- },
- {
   "away": "Diyala FC",
   "home": "Ghaz Al Shamal SC",
   "id": "Ghaz Al Shamal SC|Diyala FC|20270101T143",
@@ -142,42 +142,6 @@
   "prob": "17/19/64",
   "tip": "Victoire a l exterieur (17/19/64 %) - score prevu 1 - 2",
   "ts": "2027-01-01T14:30"
- },
- {
-  "away": "Nordia Jerusalem",
-  "home": "Hapoel Azor",
-  "id": "Hapoel Azor|Nordia Jerusalem|20270101T110",
-  "league": "Israel - Liga Alef",
-  "prob": "52/27/21",
-  "tip": "Victoire a domicile (52/27/21 %) - score prevu 2 - 0",
-  "ts": "2027-01-01T11:00"
- },
- {
-  "away": "Hapoel Holon",
-  "home": "Hapoel Hadera",
-  "id": "Hapoel Hadera|Hapoel Holon|20270101T112",
-  "league": "Israel - Liga Alef",
-  "prob": "32/39/29",
-  "tip": "Match nul (32/39/29 %) - score prevu 1 - 1",
-  "ts": "2027-01-01T11:20"
- },
- {
-  "away": "M. Kiryat Ata-Bialik",
-  "home": "FC Tira",
-  "id": "FC Tira|M. Kiryat Ata-Bialik|20270101T112",
-  "league": "Israel - Liga Alef",
-  "prob": "58/26/16",
-  "tip": "Victoire a domicile (58/26/16 %) - score prevu 2 - 1",
-  "ts": "2027-01-01T11:25"
- },
- {
-  "away": "Ironi Nesher",
-  "home": "FC Nazareth Ilit",
-  "id": "FC Nazareth Ilit|Ironi Nesher|20270101T113",
-  "league": "Israel - Liga Alef",
-  "prob": "41/33/25",
-  "tip": "Victoire a domicile (41/33/25 %) - score prevu 3 - 1",
-  "ts": "2027-01-01T11:30"
  },
  {
   "away": "Hapoel Ironi Arraba",
@@ -252,15 +216,6 @@
   "ts": "2027-01-01T14:00"
  },
  {
-  "away": "Gamba Osaka",
-  "home": "Kashima Antlers",
-  "id": "Kashima Antlers|Gamba Osaka|20270101T054",
-  "league": "Japon - Coupe du Japon",
-  "prob": "28/42/30",
-  "tip": "Match nul (28/42/30 %) - score prevu 1 - 1",
-  "ts": "2027-01-01T05:45"
- },
- {
   "away": "Al Sharara",
   "home": "Al Batnan",
   "id": "Al Batnan|Al Sharara|20270101T133",
@@ -288,13 +243,13 @@
   "ts": "2027-01-01T14:30"
  },
  {
-  "away": "Yangon United",
-  "home": "Sagaing United",
-  "id": "Sagaing United|Yangon United|20270101T100",
-  "league": "Myanmar - National League",
-  "prob": "15/22/64",
-  "tip": "Victoire a l exterieur (15/22/64 %) - score prevu 1 - 3",
-  "ts": "2027-01-01T10:00"
+  "away": "Haverfordwest",
+  "home": "Briton Ferry",
+  "id": "Briton Ferry|Haverfordwest|20270101T153",
+  "league": "Pays de Galles - Cymru Premier",
+  "prob": "34/29/38",
+  "tip": "Victoire a l exterieur (34/29/38 %) - score prevu 1 - 2",
+  "ts": "2027-01-01T15:30"
  },
  {
   "away": "Llandudno",
