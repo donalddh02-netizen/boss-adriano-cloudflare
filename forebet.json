@@ -43,5 +43,23 @@
   "prob": "17/22/61",
   "tip": "Victoire a l exterieur (17/22/61 %) - score prevu 0 - 1",
   "ts": "2027-01-02T02:00"
+ },
+ {
+  "away": "Taipei Bear W",
+  "home": "Taichung Blue Whale W",
+  "id": "Taichung Blue Whale W|Taipei Bear W|20270102T0230",
+  "league": "Taiwan - Football Premier League Women",
+  "prob": "61/26/13",
+  "tip": "Victoire a domicile (61/26/13 %) - score prevu 3 - 0",
+  "ts": "2027-01-02T02:30"
+ },
+ {
+  "away": "Rahmatganj MFS",
+  "home": "Dhaka Wanderers",
+  "id": "Dhaka Wanderers|Rahmatganj MFS|20270102T0330",
+  "league": "Bangladesh - Premier League",
+  "prob": "13/21/66",
+  "tip": "Victoire a l exterieur (13/21/66 %) - score prevu 1 - 4",
+  "ts": "2027-01-02T03:30"
  }
 ]
