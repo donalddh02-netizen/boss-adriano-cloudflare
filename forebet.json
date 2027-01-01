@@ -1,5 +1,32 @@
 [
  {
+  "away": "Wolverhampton",
+  "home": "Millwall",
+  "id": "Millwall|Wolverhampton|20270101T133",
+  "league": "Angleterre - Championship",
+  "prob": "20/38/42",
+  "tip": "Victoire a l exterieur (20/38/42 %) - score prevu 1 - 2",
+  "ts": "2027-01-01T13:30"
+ },
+ {
+  "away": "Al Fateh (KSA)",
+  "home": "Abha Club",
+  "id": "Abha Club|Al Fateh (KSA)|20270101T135",
+  "league": "Arabie saoudite - Pro League",
+  "prob": "38/33/29",
+  "tip": "Victoire a domicile (38/33/29 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T13:50"
+ },
+ {
+  "away": "Al Ahli",
+  "home": "Neom SC",
+  "id": "Neom SC|Al Ahli|20270101T150",
+  "league": "Arabie saoudite - Pro League",
+  "prob": "23/25/52",
+  "tip": "Victoire a l exterieur (23/25/52 %) - score prevu 0 - 1",
+  "ts": "2027-01-01T15:00"
+ },
+ {
   "away": "Adelaide United",
   "home": "Auckland",
   "id": "Auckland|Adelaide United|20270101T050",
@@ -36,6 +63,24 @@
   "ts": "2027-01-01T09:30"
  },
  {
+  "away": "Bashundhara Kings",
+  "home": "Bangladesh Police",
+  "id": "Bangladesh Police|Bashundhara Kings|20270101T093",
+  "league": "Bangladesh - Premier League",
+  "prob": "20/31/50",
+  "tip": "Victoire a l exterieur (20/31/50 %) - score prevu 1 - 3",
+  "ts": "2027-01-01T09:30"
+ },
+ {
+  "away": "Chattogram",
+  "home": "Fakirerpool",
+  "id": "Fakirerpool|Chattogram|20270101T093",
+  "league": "Bangladesh - Premier League",
+  "prob": "41/18/40",
+  "tip": "Victoire a domicile (41/18/40 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T09:30"
+ },
+ {
   "away": "Brothers Union",
   "home": "MSC Limited Dhaka",
   "id": "MSC Limited Dhaka|Brothers Union|20270101T093",
@@ -43,6 +88,42 @@
   "prob": "55/26/19",
   "tip": "Victoire a domicile (55/26/19 %) - score prevu 2 - 0",
   "ts": "2027-01-01T09:30"
+ },
+ {
+  "away": "Dikhil",
+  "home": "Gendarmerie Nationale",
+  "id": "Gendarmerie Nationale|Dikhil|20270101T130",
+  "league": "Djibouti - Premier League",
+  "prob": "25/38/37",
+  "tip": "Match nul (25/38/37 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T13:00"
+ },
+ {
+  "away": "Arta",
+  "home": "ASAS Djibouti Télécom",
+  "id": "ASAS Djibouti Télécom|Arta|20270101T150",
+  "league": "Djibouti - Premier League",
+  "prob": "28/23/49",
+  "tip": "Victoire a l exterieur (28/23/49 %) - score prevu 1 - 2",
+  "ts": "2027-01-01T15:00"
+ },
+ {
+  "away": "Adama Kenema",
+  "home": "Defence Force",
+  "id": "Defence Force|Adama Kenema|20270101T133",
+  "league": "Ethiopie - Premier League",
+  "prob": "21/52/27",
+  "tip": "Match nul (21/52/27 %) - score prevu 0 - 0",
+  "ts": "2027-01-01T13:30"
+ },
+ {
+  "away": "Awassa Kenema",
+  "home": "Halaba Ketema",
+  "id": "Halaba Ketema|Awassa Kenema|20270101T140",
+  "league": "Ethiopie - Premier League",
+  "prob": "40/37/23",
+  "tip": "Victoire a domicile (40/37/23 %) - score prevu 1 - 0",
+  "ts": "2027-01-01T14:00"
  },
  {
   "away": "Eastern AA",
@@ -54,6 +135,132 @@
   "ts": "2027-01-01T08:00"
  },
  {
+  "away": "Diyala FC",
+  "home": "Ghaz Al Shamal SC",
+  "id": "Ghaz Al Shamal SC|Diyala FC|20270101T143",
+  "league": "Irak - Premier League",
+  "prob": "33/42/25",
+  "tip": "Match nul (33/42/25 %) - score prevu 0 - 0",
+  "ts": "2027-01-01T14:30"
+ },
+ {
+  "away": "Glenavon",
+  "home": "H&W Welders",
+  "id": "H&W Welders|Glenavon|20270101T143",
+  "league": "Irlande du Nord - Championship",
+  "prob": "17/19/64",
+  "tip": "Victoire a l exterieur (17/19/64 %) - score prevu 1 - 2",
+  "ts": "2027-01-01T14:30"
+ },
+ {
+  "away": "Nordia Jerusalem",
+  "home": "Hapoel Azor",
+  "id": "Hapoel Azor|Nordia Jerusalem|20270101T110",
+  "league": "Israel - Liga Alef",
+  "prob": "52/27/21",
+  "tip": "Victoire a domicile (52/27/21 %) - score prevu 2 - 0",
+  "ts": "2027-01-01T11:00"
+ },
+ {
+  "away": "Hapoel Holon",
+  "home": "Hapoel Hadera",
+  "id": "Hapoel Hadera|Hapoel Holon|20270101T112",
+  "league": "Israel - Liga Alef",
+  "prob": "32/39/29",
+  "tip": "Match nul (32/39/29 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T11:20"
+ },
+ {
+  "away": "M. Kiryat Ata-Bialik",
+  "home": "FC Tira",
+  "id": "FC Tira|M. Kiryat Ata-Bialik|20270101T112",
+  "league": "Israel - Liga Alef",
+  "prob": "58/26/16",
+  "tip": "Victoire a domicile (58/26/16 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T11:25"
+ },
+ {
+  "away": "Ironi Nesher",
+  "home": "FC Nazareth Ilit",
+  "id": "FC Nazareth Ilit|Ironi Nesher|20270101T113",
+  "league": "Israel - Liga Alef",
+  "prob": "41/33/25",
+  "tip": "Victoire a domicile (41/33/25 %) - score prevu 3 - 1",
+  "ts": "2027-01-01T11:30"
+ },
+ {
+  "away": "Hapoel Ironi Arraba",
+  "home": "FC Karmiel Safed",
+  "id": "FC Karmiel Safed|Hapoel Ironi Arraba|20270101T120",
+  "league": "Israel - Liga Alef",
+  "prob": "62/23/14",
+  "tip": "Victoire a domicile (62/23/14 %) - score prevu 2 - 0",
+  "ts": "2027-01-01T12:00"
+ },
+ {
+  "away": "Hapoel Bnei Musmus",
+  "home": "Ironi Baka El Garbiya",
+  "id": "Ironi Baka El Garbiya|Hapoel Bnei Musmus|20270101T120",
+  "league": "Israel - Liga Alef",
+  "prob": "33/52/15",
+  "tip": "Match nul (33/52/15 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T12:00"
+ },
+ {
+  "away": "Maccabi Neve Sha'anan",
+  "home": "Tzeirey Tamra",
+  "id": "Tzeirey Tamra|Maccabi Neve Sha'anan|20270101T120",
+  "league": "Israel - Liga Alef",
+  "prob": "27/28/45",
+  "tip": "Victoire a l exterieur (27/28/45 %) - score prevu 1 - 3",
+  "ts": "2027-01-01T12:00"
+ },
+ {
+  "away": "Maccabi Kabilio Jaffa",
+  "home": "Ahi Nazareth",
+  "id": "Ahi Nazareth|Maccabi Kabilio Jaffa|20270101T140",
+  "league": "Israel - Liga Leumit",
+  "prob": "49/20/31",
+  "tip": "Victoire a domicile (49/20/31 %) - score prevu 3 - 2",
+  "ts": "2027-01-01T14:00"
+ },
+ {
+  "away": "Hapoel Acre",
+  "home": "Bnei Yehuda",
+  "id": "Bnei Yehuda|Hapoel Acre|20270101T140",
+  "league": "Israel - Liga Leumit",
+  "prob": "64/27/10",
+  "tip": "Victoire a domicile (64/27/10 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T14:00"
+ },
+ {
+  "away": "Maccabi Herzliya",
+  "home": "Hapoel Kfar Saba",
+  "id": "Hapoel Kfar Saba|Maccabi Herzliya|20270101T140",
+  "league": "Israel - Liga Leumit",
+  "prob": "30/33/37",
+  "tip": "Victoire a l exterieur (30/33/37 %) - score prevu 0 - 2",
+  "ts": "2027-01-01T14:00"
+ },
+ {
+  "away": "Hapoel Afula",
+  "home": "Hapoel Raanana",
+  "id": "Hapoel Raanana|Hapoel Afula|20270101T140",
+  "league": "Israel - Liga Leumit",
+  "prob": "28/39/33",
+  "tip": "Match nul (28/39/33 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T14:00"
+ },
+ {
+  "away": "Ironi Modi'in",
+  "home": "Ironi Kiryat Gat",
+  "id": "Ironi Kiryat Gat|Ironi Modi'in|20270101T140",
+  "league": "Israel - Liga Leumit",
+  "prob": "35/50/15",
+  "tip": "Match nul (35/50/15 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T14:00"
+ },
+ {
   "away": "Gamba Osaka",
   "home": "Kashima Antlers",
   "id": "Kashima Antlers|Gamba Osaka|20270101T054",
@@ -61,5 +268,113 @@
   "prob": "28/42/30",
   "tip": "Match nul (28/42/30 %) - score prevu 1 - 1",
   "ts": "2027-01-01T05:45"
+ },
+ {
+  "away": "Al Sharara",
+  "home": "Al Batnan",
+  "id": "Al Batnan|Al Sharara|20270101T133",
+  "league": "Libye - Premier League",
+  "prob": "39/37/24",
+  "tip": "Victoire a domicile (39/37/24 %) - score prevu 1 - 0",
+  "ts": "2027-01-01T13:30"
+ },
+ {
+  "away": "Al Taawun (LIB)",
+  "home": "Al Akhdar SC",
+  "id": "Al Akhdar SC|Al Taawun (LIB)|20270101T140",
+  "league": "Libye - Premier League",
+  "prob": "44/42/14",
+  "tip": "Victoire a domicile (44/42/14 %) - score prevu 1 - 0",
+  "ts": "2027-01-01T14:00"
+ },
+ {
+  "away": "Al Watan",
+  "home": "Al ittihad FC",
+  "id": "Al ittihad FC|Al Watan|20270101T143",
+  "league": "Libye - Premier League",
+  "prob": "39/31/30",
+  "tip": "Victoire a domicile (39/31/30 %) - score prevu 1 - 0",
+  "ts": "2027-01-01T14:30"
+ },
+ {
+  "away": "Yangon United",
+  "home": "Sagaing United",
+  "id": "Sagaing United|Yangon United|20270101T100",
+  "league": "Myanmar - National League",
+  "prob": "15/22/64",
+  "tip": "Victoire a l exterieur (15/22/64 %) - score prevu 1 - 3",
+  "ts": "2027-01-01T10:00"
+ },
+ {
+  "away": "Cambrian & Clydach",
+  "home": "Pen-y-Bont FC",
+  "id": "Pen-y-Bont FC|Cambrian & Clydach|20270101T153",
+  "league": "Pays de Galles - Cymru Premier",
+  "prob": "57/18/25",
+  "tip": "Victoire a domicile (57/18/25 %) - score prevu 3 - 1",
+  "ts": "2027-01-01T15:30"
+ },
+ {
+  "away": "Mesaimeer SC",
+  "home": "Muaither SC",
+  "id": "Muaither SC|Mesaimeer SC|20270101T141",
+  "league": "Qatar - Coupe de l'Emir",
+  "prob": "43/24/33",
+  "tip": "Victoire a domicile (43/24/33 %) - score prevu 3 - 1",
+  "ts": "2027-01-01T14:15"
+ },
+ {
+  "away": "Taliya Hama",
+  "home": "Foutoua Club",
+  "id": "Foutoua Club|Taliya Hama|20270101T130",
+  "league": "Syrie - Premier League",
+  "prob": "23/42/35",
+  "tip": "Match nul (23/42/35 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T13:00"
+ },
+ {
+  "away": "Jaish Damascus",
+  "home": "Hurriya Aleppo",
+  "id": "Hurriya Aleppo|Jaish Damascus|20270101T130",
+  "league": "Syrie - Premier League",
+  "prob": "44/26/30",
+  "tip": "Victoire a domicile (44/26/30 %) - score prevu 2 - 1",
+  "ts": "2027-01-01T13:00"
+ },
+ {
+  "away": "Jihad (SYR)",
+  "home": "Nawa'ir Hama",
+  "id": "Nawa'ir Hama|Jihad (SYR)|20270101T130",
+  "league": "Syrie - Premier League",
+  "prob": "49/31/20",
+  "tip": "Victoire a domicile (49/31/20 %) - score prevu 3 - 1",
+  "ts": "2027-01-01T13:00"
+ },
+ {
+  "away": "Wahda Damascus",
+  "home": "Tishreen SC",
+  "id": "Tishreen SC|Wahda Damascus|20270101T130",
+  "league": "Syrie - Premier League",
+  "prob": "34/46/20",
+  "tip": "Match nul (34/46/20 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T13:00"
+ },
+ {
+  "away": "Karamah",
+  "home": "Wathba Homs",
+  "id": "Wathba Homs|Karamah|20270101T130",
+  "league": "Syrie - Premier League",
+  "prob": "18/42/40",
+  "tip": "Match nul (18/42/40 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T13:00"
+ },
+ {
+  "away": "Mbeya City",
+  "home": "Coastal Union",
+  "id": "Coastal Union|Mbeya City|20270101T140",
+  "league": "Tanzanie - Premier League",
+  "prob": "27/40/33",
+  "tip": "Match nul (27/40/33 %) - score prevu 1 - 1",
+  "ts": "2027-01-01T14:00"
  }
 ]
