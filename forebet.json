@@ -1,380 +1,380 @@
 [
  {
+  "away": "MC Oran",
+  "home": "MB Rouisset",
   "id": "MB Rouisset|MC Oran|20270102T1400",
   "league": "Algérie - Ligue 1",
-  "home": "MB Rouisset",
-  "away": "MC Oran",
-  "ts": "2027-01-02T14:00",
+  "prob": "38/28/34",
   "tip": "Victoire a domicile (38/28/34 %) - score prevu 2 - 0",
-  "prob": "38/28/34"
+  "ts": "2027-01-02T14:00"
  },
  {
+  "away": "Olympique Akbou",
+  "home": "US Biskra",
   "id": "US Biskra|Olympique Akbou|20270102T1400",
   "league": "Algérie - Ligue 1",
-  "home": "US Biskra",
-  "away": "Olympique Akbou",
-  "ts": "2027-01-02T14:00",
+  "prob": "11/25/64",
   "tip": "Victoire a l exterieur (11/25/64 %) - score prevu 0 - 1",
-  "prob": "11/25/64"
+  "ts": "2027-01-02T14:00"
  },
  {
+  "away": "Aldershot Town",
+  "home": "Wealdstone",
   "id": "Wealdstone|Aldershot Town|20270102T1400",
   "league": "Angleterre - National League",
-  "home": "Wealdstone",
-  "away": "Aldershot Town",
-  "ts": "2027-01-02T14:00",
+  "prob": "43/28/29",
   "tip": "Victoire a domicile (43/28/29 %) - score prevu 3 - 1",
-  "prob": "43/28/29"
+  "ts": "2027-01-02T14:00"
  },
  {
-  "id": "Brighton|Manchester United|20270102T1330",
-  "league": "Angleterre - Premier League",
-  "home": "Brighton",
-  "away": "Manchester United",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a domicile (58/25/17 %) - score prevu 2 - 1",
-  "prob": "58/25/17"
+  "away": "Al Riyadh SC",
+  "home": "Al Faisaly (KSA)",
+  "id": "Al Faisaly (KSA)|Al Riyadh SC|20270102T1430",
+  "league": "Arabie saoudite - Pro League",
+  "prob": "45/38/17",
+  "tip": "Victoire a domicile (45/38/17 %) - score prevu 2 - 1",
+  "ts": "2027-01-02T14:30"
  },
  {
-  "id": "América SP U20|Athletic Club U20|20270102T1245",
-  "league": "Brésil - Coupe de São Paulo U20",
-  "home": "América SP U20",
-  "away": "Athletic Club U20",
-  "ts": "2027-01-02T12:45",
-  "tip": "Victoire a l exterieur (28/31/41 %) - score prevu 0 - 2",
-  "prob": "28/31/41"
- },
- {
-  "id": "Life Sihanoukville|Police Commissary|20270102T1200",
-  "league": "Cambodge - Premier League",
-  "home": "Life Sihanoukville",
-  "away": "Police Commissary",
-  "ts": "2027-01-02T12:00",
-  "tip": "Match nul (18/42/40 %) - score prevu 1 - 1",
-  "prob": "18/42/40"
- },
- {
-  "id": "Nagaworld FC|National Defense|20270102T1200",
-  "league": "Cambodge - Premier League",
-  "home": "Nagaworld FC",
-  "away": "National Defense",
-  "ts": "2027-01-02T12:00",
-  "tip": "Victoire a domicile (67/20/13 %) - score prevu 3 - 0",
-  "prob": "67/20/13"
- },
- {
-  "id": "ASIL Lysi|APEA|20270102T1330",
-  "league": "Chypre - Division 2",
-  "home": "ASIL Lysi",
-  "away": "APEA",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a domicile (36/33/31 %) - score prevu 2 - 0",
-  "prob": "36/33/31"
- },
- {
-  "id": "Ayia Napa|Anagennisi Derynia|20270102T1330",
-  "league": "Chypre - Division 2",
-  "home": "Ayia Napa",
-  "away": "Anagennisi Derynia",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a domicile (36/30/34 %) - score prevu 2 - 1",
-  "prob": "36/30/34"
- },
- {
-  "id": "Digenis Morfou|Ermis Aradippou|20270102T1330",
-  "league": "Chypre - Division 2",
-  "home": "Digenis Morfou",
-  "away": "Ermis Aradippou",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a l exterieur (36/26/39 %) - score prevu 0 - 2",
-  "prob": "36/26/39"
- },
- {
-  "id": "Doxa Katokopia|PAEEK Kyrenia|20270102T1330",
-  "league": "Chypre - Division 2",
-  "home": "Doxa Katokopia",
-  "away": "PAEEK Kyrenia",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a l exterieur (35/27/38 %) - score prevu 1 - 2",
-  "prob": "35/27/38"
- },
- {
-  "id": "EN Paralimni|AEP Polemidion|20270102T1330",
-  "league": "Chypre - Division 2",
-  "home": "EN Paralimni",
-  "away": "AEP Polemidion",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a domicile (38/32/30 %) - score prevu 1 - 0",
-  "prob": "38/32/30"
- },
- {
-  "id": "Halkanoras Idaliou|Akritas|20270102T1330",
-  "league": "Chypre - Division 2",
-  "home": "Halkanoras Idaliou",
-  "away": "Akritas",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a l exterieur (22/37/41 %) - score prevu 1 - 2",
-  "prob": "22/37/41"
- },
- {
-  "id": "Iraklis Yerolakkos|MEAP Nisou|20270102T1330",
-  "league": "Chypre - Division 2",
-  "home": "Iraklis Yerolakkos",
-  "away": "MEAP Nisou",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a l exterieur (22/33/45 %) - score prevu 1 - 3",
-  "prob": "22/33/45"
- },
- {
-  "id": "Spartakos Kitiou|Ethnikos Achnas|20270102T1330",
-  "league": "Chypre - Division 2",
-  "home": "Spartakos Kitiou",
-  "away": "Ethnikos Achnas",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a l exterieur (18/20/62 %) - score prevu 1 - 4",
-  "prob": "18/20/62"
- },
- {
-  "id": "Dundee|Dundee United|20270102T1330",
-  "league": "Écosse - Premiership",
-  "home": "Dundee",
-  "away": "Dundee United",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a l exterieur (30/29/41 %) - score prevu 1 - 2",
-  "prob": "30/29/41"
- },
- {
+  "away": "Al Oruba (UAE)",
+  "home": "Al Thaid",
   "id": "Al Thaid|Al Oruba (UAE)|20270102T1350",
   "league": "Émirats arabes unis - Division 2",
-  "home": "Al Thaid",
-  "away": "Al Oruba (UAE)",
-  "ts": "2027-01-02T13:50",
+  "prob": "14/23/63",
   "tip": "Victoire a l exterieur (14/23/63 %) - score prevu 0 - 2",
-  "prob": "14/23/63"
+  "ts": "2027-01-02T13:50"
  },
  {
-  "id": "Dubba Al Fujairah|Dubai City Club|20270102T1350",
-  "league": "Émirats arabes unis - Division 2",
-  "home": "Dubba Al Fujairah",
-  "away": "Dubai City Club",
-  "ts": "2027-01-02T13:50",
-  "tip": "Victoire a domicile (72/17/11 %) - score prevu 3 - 1",
-  "prob": "72/17/11"
- },
- {
-  "id": "Emirates Club|Forte Virtus|20270102T1350",
-  "league": "Émirats arabes unis - Division 2",
-  "home": "Emirates Club",
-  "away": "Forte Virtus",
-  "ts": "2027-01-02T13:50",
-  "tip": "Victoire a l exterieur (27/30/43 %) - score prevu 1 - 2",
-  "prob": "27/30/43"
- },
- {
+  "away": "Bataeh SC",
+  "home": "Ittifaq",
   "id": "Ittifaq|Bataeh SC|20270102T1355",
   "league": "Émirats arabes unis - Division 2",
-  "home": "Ittifaq",
-  "away": "Bataeh SC",
-  "ts": "2027-01-02T13:55",
+  "prob": "15/33/53",
   "tip": "Victoire a l exterieur (15/33/53 %) - score prevu 0 - 1",
-  "prob": "15/33/53"
+  "ts": "2027-01-02T13:55"
  },
  {
+  "away": "Ajman Club",
+  "home": "Al Dhafra",
   "id": "Al Dhafra|Ajman Club|20270102T1355",
   "league": "Émirats arabes unis - Pro League",
-  "home": "Al Dhafra",
-  "away": "Ajman Club",
-  "ts": "2027-01-02T13:55",
+  "prob": "34/30/36",
   "tip": "Victoire a l exterieur (34/30/36 %) - score prevu 1 - 2",
-  "prob": "34/30/36"
+  "ts": "2027-01-02T13:55"
  },
  {
+  "away": "Al Ain",
+  "home": "Dubai United",
   "id": "Dubai United|Al Ain|20270102T1355",
   "league": "Émirats arabes unis - Pro League",
-  "home": "Dubai United",
-  "away": "Al Ain",
-  "ts": "2027-01-02T13:55",
+  "prob": "15/35/50",
   "tip": "Victoire a l exterieur (15/35/50 %) - score prevu 0 - 2",
-  "prob": "15/35/50"
+  "ts": "2027-01-02T13:55"
  },
  {
+  "away": "Atlético Madrid",
+  "home": "Rayo Vallecano",
   "id": "Rayo Vallecano|Atlético Madrid|20270102T1400",
   "league": "Espagne - La Liga",
-  "home": "Rayo Vallecano",
-  "away": "Atlético Madrid",
-  "ts": "2027-01-02T14:00",
+  "prob": "21/23/56",
   "tip": "Victoire a l exterieur (21/23/56 %) - score prevu 1 - 3",
-  "prob": "21/23/56"
+  "ts": "2027-01-02T14:00"
  },
  {
+  "away": "Real Sociedad B",
+  "home": "Eibar",
   "id": "Eibar|Real Sociedad B|20270102T1400",
   "league": "Espagne - La Liga 2",
-  "home": "Eibar",
-  "away": "Real Sociedad B",
-  "ts": "2027-01-02T14:00",
+  "prob": "63/25/12",
   "tip": "Victoire a domicile (63/25/12 %) - score prevu 2 - 0",
-  "prob": "63/25/12"
+  "ts": "2027-01-02T14:00"
  },
  {
-  "id": "Mirandés|Cultural Leonesa|20270102T1300",
-  "league": "Espagne - Primera RFEF",
-  "home": "Mirandés",
-  "away": "Cultural Leonesa",
-  "ts": "2027-01-02T13:00",
-  "tip": "Victoire a domicile (40/32/28 %) - score prevu 1 - 0",
-  "prob": "40/32/28"
- },
- {
-  "id": "Ethiopia Nigd Bank|Sheger Ketema|20270102T1330",
+  "away": "Mebrat Hayl",
+  "home": "Fasil Kenema",
+  "id": "Fasil Kenema|Mebrat Hayl|20270102T1400",
   "league": "Éthiopie - Premier League",
-  "home": "Ethiopia Nigd Bank",
-  "away": "Sheger Ketema",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a domicile (49/31/20 %) - score prevu 1 - 0",
-  "prob": "49/31/20"
+  "prob": "21/43/36",
+  "tip": "Match nul (21/43/36 %) - score prevu 1 - 1",
+  "ts": "2027-01-02T14:00"
  },
  {
-  "id": "Kowloon City|Shatin SA|20270102T1100",
-  "league": "Hong Kong - Premier League",
-  "home": "Kowloon City",
-  "away": "Shatin SA",
-  "ts": "2027-01-02T11:00",
-  "tip": "Victoire a domicile (43/30/27 %) - score prevu 3 - 2",
-  "prob": "43/30/27"
+  "away": "Sidama Bunna",
+  "home": "Welayta Dicha",
+  "id": "Welayta Dicha|Sidama Bunna|20270102T1400",
+  "league": "Éthiopie - Premier League",
+  "prob": "14/33/53",
+  "tip": "Victoire a l exterieur (14/33/53 %) - score prevu 0 - 1",
+  "ts": "2027-01-02T14:00"
  },
  {
+  "away": "Real Kashmir",
+  "home": "Chanmari",
   "id": "Chanmari|Real Kashmir|20270102T1400",
   "league": "Inde - I-League",
-  "home": "Chanmari",
-  "away": "Real Kashmir",
-  "ts": "2027-01-02T14:00",
+  "prob": "44/23/33",
   "tip": "Victoire a domicile (44/23/33 %) - score prevu 2 - 1",
-  "prob": "44/23/33"
+  "ts": "2027-01-02T14:00"
  },
  {
-  "id": "Juventus U19|Bologna U19|20270102T1100",
-  "league": "Italie - Primavera 1",
-  "home": "Juventus U19",
-  "away": "Bologna U19",
-  "ts": "2027-01-02T11:00",
-  "tip": "Victoire a l exterieur (30/32/37 %) - score prevu 2 - 3",
-  "prob": "30/32/37"
- },
- {
-  "id": "Lecce U19|Empoli U19|20270102T1100",
-  "league": "Italie - Primavera 1",
-  "home": "Lecce U19",
-  "away": "Empoli U19",
-  "ts": "2027-01-02T11:00",
-  "tip": "Match nul (43/45/12 %) - score prevu 2 - 2",
-  "prob": "43/45/12"
- },
- {
-  "id": "Milan U19|Como U19|20270102T1300",
-  "league": "Italie - Primavera 1",
-  "home": "Milan U19",
-  "away": "Como U19",
-  "ts": "2027-01-02T13:00",
-  "tip": "Match nul (29/52/19 %) - score prevu 3 - 3",
-  "prob": "29/52/19"
- },
- {
-  "id": "Cagliari|Genoa|20270102T1230",
+  "away": "Lazio",
+  "home": "Fiorentina",
+  "id": "Fiorentina|Lazio|20270102T1500",
   "league": "Italie - Serie A",
-  "home": "Cagliari",
-  "away": "Genoa",
-  "ts": "2027-01-02T12:30",
-  "tip": "Victoire a domicile (39/33/28 %) - score prevu 1 - 0",
-  "prob": "39/33/28"
+  "prob": "11/18/71",
+  "tip": "Victoire a l exterieur (11/18/71 %) - score prevu 1 - 2",
+  "ts": "2027-01-02T15:00"
  },
  {
-  "id": "Melaka|Terengganu|20270102T1315",
+  "away": "Venezia",
+  "home": "Torino",
+  "id": "Torino|Venezia|20270102T1500",
+  "league": "Italie - Serie A",
+  "prob": "42/34/24",
+  "tip": "Victoire a domicile (42/34/24 %) - score prevu 1 - 0",
+  "ts": "2027-01-02T15:00"
+ },
+ {
+  "away": "Sambenedettese",
+  "home": "Forli FC",
+  "id": "Forli FC|Sambenedettese|20270102T1430",
+  "league": "Italie - Serie C",
+  "prob": "48/23/28",
+  "tip": "Victoire a domicile (48/23/28 %) - score prevu 2 - 0",
+  "ts": "2027-01-02T14:30"
+ },
+ {
+  "away": "Juventus U23",
+  "home": "Novara",
+  "id": "Novara|Juventus U23|20270102T1430",
+  "league": "Italie - Serie C",
+  "prob": "35/28/36",
+  "tip": "Victoire a l exterieur (35/28/36 %) - score prevu 0 - 2",
+  "ts": "2027-01-02T14:30"
+ },
+ {
+  "away": "Campobasso",
+  "home": "Pianese",
+  "id": "Pianese|Campobasso|20270102T1430",
+  "league": "Italie - Serie C",
+  "prob": "38/32/31",
+  "tip": "Victoire a domicile (38/32/31 %) - score prevu 2 - 1",
+  "ts": "2027-01-02T14:30"
+ },
+ {
+  "away": "Livorno",
+  "home": "Sassari Torres",
+  "id": "Sassari Torres|Livorno|20270102T1430",
+  "league": "Italie - Serie C",
+  "prob": "54/21/25",
+  "tip": "Victoire a domicile (54/21/25 %) - score prevu 2 - 1",
+  "ts": "2027-01-02T14:30"
+ },
+ {
+  "away": "Salernitana",
+  "home": "Sorrento Calcio",
+  "id": "Sorrento Calcio|Salernitana|20270102T1430",
+  "league": "Italie - Serie C",
+  "prob": "30/48/21",
+  "tip": "Match nul (30/48/21 %) - score prevu 1 - 1",
+  "ts": "2027-01-02T14:30"
+ },
+ {
+  "away": "US Grosseto",
+  "home": "Spezia",
+  "id": "Spezia|US Grosseto|20270102T1430",
+  "league": "Italie - Serie C",
+  "prob": "51/28/22",
+  "tip": "Victoire a domicile (51/28/22 %) - score prevu 3 - 2",
+  "ts": "2027-01-02T14:30"
+ },
+ {
+  "away": "Al Swehly SC",
+  "home": "Al Madina Tripoli",
+  "id": "Al Madina Tripoli|Al Swehly SC|20270102T1430",
+  "league": "Libye - Premier League",
+  "prob": "23/34/43",
+  "tip": "Victoire a l exterieur (23/34/43 %) - score prevu 0 - 2",
+  "ts": "2027-01-02T14:30"
+ },
+ {
+  "away": "Kelantan Red Warrior",
+  "home": "Selangor FA",
+  "id": "Selangor FA|Kelantan Red Warrior|20270102T1400",
   "league": "Malaisie - Super League",
-  "home": "Melaka",
-  "away": "Terengganu",
-  "ts": "2027-01-02T13:15",
-  "tip": "Victoire a l exterieur (21/24/54 %) - score prevu 1 - 2",
-  "prob": "21/24/54"
+  "prob": "84/6/11",
+  "tip": "Victoire a domicile (84/6/11 %) - score prevu 3 - 1",
+  "ts": "2027-01-02T14:00"
  },
  {
-  "id": "Blue eagles Malawi|Kamuzu Barracks|20270102T1330",
-  "league": "Malawi - Super League",
-  "home": "Blue eagles Malawi",
-  "away": "Kamuzu Barracks",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a domicile (51/30/19 %) - score prevu 1 - 0",
-  "prob": "51/30/19"
+  "away": "URA Kampala",
+  "home": "Kitara FC",
+  "id": "Kitara FC|URA Kampala|20270102T1400",
+  "league": "Ouganda - Premier League",
+  "prob": "31/39/30",
+  "tip": "Match nul (31/39/30 %) - score prevu 1 - 1",
+  "ts": "2027-01-02T14:00"
  },
  {
-  "id": "Karonga United|Silver Strikers|20270102T1330",
-  "league": "Malawi - Super League",
-  "home": "Karonga United",
-  "away": "Silver Strikers",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a l exterieur (10/28/61 %) - score prevu 1 - 3",
-  "prob": "10/28/61"
- },
- {
-  "id": "Mighty Wanderers|CIVO United|20270102T1330",
-  "league": "Malawi - Super League",
-  "home": "Mighty Wanderers",
-  "away": "CIVO United",
-  "ts": "2027-01-02T13:30",
-  "tip": "Victoire a domicile (46/33/20 %) - score prevu 2 - 0",
-  "prob": "46/33/20"
- },
- {
-  "id": "Hantharwady United|Dagon FC|20270102T1000",
-  "league": "Myanmar - National League",
-  "home": "Hantharwady United",
-  "away": "Dagon FC",
-  "ts": "2027-01-02T10:00",
-  "tip": "Victoire a l exterieur (36/24/40 %) - score prevu 1 - 2",
-  "prob": "36/24/40"
- },
- {
-  "id": "Guilsfield|Newtown AFC|20270102T1300",
+  "away": "Llanelli AFC",
+  "home": "Pontardawe Town",
+  "id": "Pontardawe Town|Llanelli AFC|20270102T1500",
   "league": "Pays de Galles - Championship",
-  "home": "Guilsfield",
-  "away": "Newtown AFC",
-  "ts": "2027-01-02T13:00",
-  "tip": "Victoire a l exterieur (21/33/47 %) - score prevu 0 - 1",
-  "prob": "21/33/47"
+  "prob": "44/23/33",
+  "tip": "Victoire a domicile (44/23/33 %) - score prevu 3 - 1",
+  "ts": "2027-01-02T15:00"
  },
  {
-  "id": "Shorta Damascus|Ittihad Aleppo|20270102T1200",
-  "league": "Syrie - Premier League",
-  "home": "Shorta Damascus",
-  "away": "Ittihad Aleppo",
-  "ts": "2027-01-02T12:00",
-  "tip": "Victoire a l exterieur (19/31/50 %) - score prevu 0 - 1",
-  "prob": "19/31/50"
+  "away": "Treowen Stars",
+  "home": "Pontypridd Town",
+  "id": "Pontypridd Town|Treowen Stars|20270102T1500",
+  "league": "Pays de Galles - Championship",
+  "prob": "39/30/31",
+  "tip": "Victoire a domicile (39/30/31 %) - score prevu 4 - 2",
+  "ts": "2027-01-02T15:00"
  },
  {
-  "id": "Bac Ninh|Dai Hoc Van Hien|20270102T1200",
-  "league": "Vietnam - Coupe nationale",
-  "home": "Bac Ninh",
-  "away": "Dai Hoc Van Hien",
-  "ts": "2027-01-02T12:00",
-  "tip": "Match nul (32/44/24 %) - score prevu 0 - 0",
-  "prob": "32/44/24"
+  "away": "Afan Lido",
+  "home": "Swansea Univ.",
+  "id": "Swansea Univ.|Afan Lido|20270102T1500",
+  "league": "Pays de Galles - Championship",
+  "prob": "67/17/16",
+  "tip": "Victoire a domicile (67/17/16 %) - score prevu 3 - 1",
+  "ts": "2027-01-02T15:00"
  },
  {
-  "id": "Nam Dinh FC|Phú Thọ|20270102T1200",
-  "league": "Vietnam - Coupe nationale",
-  "home": "Nam Dinh FC",
-  "away": "Phú Thọ",
-  "ts": "2027-01-02T12:00",
-  "tip": "Victoire a domicile (52/26/22 %) - score prevu 3 - 0",
-  "prob": "52/26/22"
+  "away": "Newport City",
+  "home": "Trethomas Bluebirds",
+  "id": "Trethomas Bluebirds|Newport City|20270102T1500",
+  "league": "Pays de Galles - Championship",
+  "prob": "36/34/30",
+  "tip": "Victoire a domicile (36/34/30 %) - score prevu 2 - 1",
+  "ts": "2027-01-02T15:00"
  },
  {
-  "id": "Song Lam Nghe An|Pho Hien FC|20270102T1200",
-  "league": "Vietnam - Coupe nationale",
-  "home": "Song Lam Nghe An",
-  "away": "Pho Hien FC",
-  "ts": "2027-01-02T12:00",
-  "tip": "Victoire a l exterieur (30/32/38 %) - score prevu 1 - 2",
-  "prob": "30/32/38"
+  "away": "Caerau Ely",
+  "home": "Ynyshir Albions",
+  "id": "Ynyshir Albions|Caerau Ely|20270102T1500",
+  "league": "Pays de Galles - Championship",
+  "prob": "25/31/44",
+  "tip": "Victoire a l exterieur (25/31/44 %) - score prevu 2 - 3",
+  "ts": "2027-01-02T15:00"
+ },
+ {
+  "away": "Al Bidda SC",
+  "home": "Lusail City FC",
+  "id": "Lusail City FC|Al Bidda SC|20270102T1415",
+  "league": "Qatar - Stars Cup",
+  "prob": "27/31/42",
+  "tip": "Victoire a l exterieur (27/31/42 %) - score prevu 1 - 2",
+  "ts": "2027-01-02T14:15"
+ },
+ {
+  "away": "Stade Tunisien",
+  "home": "AS Marsa",
+  "id": "AS Marsa|Stade Tunisien|20270102T1400",
+  "league": "Tunisie - Ligue 1",
+  "prob": "18/32/50",
+  "tip": "Victoire a l exterieur (18/32/50 %) - score prevu 0 - 1",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Progrès Sakiet Eddaïer",
+  "home": "ES Metlaoui",
+  "id": "ES Metlaoui|Progrès Sakiet Eddaïer|20270102T1400",
+  "league": "Tunisie - Ligue 1",
+  "prob": "30/42/28",
+  "tip": "Match nul (30/42/28 %) - score prevu 0 - 0",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "CA Bizertin",
+  "home": "Esperance ST",
+  "id": "Esperance ST|CA Bizertin|20270102T1400",
+  "league": "Tunisie - Ligue 1",
+  "prob": "51/30/19",
+  "tip": "Victoire a domicile (51/30/19 %) - score prevu 1 - 0",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Club Africain Tunis",
+  "home": "Olympique Béja",
+  "id": "Olympique Béja|Club Africain Tunis|20270102T1400",
+  "league": "Tunisie - Ligue 1",
+  "prob": "10/34/56",
+  "tip": "Victoire a l exterieur (10/34/56 %) - score prevu 0 - 2",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Green Eagles",
+  "home": "Kabwe Warriors",
+  "id": "Kabwe Warriors|Green Eagles|20270102T1400",
+  "league": "Zambie - Premier League",
+  "prob": "22/43/35",
+  "tip": "Match nul (22/43/35 %) - score prevu 1 - 1",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Makeni All Stars",
+  "home": "Konkola Blades",
+  "id": "Konkola Blades|Makeni All Stars|20270102T1400",
+  "league": "Zambie - Premier League",
+  "prob": "81/14/5",
+  "tip": "Victoire a domicile (81/14/5 %) - score prevu 1 - 0",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Nchanga Rangers",
+  "home": "Man Utd Zambia",
+  "id": "Man Utd Zambia|Nchanga Rangers|20270102T1400",
+  "league": "Zambie - Premier League",
+  "prob": "53/29/18",
+  "tip": "Victoire a domicile (53/29/18 %) - score prevu 1 - 0",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Green Buffaloes",
+  "home": "Mufulira Wanderers",
+  "id": "Mufulira Wanderers|Green Buffaloes|20270102T1400",
+  "league": "Zambie - Premier League",
+  "prob": "20/35/44",
+  "tip": "Victoire a l exterieur (20/35/44 %) - score prevu 1 - 2",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Kansanshi Dynamos",
+  "home": "Napsa Stars",
+  "id": "Napsa Stars|Kansanshi Dynamos|20270102T1400",
+  "league": "Zambie - Premier League",
+  "prob": "13/58/29",
+  "tip": "Match nul (13/58/29 %) - score prevu 0 - 0",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Power Dynamos",
+  "home": "Nkana FC",
+  "id": "Nkana FC|Power Dynamos|20270102T1400",
+  "league": "Zambie - Premier League",
+  "prob": "29/34/36",
+  "tip": "Victoire a l exterieur (29/34/36 %) - score prevu 0 - 1",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Mutondo Stars",
+  "home": "Roan United",
+  "id": "Roan United|Mutondo Stars|20270102T1400",
+  "league": "Zambie - Premier League",
+  "prob": "37/47/17",
+  "tip": "Match nul (37/47/17 %) - score prevu 1 - 1",
+  "ts": "2027-01-02T14:00"
+ },
+ {
+  "away": "Trident",
+  "home": "Zanaco FC",
+  "id": "Zanaco FC|Trident|20270102T1400",
+  "league": "Zambie - Premier League",
+  "prob": "58/19/23",
+  "tip": "Victoire a domicile (58/19/23 %) - score prevu 2 - 1",
+  "ts": "2027-01-02T14:00"
  }
 ]
